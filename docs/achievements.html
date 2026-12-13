@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Досягнення · Персональний фітнес-тренер</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme.css" />
+</head>
+<body class="min-h-screen">
+
+  <header class="sticky top-0 z-50 bg-ink/90 backdrop-blur border-b border-line">
+    <div class="max-w-2xl mx-auto px-5 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="pulse-dot"></span>
+        <span class="mono text-[11px] uppercase tracking-[0.15em] text-neutral-300">Зала слави</span>
+      </div>
+      <div id="unlocked-counter" class="mono text-[11px] uppercase tracking-[0.15em] text-acid">0 / 0 відкрито</div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-5 pb-32">
+
+    <section class="pt-8 pb-6 reveal" style="animation-delay: 0.05s">
+      <div class="mono text-[11px] uppercase tracking-[0.2em] text-acid mb-2">Серії · Рекорди · Цілі</div>
+      <h1 class="display text-[clamp(2.5rem,10vw,4.25rem)] text-paper uppercase">
+        ДОСЯГНЕННЯ<br><span class="text-neutral-500">+ РЕКОРДИ</span>
+      </h1>
+      <div class="dotted my-5"></div>
+    </section>
+
+    <!-- Серії -->
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3 reveal" style="animation-delay: 0.1s">
+      <div class="border border-line rounded-2xl p-4 bg-dim/60">
+        <div class="mono text-[10px] uppercase tracking-wider text-neutral-500 mb-1">Поточна серія</div>
+        <div id="streak-current" class="display text-4xl text-acid">0</div>
+        <div class="mono text-[10px] text-neutral-500 mt-1">тренувань</div>
+      </div>
+      <div class="border border-line rounded-2xl p-4 bg-dim/60">
+        <div class="mono text-[10px] uppercase tracking-wider text-neutral-500 mb-1">Найкраща серія</div>
+        <div id="streak-best" class="display text-4xl text-paper">0</div>
+        <div class="mono text-[10px] text-neutral-500 mt-1">тренувань</div>
+      </div>
+      <div class="border border-line rounded-2xl p-4 bg-dim/60">
+        <div class="mono text-[10px] uppercase tracking-wider text-neutral-500 mb-1">Активні тижні</div>
+        <div id="streak-weeks" class="display text-4xl text-paper">0</div>
+        <div class="mono text-[10px] text-neutral-500 mt-1">поспіль</div>
+      </div>
+      <div class="border border-line rounded-2xl p-4 bg-dim/60">
+        <div class="mono text-[10px] uppercase tracking-wider text-neutral-500 mb-1">Усього</div>
+        <div id="streak-total" class="display text-4xl text-paper">0</div>
+        <div class="mono text-[10px] text-neutral-500 mt-1">у системі</div>
+      </div>
+    </section>
+
+    <!-- Найближчі цілі -->
+    <section class="mt-10 reveal" style="animation-delay: 0.15s">
+      <div class="flex items-end justify-between mb-2">
+        <h2 class="display text-2xl text-paper">Найближчі цілі</h2>
+      </div>
+      <div class="dotted mb-4"></div>
+      <div id="goals-list" class="space-y-3"></div>
+    </section>
+
+    <!-- Особисті рекорди (PR) -->
+    <section class="mt-10 reveal" style="animation-delay: 0.2s">
+      <div class="flex items-end justify-between mb-2">
+        <h2 class="display text-3xl text-paper">Особисті рекорди</h2>
+        <span class="mono text-[10px] uppercase tracking-[0.15em] text-neutral-500">Підтверджені</span>
+      </div>
+      <div class="dotted mb-4"></div>
+      <div id="pr-list" class="border border-line rounded-2xl divide-y divide-line overflow-hidden"></div>
+    </section>
+
+    <!-- Бейджі досягнень -->
+    <section class="mt-10 reveal" style="animation-delay: 0.25s">
+      <div class="flex items-end justify-between mb-2">
+        <h2 class="display text-3xl text-paper">Система бейджів</h2>
+      </div>
+      <div class="dotted mb-4"></div>
+      <div id="badges-grid" class="grid sm:grid-cols-2 gap-3"></div>
+    </section>
+
+  </main>
+
+  <nav aria-label="Головна навігація" class="fixed bottom-0 inset-x-0 z-40 bg-gradient-to-t from-ink via-ink/95 to-transparent pt-8 pb-4 pointer-events-none">
+    <div class="max-w-2xl mx-auto px-4">
+      <div class="pointer-events-auto bg-dim/95 backdrop-blur border border-line rounded-full px-2 py-2 flex items-center justify-around shadow-2xl">
+        <a href="index.html" class="nav-pill-link">Тренування</a>
+        <a href="plan.html" class="nav-pill-link">План</a>
+        <a href="progress.html" class="nav-pill-link">Прогрес</a>
+        <a href="achievements.html" class="nav-pill-link active">Рекорди</a>
+      </div>
+    </div>
+  </nav>
+
+  <script src="assets/data-snapshot.js"></script>
+  <script>
+    (function () {
+      const ach = window.FITNESS_DATA?.achievements;
+      if (!ach) return;
+
+      const unlockedCount = ach.badges.filter(b => b.unlocked).length;
+      document.getElementById('unlocked-counter').textContent = `${unlockedCount} / ${ach.badges.length} відкрито`;
+
+      document.getElementById('streak-current').textContent = ach.streaks.current_workouts;
+      document.getElementById('streak-best').textContent = ach.streaks.best_workouts;
+      document.getElementById('streak-weeks').textContent = ach.streaks.current_active_weeks;
+      document.getElementById('streak-total').textContent = ach.streaks.total_logged_workouts;
+
+      document.getElementById('goals-list').innerHTML = ach.next_goals.map(g => `
+        <div class="border border-line rounded-2xl p-4 bg-dim/50">
+          <div class="flex items-baseline justify-between gap-3 mb-2">
+            <span class="text-sm font-medium text-paper">${g.title}</span>
+            <span class="mono text-xs text-acid shrink-0">${g.current} / ${g.target} ${g.unit}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${Math.min(100, Math.max(0, g.progress_pct))}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('pr-list').innerHTML = ach.personal_records.map(pr => `
+        <div class="p-4 bg-ink flex items-start justify-between gap-4">
+          <div>
+            <div class="font-semibold text-sm text-paper">${pr.exercise}</div>
+            <div class="text-xs text-neutral-400 mt-0.5">${pr.note}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="mono text-sm sm:text-base text-acid font-bold">${pr.value}</div>
+            <div class="mono text-[10px] text-neutral-500 mt-0.5">${pr.date}</div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('badges-grid').innerHTML = ach.badges.map(b => `
+        <article class="border ${b.unlocked ? 'border-acid/60 bg-dim/70' : 'border-line bg-ink opacity-70'} rounded-2xl p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="tag ${b.unlocked ? 'tag-active' : ''}">${b.category}</span>
+              <span class="mono text-[10px] uppercase tracking-wider ${b.unlocked ? 'text-acid' : 'text-neutral-500'}">
+                ${b.unlocked ? 'Відкрито' : 'У процесі'}
+              </span>
+            </div>
+            <h3 class="display text-xl text-paper">${b.title}</h3>
+            <p class="text-xs text-neutral-400 mt-1.5 leading-relaxed">${b.description}</p>
+          </div>
+          <div class="mono text-[10px] text-neutral-500 pt-2 border-t border-line/60">
+            ${b.unlocked ? `Дата: ${b.unlocked_date}` : 'Ще не розблоковано'}
+          </div>
+        </article>
+      `).join('');
+    })();
+  </script>
+</body>
+</html>

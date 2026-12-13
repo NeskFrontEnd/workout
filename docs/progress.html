@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0a" />
+  <title>Прогрес · Персональний фітнес-тренер</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme.css" />
+</head>
+<body class="min-h-screen">
+
+  <header class="sticky top-0 z-50 bg-ink/90 backdrop-blur border-b border-line">
+    <div class="max-w-2xl mx-auto px-5 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="pulse-dot"></span>
+        <span class="mono text-[11px] uppercase tracking-[0.15em] text-neutral-300">Аналітика</span>
+      </div>
+      <div id="updated-badge" class="mono text-[11px] uppercase tracking-[0.15em] text-neutral-500">Оновлено: —</div>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-5 pb-32">
+
+    <section class="pt-8 pb-6 reveal" style="animation-delay: 0.05s">
+      <div class="mono text-[11px] uppercase tracking-[0.2em] text-acid mb-2">Динаміка і цифри</div>
+      <h1 class="display text-[clamp(2.5rem,10vw,4.25rem)] text-paper uppercase">
+        ПРОГРЕС<br><span class="text-neutral-500">+ МЕТРИКИ</span>
+      </h1>
+      <div class="dotted my-5"></div>
+      <p id="metrics-status-note" class="text-xs text-neutral-400 leading-relaxed"></p>
+    </section>
+
+    <!-- Ключові картки -->
+    <section class="grid grid-cols-2 gap-3 reveal" style="animation-delay: 0.1s">
+      <div class="border border-line rounded-2xl p-4 bg-dim/60">
+        <div class="mono text-[10px] uppercase tracking-[0.15em] text-neutral-500 mb-2">Остання вага</div>
+        <div id="stat-weight" class="display text-4xl text-paper">—</div>
+        <div id="stat-weight-date" class="mono text-[10px] text-neutral-500 mt-1">—</div>
+      </div>
+      <div class="border border-line rounded-2xl p-4 bg-dim/60">
+        <div class="mono text-[10px] uppercase tracking-[0.15em] text-neutral-500 mb-2">Цільова вага</div>
+        <div id="stat-target" class="display text-4xl text-acid">85 кг</div>
+        <div id="stat-distance" class="mono text-[10px] text-neutral-400 mt-1">—</div>
+      </div>
+      <div class="border border-line rounded-2xl p-4 bg-dim/60">
+        <div class="mono text-[10px] uppercase tracking-[0.15em] text-neutral-500 mb-2">Обхват талії</div>
+        <div id="stat-waist" class="display text-4xl text-paper">—</div>
+        <div class="mono text-[10px] text-neutral-500 mt-1">На рівні пупка</div>
+      </div>
+      <div class="border border-line rounded-2xl p-4 bg-dim/60">
+        <div class="mono text-[10px] uppercase tracking-[0.15em] text-neutral-500 mb-2">Тренувань у лозі</div>
+        <div id="stat-sessions" class="display text-4xl text-paper">0</div>
+        <div class="mono text-[10px] text-neutral-500 mt-1">Нова система</div>
+      </div>
+    </section>
+
+    <!-- Графік ваги тіла (SVG) -->
+    <section class="mt-10 reveal" style="animation-delay: 0.15s">
+      <div class="flex items-end justify-between mb-2">
+        <h2 class="display text-2xl text-paper">Графік ваги тіла</h2>
+        <span class="mono text-[10px] uppercase tracking-[0.15em] text-acid">Ціль: 85 кг</span>
+      </div>
+      <div class="dotted mb-4"></div>
+      <div class="border border-line rounded-2xl p-4 sm:p-5 bg-dim/40">
+        <div id="weight-chart-container" class="w-full overflow-hidden"></div>
+      </div>
+    </section>
+
+    <!-- Графік тренувань -->
+    <section class="mt-10 reveal" style="animation-delay: 0.2s">
+      <div class="flex items-end justify-between mb-2">
+        <h2 class="display text-2xl text-paper">Тривалість тренувань</h2>
+        <span class="mono text-[10px] uppercase tracking-[0.15em] text-neutral-500">Ціль: 45–60 хв</span>
+      </div>
+      <div class="dotted mb-4"></div>
+      <div id="workout-chart-container" class="border border-line rounded-2xl p-5 bg-dim/40"></div>
+    </section>
+
+    <!-- Журнал антропометрії -->
+    <section class="mt-10 reveal" style="animation-delay: 0.25s">
+      <div class="flex items-end justify-between mb-2">
+        <h2 class="display text-2xl text-paper">Історія зважувань</h2>
+      </div>
+      <div class="dotted mb-4"></div>
+      <div id="weight-history" class="border border-line rounded-2xl divide-y divide-line overflow-hidden"></div>
+    </section>
+
+    <!-- Історія тренувань + Базові орієнтири -->
+    <section class="mt-10 reveal" style="animation-delay: 0.3s">
+      <div class="flex items-end justify-between mb-2">
+        <h2 class="display text-2xl text-paper">Історія тренувань</h2>
+      </div>
+      <div class="dotted mb-4"></div>
+      <div id="sessions-list" class="space-y-3"></div>
+    </section>
+
+    <section class="mt-10 reveal" style="animation-delay: 0.35s">
+      <div class="flex items-end justify-between mb-2">
+        <h2 class="display text-2xl text-paper">Базові орієнтири</h2>
+        <span class="mono text-[10px] uppercase tracking-[0.15em] text-neutral-500">Травень–Червень / Грудень 2026</span>
+      </div>
+      <div class="dotted mb-4"></div>
+      <div id="baseline-list" class="border border-line rounded-2xl divide-y divide-line overflow-hidden"></div>
+    </section>
+
+  </main>
+
+  <nav aria-label="Головна навігація" class="fixed bottom-0 inset-x-0 z-40 bg-gradient-to-t from-ink via-ink/95 to-transparent pt-8 pb-4 pointer-events-none">
+    <div class="max-w-2xl mx-auto px-4">
+      <div class="pointer-events-auto bg-dim/95 backdrop-blur border border-line rounded-full px-2 py-2 flex items-center justify-around shadow-2xl">
+        <a href="index.html" class="nav-pill-link">Тренування</a>
+        <a href="plan.html" class="nav-pill-link">План</a>
+        <a href="progress.html" class="nav-pill-link active">Прогрес</a>
+        <a href="achievements.html" class="nav-pill-link">Рекорди</a>
+      </div>
+    </div>
+  </nav>
+
+  <script src="assets/data-snapshot.js"></script>
+  <script>
+    (function () {
+      const data = window.FITNESS_DATA;
+      if (!data) return;
+
+      const metrics = data.body_metrics;
+      const workouts = data.workouts;
+
+      document.getElementById('updated-badge').textContent = `Оновлено: ${metrics.updated_at}`;
+      document.getElementById('metrics-status-note').textContent = metrics.status_note;
+
+      document.getElementById('stat-weight').textContent = metrics.summary.latest_weight_kg ? `${metrics.summary.latest_weight_kg} кг` : '—';
+      document.getElementById('stat-weight-date').textContent = metrics.summary.latest_weight_date ? `Станом на ${metrics.summary.latest_weight_date}` : 'Не підтверджено';
+      document.getElementById('stat-target').textContent = `${metrics.target_weight_kg} кг`;
+      document.getElementById('stat-distance').textContent = metrics.summary.distance_to_goal_kg != null
+        ? `До цілі: ${metrics.summary.distance_to_goal_kg} кг (ІМТ ≈ ${metrics.summary.latest_bmi})`
+        : 'Потрібне зважування';
+      document.getElementById('stat-waist').textContent = metrics.summary.latest_waist_cm ? `${metrics.summary.latest_waist_cm} см` : '—';
+      document.getElementById('stat-sessions').textContent = String(workouts.sessions.length);
+
+      // SVG графік ваги
+      function renderWeightChart(entries, target) {
+        const container = document.getElementById('weight-chart-container');
+        if (!entries || !entries.length) {
+          container.innerHTML = '<p class="text-sm text-neutral-400">Ще немає зафіксованих зважувань.</p>';
+          return;
+        }
+        const W = 560, H = 210, padL = 42, padR = 24, padT = 22, padB = 34;
+        const vals = entries.map(e => e.weight_kg).concat([target]);
+        const minV = Math.floor(Math.min(...vals) - 2);
+        const maxV = Math.ceil(Math.max(...vals) + 2);
+        const span = Math.max(maxV - minV, 1);
+
+        const xAt = (i) => entries.length === 1
+          ? padL + (W - padL - padR) / 2
+          : padL + (i / (entries.length - 1)) * (W - padL - padR);
+        const yAt = (v) => padT + ((maxV - v) / span) * (H - padT - padB);
+
+        const targetY = yAt(target);
+        const points = entries.map((e, i) => `${xAt(i)},${yAt(e.weight_kg)}`).join(' ');
+
+        const gridLines = [maxV, Math.round((maxV + minV) / 2), minV].map(v => {
+          const y = yAt(v);
+          return `
+            <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#262626" stroke-width="1" />
+            <text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#737373" font-family="JetBrains Mono" font-size="10">${v}</text>
+          `;
+        }).join('');
+
+        const dots = entries.map((e, i) => {
+          const x = xAt(i), y = yAt(e.weight_kg);
+          return `
+            <circle cx="${x}" cy="${y}" r="5" fill="#c6f432" stroke="#0a0a0a" stroke-width="2" />
+            <text x="${x}" y="${y - 11}" text-anchor="middle" fill="#f5f5f0" font-family="JetBrains Mono" font-size="11" font-weight="700">${e.weight_kg}</text>
+            <text x="${x}" y="${H - 10}" text-anchor="middle" fill="#737373" font-family="JetBrains Mono" font-size="10">${e.date.slice(5)}</text>
+          `;
+        }).join('');
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Графік динаміки ваги тіла">
+            ${gridLines}
+            <line x1="${padL}" y1="${targetY}" x2="${W - padR}" y2="${targetY}" stroke="#c6f432" stroke-opacity="0.45" stroke-dasharray="5 5" stroke-width="1.5" />
+            <text x="${W - padR}" y="${targetY - 6}" text-anchor="end" fill="#c6f432" font-family="JetBrains Mono" font-size="10">ЦІЛЬ ${target} КГ</text>
+            ${entries.length > 1 ? `<polyline fill="none" stroke="#c6f432" stroke-width="2.5" points="${points}" />` : ''}
+            ${dots}
+          </svg>
+        `;
+      }
+
+      renderWeightChart(metrics.entries, metrics.target_weight_kg);
+
+      // Графік тренувань
+      const wChart = document.getElementById('workout-chart-container');
+      if (!workouts.sessions.length) {
+        wChart.innerHTML = `
+          <div class="text-center py-6">
+            <div class="mono text-xs uppercase tracking-[0.16em] text-acid mb-2">Очікуємо перше тренування</div>
+            <p class="text-sm text-neutral-400">Після першого чекіну тут з'явиться графік тривалості та прогресії навантажень.</p>
+          </div>
+        `;
+      } else {
+        const recent = workouts.sessions.slice(-10);
+        const W = 560, H = 180, padL = 36, padR = 16, padT = 20, padB = 30;
+        const maxDur = Math.max(70, ...recent.map(s => s.duration_min || 0));
+        const barW = Math.min(36, ((W - padL - padR) / recent.length) * 0.6);
+        const step = (W - padL - padR) / recent.length;
+
+        const bars = recent.map((s, i) => {
+          const dur = s.duration_min || 0;
+          const h = (dur / maxDur) * (H - padT - padB);
+          const x = padL + i * step + (step - barW) / 2;
+          const y = H - padB - h;
+          return `
+            <rect x="${x}" y="${y}" width="${barW}" height="${h}" rx="4" fill="#c6f432" />
+            <text x="${x + barW / 2}" y="${y - 6}" text-anchor="middle" fill="#f5f5f0" font-family="JetBrains Mono" font-size="10">${dur}хв</text>
+            <text x="${x + barW / 2}" y="${H - 10}" text-anchor="middle" fill="#737373" font-family="JetBrains Mono" font-size="9">${(s.date || '').slice(5)}</text>
+          `;
+        }).join('');
+
+        wChart.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="w-full h-auto" role="img" aria-label="Графік тривалості тренувань">${bars}</svg>`;
+      }
+
+      // Таблиця зважувань
+      document.getElementById('weight-history').innerHTML = metrics.entries.slice().reverse().map(e => `
+        <div class="p-4 bg-ink flex items-start justify-between gap-4">
+          <div>
+            <div class="mono text-xs text-acid">${e.date}</div>
+            <div class="text-xs text-neutral-400 mt-1">${e.note || ''}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="mono text-lg text-paper font-bold">${e.weight_kg} кг</div>
+            <div class="mono text-[10px] text-neutral-500">${e.waist_cm ? `Талія ${e.waist_cm} см` : 'Талія —'}</div>
+          </div>
+        </div>
+      `).join('');
+
+      // Список тренувань
+      const sessionsEl = document.getElementById('sessions-list');
+      if (!workouts.sessions.length) {
+        sessionsEl.innerHTML = `
+          <div class="border border-line rounded-2xl p-5 bg-dim/40 text-sm text-neutral-400">
+            У новій системі ще немає залогованих тренувань. Виконай <strong>Блок 01</strong> і надішли звіт у новій сесії — історія автоматично з'явиться тут.
+          </div>
+        `;
+      } else {
+        sessionsEl.innerHTML = workouts.sessions.slice().reverse().map(s => `
+          <article class="border border-line rounded-2xl p-4 bg-dim/50">
+            <div class="flex items-center justify-between gap-3">
+              <span class="mono text-xs text-acid">${s.date} · Блок ${s.block_id || '—'}</span>
+              <span class="tag">${s.duration_min || '—'} хв</span>
+            </div>
+            <div class="font-semibold text-paper mt-1.5">${s.title || 'Тренування'}</div>
+            ${s.summary ? `<p class="text-xs text-neutral-400 mt-1">${s.summary}</p>` : ''}
+          </article>
+        `).join('');
+      }
+
+      // Базові орієнтири
+      document.getElementById('baseline-list').innerHTML = workouts.historical_baseline.benchmarks.map(b => `
+        <div class="p-4 bg-ink flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+          <span class="text-sm font-medium text-paper">${b.exercise}</span>
+          <span class="mono text-xs text-neutral-400 sm:text-right">${b.value}</span>
+        </div>
+      `).join('');
+    })();
+  </script>
+</body>
+</html>
