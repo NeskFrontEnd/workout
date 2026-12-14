@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/theme.css?v=202612141345" />
+  <link rel="stylesheet" href="assets/theme.css?v=202612142227" />
 </head>
 <body class="min-h-screen">
 
@@ -144,8 +144,8 @@
     </div>
   </nav>
 
-  <script src="assets/data-snapshot.js?v=202612141345"></script>
-  <script src="assets/pwa.js?v=202612141345"></script>
+  <script src="assets/data-snapshot.js?v=202612142227"></script>
+  <script src="assets/pwa.js?v=202612142227"></script>
   <script>
     (function () {
       const data = window.FITNESS_DATA;
@@ -270,7 +270,7 @@
         sessionsEl.innerHTML = workouts.sessions.slice().reverse().map(s => `
           <article class="border border-line rounded-2xl p-4 bg-dim/50">
             <div class="flex items-center justify-between gap-2">
-              <span class="mono text-xs text-acid">${s.date} · Блок ${s.block_id || '—'}</span>
+              <span class="mono text-xs text-acid">${s.date} · ${s.type === 'cycling' ? 'Сайклінг' : `Блок ${s.block_id || '—'}`}</span>
               <span class="tag">${s.duration_min || '—'} хв</span>
             </div>
             <div class="font-semibold text-sm text-paper mt-1.5">${s.title || 'Тренування'}</div>

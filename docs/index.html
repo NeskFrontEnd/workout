@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Тренер" />
@@ -12,7 +12,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>Тренування · Персональний тренер</title>
+  <title>Головна · Персональний тренер</title>
 
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
@@ -22,120 +22,183 @@
   <script src="assets/tailwind-config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/theme.css?v=202612141345" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme.css?v=202612150115" />
 </head>
 <body class="min-h-screen">
 
-  <!-- Верхній бар (safe-area-inset-top) -->
+  <!-- Верхній рядок дати і фази -->
   <header class="app-header">
     <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="pulse-dot"></span>
-        <span id="top-status-text" class="mono text-[11px] uppercase tracking-[0.12em] text-neutral-200 truncate">Готовий до старту</span>
+      <div class="min-w-0">
+        <div id="top-date-phase" class="text-[13px] font-medium text-[#9a9aa6] truncate">Тиждень 1 · Фаза 1</div>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <span id="top-block-indicator" class="mono text-[10px] uppercase tracking-[0.12em] text-neutral-500">Блок А</span>
-        <button type="button" id="pwa-refresh-btn" class="icon-btn" aria-label="Оновити сторінку" title="Оновити дані">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        <span id="top-live-badge" class="hidden pill pill-lime text-[11px]">● У роботі</span>
+        <button type="button" id="pwa-refresh-btn" class="icon-btn" aria-label="Оновити дані" title="Оновити дані">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-2xl mx-auto px-4 app-main-with-dock">
+  <main id="main-container" class="max-w-2xl mx-auto px-4 app-main space-y-4">
 
-    <!-- Компактний верхній блок + перемикач 3 блоків -->
-    <section class="pt-4 pb-4 reveal">
-      <div id="block-switcher" class="grid grid-cols-3 gap-2 mb-4"></div>
-
-      <div class="flex items-end justify-between gap-3">
-        <div>
-          <div class="flex items-center gap-2 mb-1">
-            <span id="hero-badge" class="tag tag-active">Наступне</span>
-            <span id="hero-duration" class="mono text-[11px] text-neutral-400">45–50 хв</span>
-          </div>
-          <h1 id="hero-title" class="display text-[clamp(2rem,8.5vw,3.2rem)] text-paper uppercase leading-none">
-            БАЗА + ПІДТЯГУВАННЯ
-          </h1>
+    <!-- 1. HERO-КАРТКА НАСТУПНОГО ТРЕНУВАННЯ (ЛАЙМ) -->
+    <section class="pt-1 reveal">
+      <div class="hero-lime-card p-5">
+        <div class="flex items-center justify-between gap-2 mb-1.5">
+          <span id="hero-eyebrow" class="text-xs font-semibold text-black/70">Наступне тренування</span>
+          <span id="hero-day-pill" class="text-[11px] font-bold bg-black/10 text-black px-2.5 py-1 rounded-full">Вівторок</span>
         </div>
-        <span id="hero-code" class="display text-acid text-5xl leading-none shrink-0">А</span>
+
+        <h1 id="hero-title" class="display text-[28px] sm:text-[32px] text-black tracking-tight">
+          Тренування А
+        </h1>
+        <p id="hero-meta" class="text-[13px] font-medium text-black/75 mt-1">
+          5 вправ · 45–50 хв · розігрів 6 хв
+        </p>
+
+        <div class="flex items-start gap-2 mt-3 mb-4 text-[12.5px] font-semibold text-black/85 leading-snug">
+          <span class="shrink-0 mt-0.5 text-[10px]">▲</span>
+          <span id="hero-highlight">Фокус: 1–2 чистих підтягування та запас 2–3 повторення</span>
+        </div>
+
+        <button type="button" id="hero-start-btn" class="w-full bg-black text-white font-bold text-[15px] py-3.5 px-5 rounded-full cursor-pointer active:scale-[0.98] transition">
+          Почати Тренування А
+        </button>
       </div>
     </section>
 
-    <!-- Компактні настанови тренера (згортаються, щоб вправи були одразу під рукою) -->
-    <section class="mb-5 reveal" style="animation-delay: 0.04s">
-      <details class="border border-line rounded-2xl bg-dim/70 px-4 py-3.5">
+    <!-- 2. КАРТКА «ЦЕЙ ТИЖДЕНЬ» (3 КІЛЬЦЯ + 2×2 ЧІПСИ) -->
+    <section class="surface-card p-5 reveal" style="animation-delay: 0.04s">
+      <div class="flex items-baseline justify-between gap-2 mb-4">
+        <h2 class="text-[17px] font-bold text-white">Цей тиждень</h2>
+        <span id="week-done-label" class="text-xs font-medium text-[#9a9aa6]">0 з 4 виконано</span>
+      </div>
+
+      <!-- 3 кільця прогресу -->
+      <div class="grid grid-cols-3 gap-2 mb-5 text-center">
+        <!-- Кільце 1: Сесії -->
+        <div class="flex flex-col items-center">
+          <div class="relative w-[78px] h-[78px]">
+            <svg viewBox="0 0 80 80" class="w-full h-full -rotate-90">
+              <circle cx="40" cy="40" r="32" fill="none" stroke="#24242b" stroke-width="7" />
+              <circle id="ring-sessions" cx="40" cy="40" r="32" fill="none" stroke="#d4ff33" stroke-width="7" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
+            </svg>
+            <div id="ring-sessions-val" class="absolute inset-0 flex items-center justify-center text-[15px] font-extrabold text-white tnum">0/4</div>
+          </div>
+          <div class="text-xs font-bold text-white mt-2">Сесії</div>
+          <div class="text-[11px] text-[#9a9aa6]">цього тижня</div>
+        </div>
+
+        <!-- Кільце 2: Активність -->
+        <div class="flex flex-col items-center">
+          <div class="relative w-[78px] h-[78px]">
+            <svg viewBox="0 0 80 80" class="w-full h-full -rotate-90">
+              <circle cx="40" cy="40" r="32" fill="none" stroke="#24242b" stroke-width="7" />
+              <circle id="ring-volume" cx="40" cy="40" r="32" fill="none" stroke="#5ce1e6" stroke-width="7" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
+            </svg>
+            <div id="ring-volume-val" class="absolute inset-0 flex items-center justify-center text-[15px] font-extrabold text-white tnum">0%</div>
+          </div>
+          <div class="text-xs font-bold text-white mt-2">Обсяг</div>
+          <div class="text-[11px] text-[#9a9aa6]">ціль 150 хв</div>
+        </div>
+
+        <!-- Кільце 3: Серія -->
+        <div class="flex flex-col items-center">
+          <div class="relative w-[78px] h-[78px]">
+            <svg viewBox="0 0 80 80" class="w-full h-full -rotate-90">
+              <circle cx="40" cy="40" r="32" fill="none" stroke="#24242b" stroke-width="7" />
+              <circle id="ring-streak" cx="40" cy="40" r="32" fill="none" stroke="#ff8a75" stroke-width="7" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
+            </svg>
+            <div id="ring-streak-val" class="absolute inset-0 flex items-center justify-center text-[15px] font-extrabold text-white tnum">0</div>
+          </div>
+          <div class="text-xs font-bold text-white mt-2">Серія</div>
+          <div id="ring-streak-sub" class="text-[11px] text-[#9a9aa6]">ціль 4 тижні</div>
+        </div>
+      </div>
+
+      <!-- Сітка 2×2 тренувань тижня -->
+      <div id="week-chips" class="grid grid-cols-2 gap-2.5"></div>
+    </section>
+
+    <!-- 3. КОМПАКТНА КАРТКА СЕРІЇ -->
+    <section class="surface-card px-5 py-4 flex items-center gap-4 reveal" style="animation-delay: 0.07s">
+      <div id="streak-big-num" class="display text-4xl text-acid tnum leading-none">0</div>
+      <div class="min-w-0">
+        <div id="streak-big-title" class="text-[15px] font-bold text-white">Старт серії</div>
+        <div id="streak-big-desc" class="text-xs text-[#9a9aa6] mt-0.5">Виконай 2 силові цього тижня, щоб запустити серію</div>
+      </div>
+    </section>
+
+    <!-- 4. СЕКЦІЯ «У ЦІЙ СЕСІЇ» -->
+    <section id="session-section" class="pt-2 space-y-3.5 reveal" style="animation-delay: 0.1s">
+      <div class="flex items-center justify-between gap-2 px-1">
+        <div>
+          <h2 class="text-[20px] font-extrabold text-white tracking-tight">У цій сесії</h2>
+          <p id="session-progress-text" class="text-xs text-[#9a9aa6] mt-0.5">0 / 0 пунктів виконано</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="reset-session-btn" class="pill pill-muted cursor-pointer active:scale-95 transition">
+            Скинути
+          </button>
+        </div>
+      </div>
+
+      <!-- Перемикач блоків (Segmented control) -->
+      <div id="block-switcher" class="segmented-control grid-cols-3"></div>
+
+      <!-- Згортувані настанови і безпека -->
+      <details class="surface-card px-4 py-3.5">
         <summary class="flex items-center justify-between gap-3">
-          <div class="min-w-0 flex-1">
+          <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="mono text-[10px] uppercase tracking-[0.16em] text-acid">Настанови і прогрес</span>
-              <span id="progress-counter" class="mono text-[11px] text-neutral-300">0 / 0 пунктів</span>
+              <span class="text-xs font-bold text-acid">Настанови тренера і безпека</span>
+              <span id="progress-pct-label" class="mono text-[11px] text-[#9a9aa6]">0%</span>
             </div>
             <div class="progress-track">
               <div id="session-progress-bar" class="progress-fill" style="width: 0%"></div>
             </div>
           </div>
-          <svg class="summary-chevron text-neutral-400 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <svg class="summary-chevron text-[#9a9aa6] shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </summary>
-        <div class="pt-3 mt-3 border-t border-line space-y-2.5">
-          <p id="coach-focus" class="text-xs text-neutral-200 leading-relaxed"></p>
-          <div class="flex items-start gap-2">
-            <span class="mono text-[10px] uppercase tracking-wider text-acid shrink-0 mt-0.5">Безпека:</span>
-            <p id="safety-reminder" class="text-xs text-neutral-400 leading-relaxed"></p>
-          </div>
-          <div class="flex items-start gap-2">
-            <span class="mono text-[10px] uppercase tracking-wider text-neutral-300 shrink-0 mt-0.5">Їжа:</span>
-            <p id="nutrition-tip" class="text-xs text-neutral-400 leading-relaxed"></p>
-          </div>
+        <div class="pt-3 mt-3 border-t border-white/5 space-y-2.5 text-xs leading-relaxed">
+          <p id="coach-focus" class="text-white/90"></p>
+          <p><span class="text-acid font-bold">Безпека: </span><span id="safety-reminder" class="text-[#9a9aa6]"></span></p>
+          <p><span class="text-white font-bold">Харчування: </span><span id="nutrition-tip" class="text-[#9a9aa6]"></span></p>
         </div>
       </details>
+
+      <!-- Вело-розігрів -->
+      <div id="cardio-section"></div>
+
+      <!-- Силові вправи -->
+      <div id="exercises-list" class="space-y-3"></div>
     </section>
-
-    <!-- Блок 00 · Вело (розігрів) -->
-    <section id="cardio-section" class="reveal" style="animation-delay: 0.08s"></section>
-
-    <!-- Силовий блок -->
-    <section class="pt-7 pb-3 reveal" style="animation-delay: 0.12s">
-      <div class="flex items-center justify-between gap-2 mb-2">
-        <h2 class="display text-2xl text-paper">Силовий блок</h2>
-        <div class="flex items-center gap-3">
-          <span id="exercises-count" class="mono text-[11px] uppercase tracking-[0.12em] text-neutral-500">5 вправ</span>
-          <button type="button" id="reset-session-btn" class="mono text-[10px] uppercase tracking-wider text-neutral-500 active:text-acid py-1 px-2 rounded-lg border border-line cursor-pointer">
-            Скинути
-          </button>
-        </div>
-      </div>
-      <div class="dotted"></div>
-    </section>
-
-    <section id="exercises-list" class="space-y-3.5"></section>
 
   </main>
 
-  <!-- ЗАФІКСОВАНИЙ НИЖНІЙ ТАЙМЕР ТРЕНУВАННЯ (точно над навігацією) -->
-  <div id="workout-dock" class="workout-dock">
+  <!-- ЗАФІКСОВАНИЙ НИЖНІЙ ТАЙМЕР-ДОК (з'являється лише під час активної сесії) -->
+  <div id="workout-dock" class="workout-dock is-hidden">
     <div class="max-w-2xl mx-auto">
-      <div class="pointer-events-auto bg-dim/95 backdrop-blur-md border border-line rounded-2xl p-3 shadow-2xl">
-        <!-- Верхній рядок (ховається в idle, щоб не займати місце) -->
-        <div id="dock-status-row" class="flex items-center justify-between gap-3 mb-2.5">
+      <div class="pointer-events-auto bg-[#1c1c22]/95 backdrop-blur-xl rounded-[22px] p-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.85)] border border-white/10">
+        <div class="flex items-center justify-between gap-3 mb-2.5">
           <div class="min-w-0">
-            <div id="dock-phase-label" class="mono text-[10px] uppercase tracking-[0.14em] text-acid truncate">Таймер тренування</div>
-            <div id="dock-exercise-name" class="text-xs text-neutral-200 truncate mt-0.5">Натисни «Старт»</div>
+            <div id="dock-phase-label" class="text-[11px] font-bold uppercase tracking-wider text-acid truncate">У роботі</div>
+            <div id="dock-exercise-name" class="text-xs font-medium text-white/90 truncate mt-0.5">—</div>
           </div>
           <div class="text-right shrink-0 flex items-baseline gap-3">
             <div>
-              <div class="mono text-[9px] uppercase tracking-wider text-neutral-500">Фаза</div>
+              <div class="text-[9px] font-semibold uppercase tracking-wider text-[#9a9aa6]">Фаза</div>
               <div id="dock-phase-timer" class="mono text-xl font-bold text-acid leading-none">00:00</div>
             </div>
-            <div class="border-l border-line pl-3">
-              <div class="mono text-[9px] uppercase tracking-wider text-neutral-500">Усього</div>
-              <div id="dock-total-timer" class="mono text-base font-semibold text-paper leading-none">00:00</div>
+            <div class="border-l border-white/10 pl-3">
+              <div class="text-[9px] font-semibold uppercase tracking-wider text-[#9a9aa6]">Усього</div>
+              <div id="dock-total-timer" class="mono text-base font-semibold text-white leading-none">00:00</div>
             </div>
           </div>
         </div>
-
-        <!-- Кнопки керування фазами -->
         <div id="dock-controls" class="flex items-center gap-2"></div>
       </div>
     </div>
@@ -145,8 +208,8 @@
   <nav aria-label="Головна навігація" class="app-nav">
     <div class="app-nav-grid">
       <a href="index.html" class="nav-tab active" aria-current="page">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M4 9v6"/><path d="M20 9v6"/><path d="M7 6v12"/><path d="M17 6v12"/><path d="M10 12h4"/></svg>
-        <span>Тренування</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Головна</span>
       </a>
       <a href="plan.html" class="nav-tab">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -164,76 +227,74 @@
   </nav>
 
   <!-- ЕКРАН ФІНІШУ + ФОРМА ЗВІТУ -->
-  <div id="finish-modal" class="fixed inset-0 z-50 bg-ink/98 backdrop-blur-md hidden overflow-y-auto">
+  <div id="finish-modal" class="fixed inset-0 z-50 bg-black/98 backdrop-blur-xl hidden overflow-y-auto">
     <div class="max-w-2xl mx-auto px-4 modal-sheet">
       <div class="flex items-center justify-between gap-3 mb-4">
-        <span class="tag tag-active">Фініш тренування</span>
-        <button type="button" id="close-finish-btn" class="mono text-xs uppercase tracking-wider text-neutral-300 border border-line rounded-full px-3.5 py-2 cursor-pointer">
+        <span class="pill pill-lime">Фініш тренування</span>
+        <button type="button" id="close-finish-btn" class="pill pill-muted cursor-pointer">
           ✕ Закрити
         </button>
       </div>
 
-      <h2 class="display text-4xl text-paper uppercase mb-1.5">ТРЕНУВАННЯ ЗАВЕРШЕНО</h2>
-      <p id="finish-subtitle" class="text-xs text-neutral-400 mb-5"></p>
+      <h2 class="display text-3xl text-white mb-1">Тренування завершено</h2>
+      <p id="finish-subtitle" class="text-xs text-[#9a9aa6] mb-5"></p>
 
-      <!-- Автоматичні підсумки по таймерах -->
-      <div class="grid grid-cols-3 gap-2 mb-5">
-        <div class="border border-line rounded-xl p-3 bg-dim/60">
-          <div class="mono text-[9px] uppercase tracking-wider text-neutral-500">Загалом</div>
-          <div id="fin-total-time" class="mono text-lg font-bold text-acid mt-1">00:00</div>
+      <div class="grid grid-cols-3 gap-2.5 mb-5">
+        <div class="surface-card p-3.5">
+          <div class="text-[11px] font-semibold text-[#9a9aa6]">Загалом</div>
+          <div id="fin-total-time" class="mono text-xl font-bold text-acid mt-1">00:00</div>
         </div>
-        <div class="border border-line rounded-xl p-3 bg-dim/60">
-          <div class="mono text-[9px] uppercase tracking-wider text-neutral-500">Робота</div>
-          <div id="fin-work-time" class="mono text-lg font-bold text-paper mt-1">00:00</div>
+        <div class="surface-card p-3.5">
+          <div class="text-[11px] font-semibold text-[#9a9aa6]">Робота</div>
+          <div id="fin-work-time" class="mono text-xl font-bold text-white mt-1">00:00</div>
         </div>
-        <div class="border border-line rounded-xl p-3 bg-dim/60">
-          <div class="mono text-[9px] uppercase tracking-wider text-neutral-500">Відпочинок</div>
-          <div id="fin-rest-time" class="mono text-lg font-bold text-paper mt-1">00:00</div>
+        <div class="surface-card p-3.5">
+          <div class="text-[11px] font-semibold text-[#9a9aa6]">Відпочинок</div>
+          <div id="fin-rest-time" class="mono text-xl font-bold text-white mt-1">00:00</div>
         </div>
       </div>
 
-      <div class="border border-line rounded-2xl p-4 bg-dim/40 mb-5">
-        <div class="mono text-[10px] uppercase tracking-[0.16em] text-acid mb-2.5">Зафіксовано по вправах</div>
-        <div id="fin-exercises-summary" class="space-y-2 text-xs text-neutral-300"></div>
+      <div class="surface-card p-4 mb-5">
+        <div class="text-xs font-bold text-acid mb-2.5">Зафіксовано по вправах</div>
+        <div id="fin-exercises-summary" class="space-y-2 text-xs text-white/85"></div>
       </div>
 
-      <!-- Форма додаткових даних для тренера -->
       <form id="finish-form" class="space-y-4">
-        <div class="mono text-[11px] uppercase tracking-[0.16em] text-acid">Параметри для звіту тренеру</div>
+        <div class="text-xs font-bold uppercase tracking-wider text-acid">Параметри для звіту тренеру</div>
 
         <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label for="f-bike-min" class="block mono text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">Вело (хв)</label>
+            <label for="f-bike-min" class="block text-[11px] font-semibold text-[#9a9aa6] mb-1.5">Вело (хв)</label>
             <input id="f-bike-min" type="number" inputmode="numeric" min="0" max="120" placeholder="6" class="field-input mono" />
           </div>
           <div>
-            <label for="f-bike-hr" class="block mono text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">Пульс</label>
+            <label for="f-bike-hr" class="block text-[11px] font-semibold text-[#9a9aa6] mb-1.5">Пульс</label>
             <input id="f-bike-hr" type="number" inputmode="numeric" min="60" max="220" placeholder="115" class="field-input mono" />
           </div>
           <div>
-            <label for="f-bike-rpm" class="block mono text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">Каденс</label>
+            <label for="f-bike-rpm" class="block text-[11px] font-semibold text-[#9a9aa6] mb-1.5">Каденс</label>
             <input id="f-bike-rpm" type="number" inputmode="numeric" min="40" max="140" placeholder="82" class="field-input mono" />
           </div>
         </div>
 
         <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label for="f-sleep" class="block mono text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">Сон (год)</label>
+            <label for="f-sleep" class="block text-[11px] font-semibold text-[#9a9aa6] mb-1.5">Сон (год)</label>
             <input id="f-sleep" type="number" inputmode="decimal" step="0.5" min="0" max="16" placeholder="7" class="field-input mono" />
           </div>
           <div>
-            <label for="f-energy" class="block mono text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">Енергія</label>
+            <label for="f-energy" class="block text-[11px] font-semibold text-[#9a9aa6] mb-1.5">Енергія</label>
             <input id="f-energy" type="number" inputmode="numeric" min="1" max="10" placeholder="7" class="field-input mono" />
           </div>
           <div>
-            <label for="f-soreness" class="block mono text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">Крепатура</label>
+            <label for="f-soreness" class="block text-[11px] font-semibold text-[#9a9aa6] mb-1.5">Крепатура</label>
             <input id="f-soreness" type="number" inputmode="numeric" min="0" max="10" placeholder="2" class="field-input mono" />
           </div>
         </div>
 
         <div class="grid sm:grid-cols-2 gap-3">
           <div>
-            <label for="f-shoulder" class="block mono text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">Ліве плече / суглоби</label>
+            <label for="f-shoulder" class="block text-[11px] font-semibold text-[#9a9aa6] mb-1.5">Ліве плече / суглоби</label>
             <select id="f-shoulder" class="field-input">
               <option value="Без болю, повністю комфортно">Без болю, повністю комфортно</option>
               <option value="Легкий дискомфорт (потрібно звернути увагу)">Легкий дискомфорт</option>
@@ -241,49 +302,44 @@
             </select>
           </div>
           <div>
-            <label for="f-weight" class="block mono text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">Ранкова вага (кг, опц.)</label>
+            <label for="f-weight" class="block text-[11px] font-semibold text-[#9a9aa6] mb-1.5">Ранкова вага (кг, опц.)</label>
             <input id="f-weight" type="number" inputmode="decimal" step="0.1" min="50" max="160" placeholder="96.7" class="field-input mono" />
           </div>
         </div>
 
         <div>
-          <label for="f-nutrition" class="block mono text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">Харчування, вода та голод</label>
+          <label for="f-nutrition" class="block text-[11px] font-semibold text-[#9a9aa6] mb-1.5">Харчування, вода та голод</label>
           <input id="f-nutrition" type="text" placeholder="Напр.: пообідав о 15:00, вода 1.5 л, голод помірний" class="field-input" />
         </div>
 
         <div>
-          <label for="f-notes" class="block mono text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">Зміни ваг / повторень або коментар</label>
+          <label for="f-notes" class="block text-[11px] font-semibold text-[#9a9aa6] mb-1.5">Зміни ваг / повторень або коментар</label>
           <textarea id="f-notes" rows="2" placeholder="Напр.: на підтягуваннях зробив 1 чисте + 1 не до кінця, решта за планом" class="field-input"></textarea>
         </div>
 
-        <button type="submit" class="w-full mono text-xs uppercase tracking-[0.14em] bg-acid text-ink font-bold py-4 rounded-2xl cursor-pointer active:scale-[0.99] transition">
+        <button type="submit" class="w-full bg-acid text-black font-extrabold text-sm py-4 rounded-full cursor-pointer active:scale-[0.98] transition">
           Сформувати і скопіювати звіт
         </button>
       </form>
 
-      <!-- Згенерований готовий звіт -->
       <div id="generated-report-box" class="mt-6 hidden">
         <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="mono text-[10px] uppercase tracking-[0.14em] text-acid">Готовий звіт</span>
+          <span class="text-xs font-bold text-acid">Готовий звіт</span>
           <div class="flex items-center gap-3">
-            <button type="button" id="share-report-btn" class="hidden mono text-[11px] uppercase tracking-wider text-acid underline cursor-pointer">
-              Поділитися
-            </button>
-            <button type="button" id="copy-again-btn" class="mono text-[11px] uppercase tracking-wider text-paper underline cursor-pointer">
-              Скопіювати
-            </button>
+            <button type="button" id="share-report-btn" class="hidden text-xs font-bold text-acid underline cursor-pointer">Поділитися</button>
+            <button type="button" id="copy-again-btn" class="text-xs font-bold text-white underline cursor-pointer">Скопіювати</button>
           </div>
         </div>
         <textarea id="generated-report-text" rows="11" readonly class="field-input mono text-xs leading-relaxed"></textarea>
-        <p class="text-xs text-neutral-400 mt-2">
+        <p class="text-xs text-[#9a9aa6] mt-2">
           Відкрий <strong>нову сесію</strong> в Antigravity або Codex і встав цей текст.
         </p>
       </div>
     </div>
   </div>
 
-  <script src="assets/data-snapshot.js?v=202612141345"></script>
-  <script src="assets/pwa.js?v=202612141345"></script>
+  <script src="assets/data-snapshot.js?v=202612150115"></script>
+  <script src="assets/pwa.js?v=202612150115"></script>
   <script>
     (function () {
       const data = window.FITNESS_DATA;
@@ -291,16 +347,114 @@
 
       const blocks = data.profile.program.blocks;
       const nextWorkout = data.workouts.next_workout;
-      let activeBlockId = nextWorkout.block_id || 1;
+      const sessionsLog = data.workouts.sessions || [];
+      const streaks = data.achievements?.streaks || { current_active_weeks: 0, current_workouts: 0 };
+
+      // Підтримка ?block=1|2|3 з plan.html
+      const urlBlock = Number(new URLSearchParams(location.search).get('block'));
+      let activeBlockId = blocks.some(b => b.id === urlBlock) ? urlBlock : (nextWorkout.block_id || 1);
       const BETWEEN_EXERCISES_REST_SEC = 120;
       const STATE_KEY = 'pt_workout_live_v2_block_';
       let restBeepFired = false;
 
-      // Оновити placeholder ранкової ваги з останнього запису
+      // Дата у верхньому рядку
+      const nowDate = new Date();
+      const dateStr = nowDate.toLocaleDateString('uk-UA', { weekday: 'long', day: 'numeric', month: 'long' });
+      const capDate = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
+      document.getElementById('top-date-phase').textContent = `${capDate} · Фаза 1`;
+
+      // Placeholder ранкової ваги
       const latestWeight = data.body_metrics?.summary?.latest_weight_kg;
       if (latestWeight) {
         const wInput = document.getElementById('f-weight');
         if (wInput) wInput.placeholder = String(latestWeight);
+      }
+
+      // Розрахунок прогресу поточного тижня (ПН–НД)
+      function getMonday(d) {
+        const dt = new Date(d);
+        const day = dt.getDay();
+        const diff = dt.getDate() - day + (day === 0 ? -6 : 1);
+        dt.setDate(diff);
+        dt.setHours(0, 0, 0, 0);
+        return dt;
+      }
+
+      function renderWeekOverview() {
+        const monday = getMonday(new Date());
+        const weekSessions = sessionsLog.filter(s => s.date && new Date(s.date) >= monday);
+        const doneCount = weekSessions.length;
+        const targetSessions = 4; // ПН вело, ВТ Блок А, СР вело, ПТ Блок Б
+        const totalMin = weekSessions.reduce((acc, s) => acc + (s.duration_min || 0), 0);
+        const targetMin = 150;
+        const volPct = Math.min(100, Math.round((totalMin / targetMin) * 100));
+        const activeWeeks = streaks.current_active_weeks || 0;
+        const C = 2 * Math.PI * 32; // ~201.06
+
+        document.getElementById('week-done-label').textContent = `${doneCount} з ${targetSessions} виконано`;
+        document.getElementById('ring-sessions-val').textContent = `${doneCount}/${targetSessions}`;
+        document.getElementById('ring-volume-val').textContent = `${volPct}%`;
+        document.getElementById('ring-streak-val').textContent = String(activeWeeks);
+
+        const setRing = (id, ratio) => {
+          const el = document.getElementById(id);
+          const clamped = Math.max(ratio > 0 ? 0.06 : 0, Math.min(1, ratio));
+          el.style.strokeDashoffset = String(C * (1 - clamped));
+        };
+        setRing('ring-sessions', doneCount / targetSessions);
+        setRing('ring-volume', volPct / 100);
+        setRing('ring-streak', activeWeeks / 4);
+
+        // Картка серії
+        document.getElementById('streak-big-num').textContent = String(activeWeeks);
+        if (activeWeeks > 0) {
+          document.getElementById('streak-big-title').textContent = `${activeWeeks} ${activeWeeks === 1 ? 'тиждень' : activeWeeks < 5 ? 'тижні' : 'тижнів'} поспіль`;
+          document.getElementById('streak-big-desc').textContent = 'Тримай ритм: 2 силові + вело цього тижня.';
+        } else {
+          document.getElementById('streak-big-title').textContent = 'Старт серії цього тижня';
+          document.getElementById('streak-big-desc').textContent = 'Виконай 2 силові цього тижня, щоб відкрити серію.';
+        }
+
+        // Сітка 2×2 сесій тижня
+        const weekPlan = [
+          { id: 'mon_bike', label: 'ПН · Вело', blockId: null, matchType: 'cycling', dayIdx: 1 },
+          { id: 'tue_a', label: 'ВТ · Блок А', blockId: 1, matchBlock: 1, dayIdx: 2 },
+          { id: 'wed_bike', label: 'СР · Вело', blockId: null, matchType: 'cycling', dayIdx: 3 },
+          { id: 'fri_b', label: 'ПТ · Блок Б', blockId: 2, matchBlock: 2, dayIdx: 5 }
+        ];
+
+        const chipsEl = document.getElementById('week-chips');
+        chipsEl.innerHTML = weekPlan.map(item => {
+          const isDone = weekSessions.some(s =>
+            (item.matchBlock && s.block_id === item.matchBlock) ||
+            (item.matchType && s.type === item.matchType && new Date(s.date).getDay() === item.dayIdx)
+          );
+          const isNext = !isDone && item.blockId === nextWorkout.block_id;
+          const cls = isDone ? 'is-done' : isNext ? 'is-next' : '';
+          const icon = isDone
+            ? `<span class="w-5 h-5 rounded-full bg-acid text-black flex items-center justify-center shrink-0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`
+            : `<span class="w-5 h-5 rounded-full border-2 ${isNext ? 'border-acid' : 'border-[#4a4a55]'} shrink-0"></span>`;
+          return `
+            <button type="button" data-week-block="${item.blockId || ''}" class="week-chip ${cls}">
+              ${icon}
+              <span class="truncate">${item.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        chipsEl.querySelectorAll('[data-week-block]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const bId = Number(btn.dataset.weekBlock);
+            if (bId) {
+              activeBlockId = bId;
+              session = loadSession(activeBlockId);
+              renderAll();
+              document.getElementById('session-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } else {
+              window.PT_PWA?.showToast('Сайклінг 25–30 хв: помірний темп, без силової');
+            }
+          });
+        });
       }
 
       function formatMMSS(totalSec) {
@@ -399,13 +553,9 @@
         if (session.phase === 'warmup') {
           session.warmupSec += elapsed;
         } else if (session.phase === 'exercise') {
-          if (session.exStats[session.activeExIdx]) {
-            session.exStats[session.activeExIdx].workSec += elapsed;
-          }
+          if (session.exStats[session.activeExIdx]) session.exStats[session.activeExIdx].workSec += elapsed;
         } else if (session.phase === 'rest_set') {
-          if (session.exStats[session.activeExIdx]) {
-            session.exStats[session.activeExIdx].restSec += elapsed;
-          }
+          if (session.exStats[session.activeExIdx]) session.exStats[session.activeExIdx].restSec += elapsed;
         } else if (session.phase === 'rest_between') {
           session.betweenRestSec += elapsed;
         }
@@ -422,15 +572,14 @@
         saveSession();
         syncWakeLock();
         renderAll();
+        document.getElementById('session-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
 
       function startExerciseAt(exIdx, setIdx) {
         const now = Date.now();
         if (!session.startedAt) session.startedAt = now;
         commitElapsedPhase(now);
-        if (session.phase === 'warmup') {
-          session.checked['cardio_done'] = true;
-        }
+        if (session.phase === 'warmup') session.checked['cardio_done'] = true;
         session.activeExIdx = exIdx;
         session.activeSetIdx = setIdx;
         session.phase = 'exercise';
@@ -450,9 +599,7 @@
         const ex = currentExercises[session.activeExIdx];
         const key = `ex_${session.activeExIdx}_set_${session.activeSetIdx}`;
         session.checked[key] = true;
-        if (session.exStats[session.activeExIdx]) {
-          session.exStats[session.activeExIdx].setsDone += 1;
-        }
+        if (session.exStats[session.activeExIdx]) session.exStats[session.activeExIdx].setsDone += 1;
 
         const hasMoreSets = session.activeSetIdx + 1 < ex.sets.length;
         const hasMoreExercises = session.activeExIdx + 1 < currentExercises.length;
@@ -519,9 +666,9 @@
         }
 
         const summaryHtml = [
-          `<div class="flex justify-between gap-2 pb-1.5 border-b border-line/60">
+          `<div class="flex justify-between gap-2 pb-2 border-b border-white/5">
             <span>Розігрів (вело)</span>
-            <span class="mono text-paper">${formatMMSS(session.warmupSec)}</span>
+            <span class="mono text-white">${formatMMSS(session.warmupSec)}</span>
           </div>`
         ].concat(currentExercises.map((ex, idx) => {
           const st = session.exStats[idx];
@@ -529,13 +676,13 @@
           return `
             <div class="flex justify-between gap-2">
               <span class="truncate">${ex.order}. ${ex.name}</span>
-              <span class="mono text-neutral-400 shrink-0">${checkedSets}/${ex.sets.length} · ${formatMMSS(st.workSec)}</span>
+              <span class="mono text-[#9a9aa6] shrink-0">${checkedSets}/${ex.sets.length} · ${formatMMSS(st.workSec)}</span>
             </div>
           `;
         })).concat([
-          `<div class="flex justify-between gap-2 pt-1.5 border-t border-line/60 text-neutral-400">
+          `<div class="flex justify-between gap-2 pt-2 border-t border-white/5 text-[#9a9aa6]">
             <span>Відпочинок між вправами</span>
-            <span class="mono text-paper">${formatMMSS(session.betweenRestSec)}</span>
+            <span class="mono text-white">${formatMMSS(session.betweenRestSec)}</span>
           </div>`
         ]).join('');
 
@@ -553,97 +700,96 @@
         const total = 1 + currentExercises.reduce((acc, ex) => acc + ex.sets.length, 0);
         const checkedCount = Object.values(session.checked).filter(Boolean).length;
         const pct = total ? Math.round((checkedCount / total) * 100) : 0;
-        document.getElementById('progress-counter').textContent = `${checkedCount} / ${total} пунктів`;
+        document.getElementById('session-progress-text').textContent = `${checkedCount} / ${total} пунктів виконано`;
+        document.getElementById('progress-pct-label').textContent = `${pct}%`;
         document.getElementById('session-progress-bar').style.width = `${pct}%`;
       }
 
       function renderDock() {
-        const statusRow = document.getElementById('dock-status-row');
+        const dock = document.getElementById('workout-dock');
+        const main = document.getElementById('main-container');
+        const topLive = document.getElementById('top-live-badge');
         const phaseLabel = document.getElementById('dock-phase-label');
         const exNameEl = document.getElementById('dock-exercise-name');
         const controls = document.getElementById('dock-controls');
-        const topStatus = document.getElementById('top-status-text');
         const ex = currentExercises[session.activeExIdx] || currentExercises[0];
 
         if (session.phase === 'idle') {
-          statusRow.classList.add('hidden');
-          topStatus.textContent = 'Готовий до старту';
-          controls.innerHTML = `
-            <button type="button" id="btn-start-workout" class="flex-1 mono text-xs uppercase tracking-[0.12em] bg-acid text-ink font-bold min-h-[46px] px-4 rounded-xl cursor-pointer active:scale-[0.98] transition">
-              ▶ Старт тренування
-            </button>
-            <button type="button" id="btn-open-finish" class="mono text-[11px] uppercase tracking-wider border border-line text-neutral-300 min-h-[46px] px-3.5 rounded-xl cursor-pointer">
-              Фініш
-            </button>
-          `;
-          document.getElementById('btn-start-workout').addEventListener('click', startWorkout);
-          document.getElementById('btn-open-finish').addEventListener('click', openFinishModal);
-        } else if (session.phase === 'warmup') {
-          statusRow.classList.remove('hidden');
-          topStatus.textContent = 'Розігрів (вело)';
+          dock.classList.add('is-hidden');
+          topLive.classList.add('hidden');
+          main.classList.remove('app-main-with-dock');
+          main.classList.add('app-main');
+          return;
+        }
+
+        dock.classList.remove('is-hidden');
+        main.classList.remove('app-main');
+        main.classList.add('app-main-with-dock');
+        topLive.classList.remove('hidden');
+
+        if (session.phase === 'warmup') {
+          topLive.textContent = '● Розігрів';
           phaseLabel.textContent = 'Розігрів на вело';
           exNameEl.textContent = `Далі → 01. ${currentExercises[0].name}`;
           controls.innerHTML = `
-            <button type="button" id="btn-start-first-ex" class="flex-1 mono text-xs uppercase tracking-[0.1em] bg-acid text-ink font-bold min-h-[46px] px-4 rounded-xl cursor-pointer active:scale-[0.98] transition">
+            <button type="button" id="btn-start-first-ex" class="flex-1 bg-acid text-black font-extrabold text-xs uppercase tracking-wide min-h-[46px] px-4 rounded-full cursor-pointer active:scale-[0.98] transition">
               Старт вправи 01 →
             </button>
-            <button type="button" id="btn-open-finish" class="mono text-[11px] uppercase tracking-wider border border-line text-neutral-300 min-h-[46px] px-3.5 rounded-xl cursor-pointer">
+            <button type="button" id="btn-open-finish" class="bg-[#2a2a33] text-white font-semibold text-xs min-h-[46px] px-4 rounded-full cursor-pointer">
               Фініш
             </button>
           `;
           document.getElementById('btn-start-first-ex').addEventListener('click', () => startExerciseAt(0, 0));
           document.getElementById('btn-open-finish').addEventListener('click', openFinishModal);
         } else if (session.phase === 'exercise') {
-          statusRow.classList.remove('hidden');
           const setObj = ex.sets[session.activeSetIdx];
-          topStatus.textContent = `Вправа ${ex.order} · Підхід ${session.activeSetIdx + 1}`;
+          topLive.textContent = `● Вправа ${ex.order}`;
           phaseLabel.textContent = `У роботі · Підхід ${session.activeSetIdx + 1}/${ex.sets.length}`;
           exNameEl.textContent = `${ex.order}. ${ex.name} (${setObj ? setObj.target : ''})`;
           controls.innerHTML = `
-            <button type="button" id="btn-done-set" class="flex-1 mono text-xs uppercase tracking-[0.1em] bg-acid text-ink font-bold min-h-[48px] px-4 rounded-xl cursor-pointer active:scale-[0.98] transition">
+            <button type="button" id="btn-done-set" class="flex-1 bg-acid text-black font-extrabold text-xs uppercase tracking-wide min-h-[48px] px-4 rounded-full cursor-pointer active:scale-[0.98] transition">
               ✓ Виконав → Відпочинок
             </button>
-            <button type="button" id="btn-open-finish" class="mono text-[11px] uppercase tracking-wider border border-line text-neutral-300 min-h-[48px] px-3.5 rounded-xl cursor-pointer">
+            <button type="button" id="btn-open-finish" class="bg-[#2a2a33] text-white font-semibold text-xs min-h-[48px] px-4 rounded-full cursor-pointer">
               Фініш
             </button>
           `;
           document.getElementById('btn-done-set').addEventListener('click', completeCurrentSet);
           document.getElementById('btn-open-finish').addEventListener('click', openFinishModal);
         } else if (session.phase === 'rest_set') {
-          statusRow.classList.remove('hidden');
-          topStatus.textContent = 'Відпочинок між підходами';
+          topLive.textContent = '● Відпочинок';
           phaseLabel.textContent = `Відпочинок · Далі підхід ${session.activeSetIdx + 1}/${ex.sets.length}`;
           exNameEl.textContent = `${ex.order}. ${ex.name}`;
           controls.innerHTML = `
-            <button type="button" id="btn-next-set" class="flex-1 mono text-xs uppercase tracking-[0.1em] bg-acid text-ink font-bold min-h-[48px] px-3 rounded-xl cursor-pointer active:scale-[0.98] transition">
+            <button type="button" id="btn-next-set" class="flex-1 bg-acid text-black font-extrabold text-xs uppercase tracking-wide min-h-[48px] px-3 rounded-full cursor-pointer active:scale-[0.98] transition">
               ▶ Підхід ${session.activeSetIdx + 1}
             </button>
-            <button type="button" id="btn-plus-15" class="mono text-xs border border-line text-neutral-200 min-h-[48px] px-3.5 rounded-xl cursor-pointer">+15с</button>
-            <button type="button" id="btn-open-finish" class="mono text-[11px] uppercase tracking-wider border border-line text-neutral-300 min-h-[48px] px-3 rounded-xl cursor-pointer">Фініш</button>
+            <button type="button" id="btn-plus-15" class="bg-[#2a2a33] text-white mono text-xs font-bold min-h-[48px] px-3.5 rounded-full cursor-pointer">+15с</button>
+            <button type="button" id="btn-open-finish" class="bg-[#2a2a33] text-white font-semibold text-xs min-h-[48px] px-3.5 rounded-full cursor-pointer">Фініш</button>
           `;
           document.getElementById('btn-next-set').addEventListener('click', skipOrNextFromRest);
           document.getElementById('btn-plus-15').addEventListener('click', () => addRestTime(15));
           document.getElementById('btn-open-finish').addEventListener('click', openFinishModal);
         } else if (session.phase === 'rest_between') {
-          statusRow.classList.remove('hidden');
-          topStatus.textContent = 'Відпочинок між вправами';
+          topLive.textContent = '● Перехід';
           phaseLabel.textContent = 'Відпочинок між вправами';
           exNameEl.textContent = `Далі → ${ex.order}. ${ex.name}`;
           controls.innerHTML = `
-            <button type="button" id="btn-next-ex" class="flex-1 mono text-xs uppercase tracking-[0.1em] bg-acid text-ink font-bold min-h-[48px] px-3 rounded-xl cursor-pointer active:scale-[0.98] transition">
+            <button type="button" id="btn-next-ex" class="flex-1 bg-acid text-black font-extrabold text-xs uppercase tracking-wide min-h-[48px] px-3 rounded-full cursor-pointer active:scale-[0.98] transition">
               ▶ Вправа ${ex.order}
             </button>
-            <button type="button" id="btn-plus-15" class="mono text-xs border border-line text-neutral-200 min-h-[48px] px-3.5 rounded-xl cursor-pointer">+15с</button>
-            <button type="button" id="btn-open-finish" class="mono text-[11px] uppercase tracking-wider border border-line text-neutral-300 min-h-[48px] px-3 rounded-xl cursor-pointer">Фініш</button>
+            <button type="button" id="btn-plus-15" class="bg-[#2a2a33] text-white mono text-xs font-bold min-h-[48px] px-3.5 rounded-full cursor-pointer">+15с</button>
+            <button type="button" id="btn-open-finish" class="bg-[#2a2a33] text-white font-semibold text-xs min-h-[48px] px-3.5 rounded-full cursor-pointer">Фініш</button>
           `;
           document.getElementById('btn-next-ex').addEventListener('click', skipOrNextFromRest);
           document.getElementById('btn-plus-15').addEventListener('click', () => addRestTime(15));
           document.getElementById('btn-open-finish').addEventListener('click', openFinishModal);
         } else if (session.phase === 'finished') {
-          statusRow.classList.add('hidden');
-          topStatus.textContent = 'Завершено';
+          topLive.textContent = '✓ Готово';
+          phaseLabel.textContent = 'Тренування завершено';
+          exNameEl.textContent = 'Сформуй звіт для тренера';
           controls.innerHTML = `
-            <button type="button" id="btn-reopen-finish" class="flex-1 mono text-xs uppercase tracking-[0.12em] bg-acid text-ink font-bold min-h-[46px] px-4 rounded-xl cursor-pointer">
+            <button type="button" id="btn-reopen-finish" class="flex-1 bg-acid text-black font-extrabold text-xs uppercase tracking-wide min-h-[46px] px-4 rounded-full cursor-pointer">
               Відкрити екран фінішу і звіт
             </button>
           `;
@@ -659,16 +805,10 @@
         const now = Date.now();
         const totalEl = document.getElementById('dock-total-timer');
         const phaseEl = document.getElementById('dock-phase-timer');
-
-        if (!session.startedAt) {
-          totalEl.textContent = '00:00';
-          phaseEl.textContent = '00:00';
-          return;
-        }
+        if (!session.startedAt) return;
 
         const endRef = session.finishedAt || now;
         totalEl.textContent = formatMMSS((endRef - session.startedAt) / 1000);
-
         if (!session.phaseStartedAt) {
           phaseEl.textContent = '00:00';
           return;
@@ -684,7 +824,7 @@
               window.PT_PWA?.haptic([80, 60, 80]);
             }
             phaseEl.textContent = `+${formatMMSS(Math.abs(left))}`;
-            phaseEl.className = 'mono text-xl font-bold text-paper leading-none';
+            phaseEl.className = 'mono text-xl font-bold text-white leading-none';
           } else {
             phaseEl.textContent = formatMMSS(left);
             phaseEl.className = 'mono text-xl font-bold text-acid leading-none';
@@ -700,23 +840,32 @@
         const isNext = activeBlockId === nextWorkout.block_id;
         currentExercises = buildExercisesForBlock(activeBlockId);
 
-        document.getElementById('top-block-indicator').textContent = `Блок ${block.code} · ${block.id === 3 ? 'Фаза 2' : 'Фаза 1'}`;
-        document.getElementById('hero-code').textContent = block.code;
-        document.getElementById('hero-badge').textContent = isNext ? nextWorkout.scheduled_label : block.day_recommended;
-        document.getElementById('hero-badge').className = isNext ? 'tag tag-active' : 'tag';
-        document.getElementById('hero-duration').textContent = `${block.duration_min} хв · ${block.intensity}`;
-        document.getElementById('hero-title').textContent = block.title;
-
-        document.getElementById('coach-focus').textContent = isNext
+        // Hero-картка
+        document.getElementById('hero-eyebrow').textContent = isNext ? 'Наступне тренування' : `Обраний блок · ${block.id === 3 ? 'Фаза 2' : 'Фаза 1'}`;
+        document.getElementById('hero-day-pill').textContent = isNext ? nextWorkout.scheduled_label : block.day_recommended;
+        document.getElementById('hero-title').textContent = `Блок ${block.code} · ${block.title}`;
+        document.getElementById('hero-meta').textContent = `${currentExercises.length} вправ · ${block.duration_min} хв · розігрів ${block.cardio.duration_min} хв`;
+        document.getElementById('hero-highlight').textContent = isNext
           ? nextWorkout.coach_focus
-          : `Плановий блок (${block.day_recommended}). Короткий вело-розігрів 5–7 хв, далі якісна силова із запасом 2–3 повторення.`;
+          : `Плановий блок (${block.day_recommended}). Якісна техніка із запасом 2–3 повторення.`;
+
+        const heroBtn = document.getElementById('hero-start-btn');
+        if (session.phase === 'idle') {
+          heroBtn.textContent = `Почати Тренування ${block.code}`;
+        } else if (session.phase === 'finished') {
+          heroBtn.textContent = `Відкрити підсумок і звіт`;
+        } else {
+          heroBtn.textContent = `Продовжити Тренування ${block.code} ↓`;
+        }
+
+        document.getElementById('coach-focus').textContent = isNext ? nextWorkout.coach_focus : `Блок ${block.code}: ${block.title}.`;
         document.getElementById('safety-reminder').textContent = nextWorkout.safety_reminder;
         document.getElementById('nutrition-tip').textContent = nextWorkout.nutrition_tip;
 
-        // Перемикач блоків (рівна сітка 3 колонки)
+        // Segmented перемикач блоків
         const switcher = document.getElementById('block-switcher');
         switcher.innerHTML = blocks.map(b => `
-          <button type="button" data-block-btn="${b.id}" class="mono text-[11px] uppercase tracking-wider min-h-[40px] rounded-xl border transition cursor-pointer ${b.id === activeBlockId ? 'border-acid text-acid bg-acid/10 font-bold' : 'border-line text-neutral-400 bg-dim/50'}">
+          <button type="button" data-block-btn="${b.id}" class="segmented-btn ${b.id === activeBlockId ? 'active' : ''}">
             Блок ${b.code}${b.id === nextWorkout.block_id ? ' ★' : ''}
           </button>
         `).join('');
@@ -737,32 +886,25 @@
           cadence_target: block.cardio.cadence_rpm
         };
         document.getElementById('cardio-section').innerHTML = `
-          <div class="flex items-end justify-between mb-2.5">
-            <h2 class="display text-xl text-paper">00 · Вело-розігрів</h2>
-            <span class="mono text-[11px] text-neutral-500">${formatMMSS(session.warmupSec)}</span>
-          </div>
-          <div class="border ${session.phase === 'warmup' ? 'border-acid' : 'border-line'} rounded-2xl overflow-hidden bg-dim/60">
-            <div class="p-4 flex items-center justify-between gap-3">
-              <div>
-                <div class="flex items-baseline gap-1.5">
-                  <span class="display text-4xl text-acid">${cardio.duration_min}</span>
-                  <span class="mono text-xs uppercase text-neutral-400">хв</span>
-                  <span class="mono text-xs text-neutral-500 ml-2">${cardio.hr_target} · ${cardio.cadence_target} об/хв</span>
-                </div>
-                <p class="text-xs text-neutral-400 mt-1">${cardio.intensity}</p>
+          <div class="exercise-card ${session.phase === 'warmup' ? 'is-active' : ''} p-4 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="pill pill-muted text-[11px]">00 · Розігрів</span>
+                <span class="mono text-xs text-[#9a9aa6]">${formatMMSS(session.warmupSec)}</span>
               </div>
-              <label class="check flex items-center gap-2 shrink-0">
-                <input type="checkbox" data-check-key="cardio_done" ${session.checked['cardio_done'] ? 'checked' : ''} />
-                <span class="box">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                </span>
-              </label>
+              <div class="text-base font-bold text-white mt-2">${cardio.duration_min} хв велотренажер</div>
+              <div class="text-xs text-[#9a9aa6] mt-0.5">${cardio.hr_target} · ${cardio.cadence_target} об/хв · ${cardio.intensity}</div>
             </div>
+            <label class="check flex items-center shrink-0">
+              <input type="checkbox" data-check-key="cardio_done" ${session.checked['cardio_done'] ? 'checked' : ''} />
+              <span class="box">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+            </label>
           </div>
         `;
 
         // Силові вправи
-        document.getElementById('exercises-count').textContent = `${currentExercises.length} вправ`;
         document.getElementById('exercises-list').innerHTML = currentExercises.map((ex, idx) => {
           const isActiveCard = (session.phase === 'exercise' || session.phase === 'rest_set') && session.activeExIdx === idx;
           const st = session.exStats[idx] || { workSec: 0, restSec: 0 };
@@ -773,39 +915,38 @@
               <label class="check flex items-center gap-3 ${isCurrentSet ? 'set-row-active' : ''}">
                 <input type="checkbox" data-check-key="${key}" ${session.checked[key] ? 'checked' : ''} />
                 <span class="box">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0a0a0a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
                 </span>
                 <span class="label flex-1 flex items-baseline justify-between gap-2 min-w-0">
-                  <span class="text-sm text-neutral-200 truncate">${s.label}${s.weight && s.weight !== '—' ? ` <span class="mono text-xs text-neutral-400">· ${s.weight}</span>` : ''}</span>
-                  <span class="mono text-paper text-sm font-semibold shrink-0">${s.target}</span>
+                  <span class="text-sm font-medium text-white/90 truncate">${s.label}${s.weight && s.weight !== '—' ? ` <span class="text-xs text-[#9a9aa6]">· ${s.weight}</span>` : ''}</span>
+                  <span class="mono text-sm font-bold text-white shrink-0">${s.target}</span>
                 </span>
               </label>
             `;
           }).join('');
 
           return `
-            <article data-ex-card="${idx}" class="exercise-card ${isActiveCard ? 'is-active' : ''} border border-line rounded-2xl p-4 bg-dim/35 transition">
-              <div class="flex items-start gap-3">
-                <span class="num display text-3xl text-neutral-600 mono leading-none pt-0.5">${ex.order}</span>
-                <div class="flex-1 min-w-0">
-                  <h3 class="display text-xl text-paper leading-tight">${ex.name}</h3>
-                  <div class="mono text-[10px] uppercase tracking-wider text-acid mt-1">${ex.target_weight}</div>
+            <article data-ex-card="${idx}" class="exercise-card ${isActiveCard ? 'is-active' : ''} p-4">
+              <div class="flex items-start justify-between gap-3 mb-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold text-acid">${ex.order} · ${ex.target_weight}</div>
+                  <h3 class="text-[17px] font-extrabold text-white leading-snug mt-0.5">${ex.name}</h3>
                 </div>
-                <button type="button" data-start-ex="${idx}" class="tag ${isActiveCard ? 'tag-active' : ''} min-h-[34px] cursor-pointer shrink-0">
+                <button type="button" data-start-ex="${idx}" class="pill ${isActiveCard ? 'pill-lime' : 'pill-muted'} cursor-pointer shrink-0 min-h-[34px]">
                   ${isActiveCard ? '● Активна' : '▶ Старт'}
                 </button>
               </div>
 
-              <div class="mt-3 pt-2.5 border-t border-line/60 flex items-center justify-between gap-2">
-                <span class="mono text-[10px] text-neutral-500">${ex.subtitle || ''}</span>
-                <span class="mono text-[10px] text-neutral-500 shrink-0">${formatMMSS(st.workSec)} / ${formatMMSS(st.restSec)}</span>
+              <div class="flex items-center justify-between text-[11px] text-[#9a9aa6] mb-2">
+                <span>${ex.subtitle || ''}</span>
+                <span class="mono">${formatMMSS(st.workSec)} / ${formatMMSS(st.restSec)}</span>
               </div>
 
-              <div class="mt-2 space-y-1">${setsHtml}</div>
+              <div class="space-y-1">${setsHtml}</div>
 
               ${ex.note ? `
-                <div class="mt-3 pt-2.5 border-t border-line/60 text-xs text-neutral-400 leading-relaxed">
-                  <span class="text-acid mono uppercase tracking-wider mr-1">Примітка:</span>${ex.note}
+                <div class="mt-3 pt-2.5 border-t border-white/5 text-xs text-[#9a9aa6] leading-relaxed">
+                  ${ex.note}
                 </div>
               ` : ''}
             </article>
@@ -833,6 +974,17 @@
         renderDock();
       }
 
+      document.getElementById('hero-start-btn').addEventListener('click', () => {
+        if (session.phase === 'idle') {
+          startWorkout();
+        } else if (session.phase === 'finished') {
+          document.getElementById('finish-modal').classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        } else {
+          document.getElementById('session-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
       document.getElementById('reset-session-btn').addEventListener('click', () => {
         if (!confirm('Скинути таймери та галочки цього тренування?')) return;
         session = defaultSession(activeBlockId);
@@ -843,7 +995,6 @@
 
       document.getElementById('close-finish-btn').addEventListener('click', closeFinishModal);
 
-      // Генерація готового звіту
       document.getElementById('finish-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const block = blocks.find(b => b.id === activeBlockId) || blocks[0];
@@ -894,9 +1045,7 @@
         textarea.value = report;
         const box = document.getElementById('generated-report-box');
         box.classList.remove('hidden');
-        if (navigator.share) {
-          document.getElementById('share-report-btn').classList.remove('hidden');
-        }
+        if (navigator.share) document.getElementById('share-report-btn').classList.remove('hidden');
         navigator.clipboard?.writeText(report).then(() => {
           window.PT_PWA?.showToast('Звіт скопійовано в буфер обміну');
         }).catch(() => {});
@@ -907,9 +1056,7 @@
         const text = document.getElementById('generated-report-text').value;
         navigator.clipboard?.writeText(text).then(() => {
           document.getElementById('copy-again-btn').textContent = 'Скопійовано ✓';
-          setTimeout(() => {
-            document.getElementById('copy-again-btn').textContent = 'Скопіювати';
-          }, 2000);
+          setTimeout(() => { document.getElementById('copy-again-btn').textContent = 'Скопіювати'; }, 2000);
         });
       });
 
@@ -918,6 +1065,7 @@
         navigator.share?.({ title: 'Звіт тренування', text }).catch(() => {});
       });
 
+      renderWeekOverview();
       renderAll();
       syncWakeLock();
       setInterval(updateLiveTimers, 1000);

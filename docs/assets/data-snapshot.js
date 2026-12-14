@@ -1,4 +1,3 @@
-// Автоматично згенеровано з data/*.json — не редагувати вручну
 window.FITNESS_DATA = {
   "profile": {
     "updated_at": "2026-12-13",
@@ -348,7 +347,7 @@ window.FITNESS_DATA = {
     }
   },
   "workouts": {
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-14",
     "next_workout": {
       "block_id": 1,
       "code": "А",
@@ -356,9 +355,9 @@ window.FITNESS_DATA = {
       "scheduled_label": "Фаза 1 · Вівторок, 15.12.2026",
       "estimated_duration_min": "45-50",
       "intensity": "Помірна (RIR 2-3)",
-      "coach_focus": "Перше тренування після перерви >4 тижнів. Головна задача — повернути тонус без «убивання» себе: робимо короткий 5-7 хв розігрів на вело (не 30 хв!), ставимо підтягування першими на свіжі сили, залишаємо 2-3 повторення в запасі, щоб на 2-й день була легка крепатура, а не розбитість.",
-      "safety_reminder": "Ліве плече зараз спокійне — бережи його на жимі лежачи (лопатки зведені, лікті під ~45°). Перевір кріплення PowerPullup X9 перед підтягуваннями.",
-      "nutrition_tip": "Почни завтра 5-денний аудит харчування (logs/nutrition_audit_5days.md): просто чесно записуй усе, що їси. Після тренування — нормальний обід або вечеря з білком (або порція Iso Whey Zero, якщо до їжі далеко).",
+      "coach_focus": "Перша силова після перерви >4 тижнів (після 30 хв сайклінгу в понеділок). Обов'язково виспись напередодні (7+ год після 5:40 минулої ночі). Робимо короткий 5-7 хв розігрів на вело, ставимо підтягування першими на свіжі сили, а на Goblet squat тримаємо RIR 2-3 (якщо ноги ще відчувають вчорашні підйоми стоячи — зупинись на 10 повт.).",
+      "safety_reminder": "Ліве плече спокійне — бережи його на жимі лежачи (лопатки зведені, лікті під ~45°). Перевір кріплення PowerPullup X9 перед підтягуваннями. Якщо сон знову <6 год — зменш обсяг на 1 підхід.",
+      "nutrition_tip": "Розділення вело й силової вже прибрало сильний голод після кардіо — тримаємо цей ритм. Після силової — повноцінний прийом їжі з білком (або порція Iso Whey Zero) і продовжуємо 5-денний аудит харчування.",
       "cardio": {
         "name": "Вело — легкий суглобовий розігрів",
         "duration_min": "5-7",
@@ -540,7 +539,56 @@ window.FITNESS_DATA = {
         }
       ]
     },
-    "sessions": []
+    "sessions": [
+      {
+        "id": "2026-12-14_cycling",
+        "date": "2026-12-14",
+        "start_time": "17:40",
+        "end_time": "18:10",
+        "type": "cycling",
+        "block_id": 4,
+        "title": "Сайклінг · Kaleigh Cohen Cycling",
+        "duration_min": 30,
+        "duration_exact": "0:30:04",
+        "rpe": 7,
+        "summary": "30:04 на велостанку (Kaleigh Cohen): сер. пульс 134 уд/хв (78% часу в зонах 1–2), каденс 84 об/хв, опір 1–5 обертів із підйомами стоячи. Плече спокійне, сильного голоду після тренування не було.",
+        "cardio": {
+          "instructor": "Kaleigh Cohen Cycling",
+          "video_url": "https://www.youtube.com/watch?v=bZ4XDYmIQyk",
+          "active_kcal": 219,
+          "total_kcal": 278,
+          "avg_hr": 134,
+          "min_hr": 90,
+          "max_hr": 159,
+          "avg_cadence_rpm": 84,
+          "min_cadence_rpm": 65,
+          "max_cadence_rpm": 102,
+          "resistance_turns": "1-5",
+          "hr_zones_sec": {
+            "zone_1": 675,
+            "zone_2": 722,
+            "zone_3": 390,
+            "zone_4": 10,
+            "zone_5": 0
+          },
+          "hr_recovery_bpm": {
+            "end": 119,
+            "min_1": 122,
+            "min_2": 116
+          }
+        },
+        "exercises": [],
+        "recovery": {
+          "sleep_hours": 5.67,
+          "energy_1_10": 6.5,
+          "soreness_note": "Невелика крепатура в ногах після підйомів стоячи",
+          "left_shoulder_pain": false,
+          "joint_discomfort": false,
+          "post_workout_hunger": "Низький (сильного голоду не було)"
+        },
+        "log_file": "logs/workouts/2026-12-14_cardio.md"
+      }
+    ]
   },
   "body_metrics": {
     "updated_at": "2026-12-14",
@@ -588,7 +636,7 @@ window.FITNESS_DATA = {
     ]
   },
   "nutrition_log": {
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-14",
     "targets": {
       "protein_g_min": 120,
       "protein_g_max": 150,
@@ -602,16 +650,28 @@ window.FITNESS_DATA = {
       "Режим сну: ~03:00 ± 30 хв → ~10:00 ± 30 хв (~7 год).",
       "Запущено 5-денний аудит харчування (logs/nutrition_audit_5days.md) з 14.12.2026 без жорстких заборон, щоб знайти реальні точки дефіциту."
     ],
-    "entries": []
+    "entries": [
+      {
+        "date": "2026-12-14",
+        "protein_g": null,
+        "calories_kcal": null,
+        "water_l": null,
+        "water_note": "Пив воду (точний обсяг не підтверджено)",
+        "sleep_hours": 5.67,
+        "sleep_note": "5 год 40 хв — недосип через пізній відбій",
+        "post_workout_hunger": "Низький — сильного голоду після окремого сайклінгу не було (на відміну від поєднання вело + силова)",
+        "notes": "День 1 Фази 1 (Сайклінг 30 хв). Важливе підтвердження: розділення вело й силової прибрало різкий голод після тренування."
+      }
+    ]
   },
   "achievements": {
     "updated_at": "2026-12-14",
     "streaks": {
-      "current_workouts": 0,
-      "best_workouts": 0,
-      "current_active_weeks": 0,
-      "best_active_weeks": 0,
-      "total_logged_workouts": 0
+      "current_workouts": 1,
+      "best_workouts": 1,
+      "current_active_weeks": 1,
+      "best_active_weeks": 1,
+      "total_logged_workouts": 1
     },
     "personal_records": [
       {
