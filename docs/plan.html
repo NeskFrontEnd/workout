@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0a0a0a" />
+  <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Тренер" />
@@ -22,110 +22,96 @@
   <script src="assets/tailwind-config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/theme.css?v=202612142227" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme.css?v=202612150114" />
 </head>
 <body class="min-h-screen">
 
   <header class="app-header">
     <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 min-w-0">
-        <span class="pulse-dot"></span>
-        <span class="mono text-[11px] uppercase tracking-[0.12em] text-neutral-200 truncate">Програма і база</span>
-      </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <span class="mono text-[10px] uppercase tracking-[0.12em] text-neutral-500">Фаза 1</span>
-        <button type="button" id="pwa-refresh-btn" class="icon-btn" aria-label="Оновити сторінку" title="Оновити дані">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-        </button>
-      </div>
+      <div class="text-[13px] font-medium text-[#9a9aa6]">План і система</div>
+      <button type="button" id="pwa-refresh-btn" class="icon-btn" aria-label="Оновити дані" title="Оновити дані">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      </button>
     </div>
   </header>
 
-  <main class="max-w-2xl mx-auto px-4 app-main">
+  <main class="max-w-2xl mx-auto px-4 app-main space-y-4">
 
-    <section class="pt-5 pb-4 reveal">
-      <div class="mono text-[10px] uppercase tracking-[0.18em] text-acid mb-1.5">Система тренувань</div>
-      <h1 class="display text-[clamp(2.2rem,9vw,3.6rem)] text-paper uppercase">
-        ПЛАН <span class="text-neutral-500">+ ХАРЧУВАННЯ</span>
-      </h1>
-      <p id="goal-summary" class="text-xs text-neutral-300 leading-relaxed mt-3"></p>
-
-      <!-- Швидкі якорі по сторінці -->
-      <div class="grid grid-cols-4 gap-1.5 mt-4">
-        <a href="#sec-schedule" class="tag text-center py-2">Графік</a>
-        <a href="#sec-blocks" class="tag text-center py-2">Блоки</a>
-        <a href="#sec-nutrition" class="tag text-center py-2">Їжа</a>
-        <a href="#sec-inventory" class="tag text-center py-2">Інвентар</a>
+    <!-- Картка поточного тижня (як на скріні 2) -->
+    <section class="pt-1 reveal">
+      <div class="surface-card p-5">
+        <div class="text-xs font-medium text-[#9a9aa6]">Фаза 1 · 2 силові + 2 вело</div>
+        <h1 class="display text-[32px] text-white mt-1">
+          Тиждень <span id="plan-week-num">1</span> <span class="text-[#63636e]">з 4</span>
+        </h1>
+        <div id="plan-sessions-done" class="text-xs font-medium text-[#9a9aa6] mt-1.5">0 з 4 сесій виконано</div>
+        <!-- Сегментована шкала прогресу -->
+        <div id="week-segments" class="grid grid-cols-4 gap-2 mt-4"></div>
       </div>
     </section>
 
-    <!-- Тижневий графік -->
-    <section id="sec-schedule" class="mt-5 scroll-mt-24 reveal" style="animation-delay: 0.05s">
-      <div class="flex items-end justify-between mb-2.5">
-        <h2 class="display text-2xl text-paper">Тижневий графік</h2>
-        <span class="mono text-[10px] text-neutral-500">13:00–14:00 / 17:00–18:00</span>
-      </div>
-      <div id="schedule-grid" class="grid gap-2.5"></div>
-    </section>
-
-    <!-- Усі 3 блоки -->
-    <section id="sec-blocks" class="mt-8 scroll-mt-24 reveal" style="animation-delay: 0.08s">
-      <div class="flex items-end justify-between mb-2">
-        <h2 class="display text-2xl text-paper">Повна програма</h2>
-        <span class="mono text-[10px] uppercase tracking-[0.14em] text-neutral-500">Блоки А · Б · В</span>
-      </div>
-      <div class="dotted mb-4"></div>
-      <div id="blocks-container" class="space-y-4"></div>
-    </section>
-
-    <!-- Правила прогресії -->
-    <section class="mt-8 reveal" style="animation-delay: 0.12s">
-      <h2 class="display text-2xl text-paper mb-2">Правила прогресії та безпеки</h2>
-      <div class="dotted mb-4"></div>
-      <div class="border border-line rounded-2xl p-4 bg-dim/50">
-        <ul id="progression-rules" class="space-y-2.5 text-xs text-neutral-300 leading-relaxed"></ul>
+    <!-- Segmented Control усередині сторінки -->
+    <section class="reveal" style="animation-delay: 0.04s">
+      <div class="segmented-control grid-cols-3" role="tablist">
+        <button type="button" data-plan-tab="program" class="segmented-btn active" role="tab">Програма</button>
+        <button type="button" data-plan-tab="nutrition" class="segmented-btn" role="tab">Харчування</button>
+        <button type="button" data-plan-tab="inventory" class="segmented-btn" role="tab">Інвентар</button>
       </div>
     </section>
 
-    <!-- Харчування та відновлення -->
-    <section id="sec-nutrition" class="mt-8 scroll-mt-24 reveal" style="animation-delay: 0.15s">
-      <div class="flex items-end justify-between mb-2">
-        <h2 class="display text-2xl text-paper">Харчування і сон</h2>
-        <span class="mono text-[10px] uppercase tracking-[0.14em] text-acid">Ціль: 85 кг</span>
-      </div>
-      <div class="dotted mb-4"></div>
+    <!-- Вкладка 1: Програма -->
+    <div id="tab-program" class="space-y-3.5 reveal" style="animation-delay: 0.08s">
+      <div id="blocks-container" class="space-y-3.5"></div>
 
-      <div class="border border-line rounded-2xl overflow-hidden mb-3.5">
-        <div class="bg-dim px-4 py-2.5 border-b border-line">
-          <span class="mono text-[10px] uppercase tracking-[0.16em] text-acid">Вікна прийомів їжі</span>
+      <section class="surface-card p-5">
+        <h2 class="text-[17px] font-bold text-white mb-3">Тижневий графік</h2>
+        <div id="schedule-grid" class="space-y-2.5"></div>
+      </section>
+
+      <section class="surface-card p-5">
+        <h2 class="text-[17px] font-bold text-white mb-3">Правила прогресії та безпеки</h2>
+        <ul id="progression-rules" class="space-y-2.5 text-[13px] text-[#9a9aa6] leading-relaxed"></ul>
+      </section>
+    </div>
+
+    <!-- Вкладка 2: Харчування -->
+    <div id="tab-nutrition" class="hidden space-y-3.5">
+      <section class="surface-card p-5">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h2 class="text-[17px] font-bold text-white">Ціль і режим</h2>
+          <span class="pill pill-lime">Ціль: 85 кг</span>
         </div>
-        <div id="meal-windows" class="divide-y divide-line"></div>
-      </div>
+        <p id="goal-summary" class="text-[13px] text-[#9a9aa6] leading-relaxed"></p>
+      </section>
 
-      <div class="border border-line rounded-2xl p-4 bg-ink">
-        <div class="mono text-[10px] uppercase tracking-[0.16em] text-neutral-500 mb-2.5">Практичні орієнтири</div>
-        <ul id="nutrition-principles" class="space-y-2 text-xs text-neutral-300 leading-relaxed"></ul>
-      </div>
-    </section>
+      <section class="surface-card p-5">
+        <h2 class="text-[17px] font-bold text-white mb-3">Вікна прийомів їжі</h2>
+        <div id="meal-windows" class="space-y-2"></div>
+      </section>
 
-    <!-- Інвентар -->
-    <section id="sec-inventory" class="mt-8 scroll-mt-24 reveal" style="animation-delay: 0.18s">
-      <div class="flex items-end justify-between mb-2">
-        <h2 class="display text-2xl text-paper">Домашній інвентар</h2>
-        <span class="mono text-[10px] text-neutral-500">6 грифів · 50 кг дисків</span>
+      <section class="surface-card p-5">
+        <h2 class="text-[17px] font-bold text-white mb-3">Практичні орієнтири</h2>
+        <ul id="nutrition-principles" class="space-y-2.5 text-[13px] text-[#9a9aa6] leading-relaxed"></ul>
+      </section>
+    </div>
+
+    <!-- Вкладка 3: Інвентар -->
+    <div id="tab-inventory" class="hidden space-y-3">
+      <div class="surface-card p-4 flex items-center justify-between">
+        <span class="text-sm font-bold text-white">Домашній інвентар</span>
+        <span class="pill pill-muted">6 грифів · 50 кг</span>
       </div>
-      <div class="dotted mb-4"></div>
-      <div id="inventory-list" class="space-y-2.5"></div>
-    </section>
+      <div id="inventory-list" class="space-y-3"></div>
+    </div>
 
   </main>
 
   <nav aria-label="Головна навігація" class="app-nav">
     <div class="app-nav-grid">
       <a href="index.html" class="nav-tab">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M4 9v6"/><path d="M20 9v6"/><path d="M7 6v12"/><path d="M17 6v12"/><path d="M10 12h4"/></svg>
-        <span>Тренування</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Головна</span>
       </a>
       <a href="plan.html" class="nav-tab active" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -142,86 +128,120 @@
     </div>
   </nav>
 
-  <script src="assets/data-snapshot.js?v=202612142227"></script>
-  <script src="assets/pwa.js?v=202612142227"></script>
+  <script src="assets/data-snapshot.js?v=202612150114"></script>
+  <script src="assets/pwa.js?v=202612150114"></script>
   <script>
     (function () {
-      const profile = window.FITNESS_DATA?.profile;
-      if (!profile) return;
+      const data = window.FITNESS_DATA;
+      if (!data) return;
 
-      document.getElementById('goal-summary').textContent = profile.user.goal_summary;
+      const profile = data.profile;
+      const workouts = data.workouts;
+      const nextBlockId = workouts.next_workout?.block_id || 1;
+      const sessionsLog = workouts.sessions || [];
 
+      // Прогрес поточного тижня
+      const d = new Date();
+      const day = d.getDay();
+      const monday = new Date(d);
+      monday.setDate(d.getDate() - day + (day === 0 ? -6 : 1));
+      monday.setHours(0, 0, 0, 0);
+      const weekSessions = sessionsLog.filter(s => s.date && new Date(s.date) >= monday);
+      const doneCount = weekSessions.length;
+
+      document.getElementById('plan-sessions-done').textContent = `${doneCount} з 4 сесій виконано`;
+      document.getElementById('week-segments').innerHTML = [0, 1, 2, 3].map(i => `
+        <div class="h-1.5 rounded-full ${i < doneCount ? 'bg-acid' : i === doneCount ? 'bg-acid/35' : 'bg-[#26262e]'}"></div>
+      `).join('');
+
+      // Перемикач вкладок
+      const tabBtns = document.querySelectorAll('[data-plan-tab]');
+      const tabs = {
+        program: document.getElementById('tab-program'),
+        nutrition: document.getElementById('tab-nutrition'),
+        inventory: document.getElementById('tab-inventory')
+      };
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.planTab;
+          tabBtns.forEach(b => b.classList.toggle('active', b === btn));
+          Object.entries(tabs).forEach(([k, el]) => el.classList.toggle('hidden', k !== target));
+        });
+      });
+
+      // Картки блоків (стиль скріна 2)
+      document.getElementById('blocks-container').innerHTML = profile.program.blocks.map(block => {
+        const isDoneThisWeek = weekSessions.some(s => s.block_id === block.id);
+        const isNext = !isDoneThisWeek && block.id === nextBlockId;
+        const badge = isDoneThisWeek
+          ? `<span class="pill pill-done">Виконано ✓</span>`
+          : isNext
+            ? `<span class="pill pill-lime">Далі</span>`
+            : `<span class="pill pill-muted">${block.id === 3 ? 'Фаза 2' : 'У плані'}</span>`;
+
+        const exSummary = block.exercises.map(ex => ex.name).join(', ');
+        return `
+          <article class="surface-card p-5">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h2 class="text-[19px] font-extrabold text-white leading-snug">Блок ${block.code} · ${block.title}</h2>
+                <div class="text-xs font-medium text-[#9a9aa6] mt-1">${block.exercises.length} вправ · ${block.day_recommended} · ${block.duration_min} хв</div>
+              </div>
+              ${badge}
+            </div>
+
+            <p class="text-[13px] text-white/75 leading-relaxed mt-3.5">${exSummary}</p>
+
+            <div class="mt-4 flex items-center gap-2">
+              <a href="index.html?block=${block.id}" class="inline-flex items-center justify-center bg-[#23232a] hover:bg-[#2c2c35] text-white text-xs font-bold px-4 py-2.5 rounded-full transition">
+                Відкрити Блок ${block.code}
+              </a>
+              <span class="text-[11px] text-[#63636e]">Вело ${block.cardio.duration_min} хв</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Тижневий графік
       document.getElementById('schedule-grid').innerHTML = profile.program.schedule.map(item => `
-        <div class="border border-line rounded-2xl p-3.5 bg-dim/60 flex items-center justify-between gap-3">
+        <div class="surface-elevated p-3.5 flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <div class="mono text-[10px] uppercase tracking-[0.14em] text-acid mb-0.5">${item.day}</div>
-            <div class="font-semibold text-sm text-paper">${item.title}</div>
-            <div class="text-xs text-neutral-400 mt-0.5">${item.subtitle}</div>
+            <div class="text-[11px] font-bold text-acid">${item.day}</div>
+            <div class="text-sm font-bold text-white mt-0.5">${item.title}</div>
+            <div class="text-xs text-[#9a9aa6] mt-0.5">${item.subtitle}</div>
           </div>
-          <span class="display text-2xl text-neutral-700 shrink-0">${item.block_id ? '0' + item.block_id : '⚡'}</span>
+          <span class="pill pill-muted shrink-0">${item.block_id ? 'Блок ' + item.block_id : 'Вело'}</span>
         </div>
       `).join('');
 
-      document.getElementById('blocks-container').innerHTML = profile.program.blocks.map(block => `
-        <article class="exercise-card border border-line rounded-2xl overflow-hidden">
-          <div class="bg-dim px-4 py-3.5 border-b border-line flex items-baseline justify-between gap-2">
-            <div class="min-w-0">
-              <span class="mono text-[10px] uppercase tracking-[0.15em] text-acid">Блок ${block.code} · ${block.day_recommended}</span>
-              <h3 class="display text-xl text-paper mt-0.5">${block.title}</h3>
-            </div>
-            <span class="tag shrink-0">${block.duration_min} хв</span>
-          </div>
-          <div class="p-4 space-y-2.5">
-            <div class="border border-line rounded-xl p-3 bg-ink flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="mono text-[10px] uppercase tracking-wider text-acid">Вело · ${block.cardio.duration_min} хв</div>
-                <div class="text-xs text-neutral-400 mt-0.5">${block.cardio.intensity}</div>
-              </div>
-              <div class="mono text-[11px] text-neutral-300 text-right shrink-0">${block.cardio.cadence_rpm} об/хв</div>
-            </div>
-            <div class="divide-y divide-line/70">
-              ${block.exercises.map(ex => `
-                <div class="py-2.5 flex items-start justify-between gap-2.5">
-                  <div class="min-w-0">
-                    <div class="text-sm font-medium text-paper"><span class="mono text-neutral-500 mr-1.5">${ex.order}</span>${ex.name}</div>
-                    <div class="text-xs text-neutral-500 mt-0.5">${ex.notes}</div>
-                  </div>
-                  <div class="text-right shrink-0">
-                    <div class="mono text-xs text-acid">${ex.sets} × ${ex.reps}</div>
-                    <div class="mono text-[10px] text-neutral-400 mt-0.5">${ex.target_weight}</div>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          </div>
-        </article>
-      `).join('');
-
       document.getElementById('progression-rules').innerHTML = profile.program.progression_rules.map(r => `
-        <li class="flex items-start gap-2">
-          <span class="text-acid mono text-xs mt-0.5">→</span>
+        <li class="flex items-start gap-2.5">
+          <span class="text-acid font-bold mt-0.5">▲</span>
           <span>${r}</span>
         </li>
       `).join('');
 
+      // Харчування
+      document.getElementById('goal-summary').textContent = profile.user.goal_summary;
       document.getElementById('meal-windows').innerHTML = profile.user.meal_windows.map(m => `
-        <div class="px-4 py-3 flex items-center justify-between gap-3">
-          <span class="text-xs text-neutral-300">${m.name}</span>
-          <span class="mono text-xs text-paper shrink-0">${m.time}</span>
+        <div class="surface-elevated px-4 py-3 flex items-center justify-between gap-3">
+          <span class="text-[13px] font-medium text-white/90">${m.name}</span>
+          <span class="mono text-xs font-bold text-acid shrink-0">${m.time}</span>
         </div>
       `).join('');
 
       document.getElementById('nutrition-principles').innerHTML = profile.nutrition_guidelines.principles.map(p => `
-        <li class="flex items-start gap-2">
-          <span class="text-acid mono text-xs mt-0.5">•</span>
+        <li class="flex items-start gap-2.5">
+          <span class="text-acid font-bold mt-0.5">•</span>
           <span>${p}</span>
         </li>
       `).join('');
 
+      // Інвентар
       document.getElementById('inventory-list').innerHTML = profile.inventory.confirmed.map(item => `
-        <div class="border border-line rounded-2xl p-3.5 bg-dim/40">
-          <div class="font-semibold text-sm text-paper">${item.name}</div>
-          <div class="text-xs text-neutral-400 mt-1">${item.details}</div>
+        <div class="surface-card p-4">
+          <div class="text-sm font-bold text-white">${item.name}</div>
+          <div class="text-xs text-[#9a9aa6] mt-1 leading-relaxed">${item.details}</div>
         </div>
       `).join('');
     })();
