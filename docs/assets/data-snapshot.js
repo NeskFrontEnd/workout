@@ -543,18 +543,18 @@ window.FITNESS_DATA = {
     "sessions": []
   },
   "body_metrics": {
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-14",
     "height_cm": 172,
     "target_weight_kg": 85,
     "current_confirmed": true,
-    "status_note": "Стартові заміри підтверджені 13.12.2026: 95,0 кг, талія 108 см. Головний орієнтир — динаміка тижневої середньої ваги та зменшення талії.",
+    "status_note": "Перше реальне ранкове зважування 14.12.2026: 96,7 кг (талія 108 см від 13.12). Орієнтуємося на тижневе середнє (3–4 ранки на тиждень), а не на один день.",
     "summary": {
-      "latest_weight_kg": 95,
-      "latest_weight_date": "2026-12-13",
+      "latest_weight_kg": 96.7,
+      "latest_weight_date": "2026-12-14",
       "latest_waist_cm": 108,
-      "latest_bmi": 32.1,
-      "weekly_average_kg": 95,
-      "distance_to_goal_kg": 10
+      "latest_bmi": 32.7,
+      "weekly_average_kg": 95.9,
+      "distance_to_goal_kg": 11.7
     },
     "entries": [
       {
@@ -575,8 +575,15 @@ window.FITNESS_DATA = {
         "date": "2026-12-13",
         "weight_kg": 95,
         "waist_cm": 108,
+        "is_historical_estimate": true,
+        "note": "Орієнтовна вага зі слів перед стартом; зафіксовано обхват талії 108 см."
+      },
+      {
+        "date": "2026-12-14",
+        "weight_kg": 96.7,
+        "waist_cm": null,
         "is_historical_estimate": false,
-        "note": "Підтверджена стартова точка нової програми (після перерви >4 тижнів)."
+        "note": "Фактичне ранкове зважування (реальна точка старту Тижня 1)."
       }
     ]
   },
@@ -598,7 +605,7 @@ window.FITNESS_DATA = {
     "entries": []
   },
   "achievements": {
-    "updated_at": "2026-12-13",
+    "updated_at": "2026-12-14",
     "streaks": {
       "current_workouts": 0,
       "best_workouts": 0,
@@ -769,9 +776,9 @@ window.FITNESS_DATA = {
         "progress_pct": 50
       },
       {
-        "title": "Шлях до цільової ваги 85 кг (від 95 кг)",
+        "title": "Шлях до цільової ваги 85 кг (від 96,7 кг)",
         "current": 0,
-        "target": 10,
+        "target": 11.7,
         "unit": "кг",
         "progress_pct": 0
       }
