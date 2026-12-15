@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/theme.css?v=2026121520073" />
+  <link rel="stylesheet" href="assets/theme.css?v=202612160033" />
 </head>
 <body class="min-h-screen bg-black text-white">
 
@@ -92,9 +92,23 @@
           </div>
         </div>
 
+        <div id="fin-session-metrics-card" class="surface-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-3 text-sm">
+            <span class="font-bold text-[#aeaeb2]">Середній RPE</span>
+            <span id="fin-avg-rpe" class="af-num text-base text-white">—</span>
+          </div>
+          <div class="flex items-center justify-between gap-3 text-sm pt-2 border-t border-white/10">
+            <span class="font-bold text-[#aeaeb2]">Паузи між підходами</span>
+            <span id="fin-rest-summary" class="text-right text-xs font-bold text-[#aeaeb2]">—</span>
+          </div>
+        </div>
+
         <div class="surface-card p-5 space-y-3">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-[#aeaeb2]">Результат по вправах</div>
-          <div id="fin-exercises-summary" class="space-y-3 text-[15px]"></div>
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#aeaeb2]">Результат по вправах</div>
+            <div class="text-[11px] font-semibold text-[#98989f]">Тапни RPE, щоб оцінити</div>
+          </div>
+          <div id="fin-exercises-summary" class="space-y-3.5 text-[15px]"></div>
         </div>
 
         <div class="space-y-2.5 pt-1">
@@ -122,35 +136,40 @@
             <div class="text-sm font-extrabold text-acid">Вело · хвилини, пульс, каденс</div>
             <div class="grid grid-cols-3 gap-3">
               <div>
-                <label for="f-bike-min" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Вело (хв)</label>
-                <input id="f-bike-min" type="number" inputmode="numeric" min="0" max="120" placeholder="6" class="field-input mono" />
+                <label for="f-bike-min" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">
+                  Вело (хв) <span id="f-bike-auto-badge" class="hidden text-acid font-extrabold">· таймер</span>
+                </label>
+                <input id="f-bike-min" type="number" inputmode="numeric" min="0" max="120" placeholder="Напр. 6" class="field-input mono" />
               </div>
               <div>
-                <label for="f-bike-hr" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Пульс</label>
-                <input id="f-bike-hr" type="number" inputmode="numeric" min="60" max="220" placeholder="115" class="field-input mono" />
+                <label for="f-bike-hr" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Пульс (уд/хв)</label>
+                <input id="f-bike-hr" type="number" inputmode="numeric" min="60" max="220" placeholder="Напр. 115" class="field-input mono" />
               </div>
               <div>
-                <label for="f-bike-rpm" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Каденс</label>
-                <input id="f-bike-rpm" type="number" inputmode="numeric" min="40" max="140" placeholder="82" class="field-input mono" />
+                <label for="f-bike-rpm" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Каденс (об/хв)</label>
+                <input id="f-bike-rpm" type="number" inputmode="numeric" min="40" max="140" placeholder="Напр. 82" class="field-input mono" />
               </div>
             </div>
           </div>
 
           <!-- Група 2: Самопочуття -->
           <div class="surface-card p-5 space-y-3">
-            <div class="text-sm font-extrabold text-acid">Самопочуття</div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-extrabold text-acid">Самопочуття</div>
+              <span id="f-readiness-auto-badge" class="hidden text-xs font-extrabold text-acid">· з чеку готовності</span>
+            </div>
             <div class="grid grid-cols-3 gap-3">
               <div>
                 <label for="f-sleep" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Сон (год)</label>
-                <input id="f-sleep" type="number" inputmode="decimal" step="0.5" min="0" max="16" placeholder="7" class="field-input mono" />
+                <input id="f-sleep" type="number" inputmode="decimal" step="0.5" min="0" max="16" placeholder="Напр. 7" class="field-input mono" />
               </div>
               <div>
-                <label for="f-energy" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Енергія</label>
-                <input id="f-energy" type="number" inputmode="numeric" min="1" max="10" placeholder="7" class="field-input mono" />
+                <label for="f-energy" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Енергія (1–10)</label>
+                <input id="f-energy" type="number" inputmode="numeric" min="1" max="10" placeholder="Напр. 7" class="field-input mono" />
               </div>
               <div>
-                <label for="f-soreness" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Крепатура</label>
-                <input id="f-soreness" type="number" inputmode="numeric" min="0" max="10" placeholder="2" class="field-input mono" />
+                <label for="f-soreness" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Крепатура (0–10)</label>
+                <input id="f-soreness" type="number" inputmode="numeric" min="0" max="10" placeholder="Напр. 2" class="field-input mono" />
               </div>
             </div>
 
@@ -158,14 +177,15 @@
               <div>
                 <label for="f-shoulder" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Ліве плече / суглоби</label>
                 <select id="f-shoulder" class="field-input">
+                  <option value="" selected>Оберіть варіант</option>
                   <option value="Без болю, повністю комфортно">Без болю, повністю комфортно</option>
                   <option value="Легкий дискомфорт (потрібно звернути увагу)">Легкий дискомфорт</option>
                   <option value="Був біль (описано нижче)">Був біль</option>
                 </select>
               </div>
               <div>
-                <label for="f-weight" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Ранкова вага (за бажанням)</label>
-                <input id="f-weight" type="number" inputmode="decimal" step="0.1" min="50" max="160" placeholder="96.7" class="field-input mono" />
+                <label for="f-weight" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Ранкова вага, кг (опц.)</label>
+                <input id="f-weight" type="number" inputmode="decimal" step="0.1" min="50" max="160" placeholder="Напр. 96.7" class="field-input mono" />
               </div>
             </div>
           </div>
@@ -207,8 +227,8 @@
     </div>
   </div>
 
-  <script src="assets/data-snapshot.js?v=2026121520073"></script>
-  <script src="assets/pwa.js?v=2026121520073"></script>
+  <script src="assets/data-snapshot.js?v=202612160033"></script>
+  <script src="assets/pwa.js?v=202612160033"></script>
   <script>
     (function () {
       const data = window.FITNESS_DATA;
@@ -234,7 +254,7 @@
       const latestWeight = data.body_metrics?.summary?.latest_weight_kg;
       if (latestWeight) {
         const wInput = document.getElementById('f-weight');
-        if (wInput) wInput.placeholder = String(latestWeight);
+        if (wInput) wInput.placeholder = `Напр. ${latestWeight}`;
       }
 
       function titleCaseTitle(str) {
@@ -249,24 +269,71 @@
         }
         return block.exercises.map(ex => {
           const sets = [];
-          const repParts = String(ex.reps || '').includes('/') ? String(ex.reps).split('/').map(s => s.trim()) : null;
-          const weightClean = String(ex.target_weight || '').replace(/^Піраміда:\s*/i, '');
-          const weightParts = weightClean.includes('/') && !/власна вага\s*\/\s*резинка/i.test(weightClean)
-            ? weightClean.split('/').map(s => s.trim())
-            : null;
-          const unitMatch = weightClean.match(/(кг\s*(?:на руку|\/\s*руку)?|lb)/i);
-          const unitSuffix = unitMatch ? ' ' + unitMatch[1] : '';
+          const repsStr = String(ex.reps || '').trim();
 
-          for (let i = 1; i <= ex.sets; i++) {
-            const target = (repParts && repParts[i - 1]) ? repParts[i - 1] : ex.reps;
-            let weight = ex.target_weight;
-            if (weightParts && weightParts[i - 1]) {
-              const part = weightParts[i - 1];
-              weight = /[а-яa-z]/i.test(part) ? part : (part + unitSuffix);
+          // 1. Складена схема типу "2×1-2 чистих + 2×4 з резинкою" (Підтягування)
+          if (repsStr.includes('+') && /\d+\s*[×x]\s*/i.test(repsStr)) {
+            const chunks = repsStr.split('+').map(c => c.trim());
+            let idx = 1;
+            for (const chunk of chunks) {
+              const m = chunk.match(/^(\d+)\s*[×x]\s*(.+)$/i);
+              if (m) {
+                const count = Number(m[1]);
+                const body = m[2].trim();
+                const isBand = /резинк|гумк/i.test(body);
+                const isClean = /чист/i.test(body);
+                const numPart = body.replace(/\s*(чистих|чисті|з резинкою|з гумкою)/gi, '').replace(/-/g, '–').trim();
+                const weight = isBand ? 'З гумкою' : (isClean ? 'Без гумки' : ex.target_weight);
+                const labelSuffix = isBand ? ' (з гумкою)' : (isClean ? ' (без гумки)' : '');
+                for (let k = 0; k < count; k++) {
+                  sets.push({
+                    label: `Підхід ${idx}${labelSuffix}`,
+                    target: numPart,
+                    weight
+                  });
+                  idx++;
+                }
+              }
             }
-            const label = (weightParts && i === 1) ? `Підхід ${i} (розігрів)` : (weightParts ? `Підхід ${i} (робочий)` : `Підхід ${i}`);
-            sets.push({ label, target, weight });
           }
+
+          // 2. Стандартна або пірамідна схема
+          if (!sets.length) {
+            let repParts = repsStr.includes('/') ? repsStr.split('/').map(s => s.trim()) : null;
+            // Якщо останній елемент має суфікс "на бік" / "на сторону" / "на руку" — поширити на всі підходи
+            if (repParts && repParts.length > 1) {
+              const lastPart = repParts[repParts.length - 1];
+              const sideMatch = lastPart.match(/\s+(на\s+(?:бік|сторону|кожну\s+руку|руку))$/i);
+              if (sideMatch) {
+                const normalizedSuffix = /бік|сторону/i.test(sideMatch[1]) && /однією рукою/i.test(ex.name)
+                  ? 'на кожну руку'
+                  : sideMatch[1].toLowerCase();
+                repParts = repParts.map(p => {
+                  const base = p.replace(/\s+на\s+(?:бік|сторону|кожну\s+руку|руку)$/i, '').trim();
+                  return `${base} ${normalizedSuffix}`;
+                });
+              }
+            }
+
+            const weightClean = String(ex.target_weight || '').replace(/^Піраміда:\s*/i, '');
+            const weightParts = weightClean.includes('/') && !/власна вага\s*\/\s*резинка/i.test(weightClean)
+              ? weightClean.split('/').map(s => s.trim())
+              : null;
+            const unitMatch = weightClean.match(/(кг\s*(?:на руку|\/\s*руку)?|lb)/i);
+            const unitSuffix = unitMatch ? ' ' + unitMatch[1] : '';
+
+            for (let i = 1; i <= ex.sets; i++) {
+              const target = (repParts && repParts[i - 1]) ? repParts[i - 1] : repsStr;
+              let weight = ex.target_weight;
+              if (weightParts && weightParts[i - 1]) {
+                const part = weightParts[i - 1];
+                weight = /[а-яa-z]/i.test(part) ? part : (part + unitSuffix);
+              }
+              const label = (weightParts && i === 1) ? `Підхід ${i} (розігрів)` : (weightParts ? `Підхід ${i} (робочий)` : `Підхід ${i}`);
+              sets.push({ label, target, weight });
+            }
+          }
+
           return {
             order: ex.order,
             name: ex.name,
@@ -314,7 +381,7 @@
 
       function isBodyweight(weightStr) {
         const w = String(weightStr || '').trim().toLowerCase();
-        return !w || w === '—' || w === '-' || w.startsWith('власна вага');
+        return !w || w === '—' || w === '-' || w.startsWith('власна вага') || w === 'без гумки';
       }
 
       function cleanWeightDisplay(weightStr) {
@@ -333,7 +400,7 @@
       }
 
       function formatRepsHero(targetStr) {
-        const raw = String(targetStr || '').trim();
+        const raw = String(targetStr || '').trim().replace(/-/g, '–');
         const pureNum = raw.match(/^(\d+)\s*(?:повт\.?|повторень|повторення)?$/i);
         if (pureNum) {
           const n = Number(pureNum[1]);
@@ -343,7 +410,14 @@
           else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) word = 'повторення';
           return `${n} ${word}`;
         }
-        return raw.replace(/повт\./gi, 'повторень').replace(/-/g, '–');
+        const rangeNum = raw.match(/^(\d+)\s*–\s*(\d+)\s*(?:повт\.?|повторень|повторення)?$/i);
+        if (rangeNum) {
+          const n2 = Number(rangeNum[2]);
+          const mod10 = n2 % 10, mod100 = n2 % 100;
+          const word = (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) ? 'повторення' : 'повторень';
+          return `${rangeNum[1]}–${rangeNum[2]} ${word}`;
+        }
+        return raw.replace(/повт\./gi, 'повторень');
       }
 
       function formatShortTarget(targetStr) {
@@ -368,21 +442,45 @@
       }
 
       function formatExercisePlanSummary(ex) {
+        // Якщо підходи згруповані за різним обладнанням (напр. 2×1–2 без гумки + 2×4 з гумкою)
+        const groups = [];
+        for (const s of ex.sets) {
+          const t = formatShortTarget(s.target);
+          const w = cleanWeightDisplay(s.weight && s.weight !== '—' ? s.weight : ex.target_weight);
+          const last = groups[groups.length - 1];
+          if (last && last.t === t && last.w === w) last.count += 1;
+          else groups.push({ count: 1, t, w });
+        }
+        const hasBandSwitch = groups.length > 1 && groups.some(g => /гумк|резинк/i.test(g.w));
+        if (hasBandSwitch) {
+          const parts = groups.map(g => `${g.count}×${g.t} ${g.w.toLowerCase()}`);
+          return `${ex.sets.length} підходи · ${parts.join(' + ')}`;
+        }
+
         const uniqueTargets = [...new Set(ex.sets.map(s => formatShortTarget(s.target)))];
         const uniqueWeights = [...new Set(ex.sets.map(s => cleanWeightDisplay(s.weight && s.weight !== '—' ? s.weight : ex.target_weight)))];
         let repsPart = '';
         if (uniqueTargets.length === 1) {
           repsPart = `${ex.sets.length} × ${uniqueTargets[0]}`;
         } else {
-          repsPart = `${ex.sets.map(s => formatShortTarget(s.target)).join(' / ')} повт.`;
+          const suffixes = ex.sets.map(s => {
+            const m = formatShortTarget(s.target).match(/\s+(на\s+(?:кожну\s+руку|бік|сторону|руку))$/i);
+            return m ? m[1].toLowerCase() : '';
+          });
+          if (suffixes[0] && suffixes.every(sf => sf === suffixes[0])) {
+            const nums = ex.sets.map(s => formatShortTarget(s.target).replace(/\s+на\s+(?:кожну\s+руку|бік|сторону|руку)$/i, '').trim());
+            repsPart = `${nums.join(' / ')} ${suffixes[0]}`;
+          } else {
+            repsPart = `${ex.sets.map(s => formatShortTarget(s.target)).join(' / ')} повт.`;
+          }
         }
         let weightPart = '';
         if (uniqueWeights.length === 1) {
           weightPart = isBodyweight(uniqueWeights[0]) ? 'Власна вага' : uniqueWeights[0];
         } else {
-          weightPart = cleanWeightDisplay(ex.target_weight);
+          weightPart = cleanWeightDisplay(ex.target_weight).replace(/^Піраміда:\s*/i, '');
         }
-        if (isBodyweight(weightPart) && /на бік|на сторону/i.test(repsPart)) {
+        if (isBodyweight(weightPart) && /на бік|на сторону|на кожну руку/i.test(repsPart)) {
           return repsPart;
         }
         return `${repsPart} · ${weightPart}`;
@@ -401,6 +499,16 @@
         const prevClean = cleanWeightDisplay(prevWeightStr);
         const nextClean = cleanWeightDisplay(nextWeightStr);
         if (!prevClean || !nextClean || prevClean === nextClean) return '';
+        const prevNoBand = /без гумк|власна/i.test(prevClean);
+        const nextHasBand = !/без гумк/i.test(nextClean) && /гумк|резинк/i.test(nextClean);
+        if (nextHasBand && prevNoBand) {
+          return 'Підготуй гумку';
+        }
+        const prevHasBand = !/без гумк/i.test(prevClean) && /гумк|резинк/i.test(prevClean);
+        const nextNoBand = /без гумк/i.test(nextClean);
+        if (nextNoBand && prevHasBand) {
+          return 'Прибери гумку';
+        }
         const pNum = parseWeightNumber(prevClean);
         const nNum = parseWeightNumber(nextClean);
         if (pNum !== null && nNum !== null && pNum !== nNum) {
@@ -436,11 +544,17 @@
         return sentences.slice(0, 2).join(' ').trim();
       }
 
-      function formatIncompleteRemaining(n) {
-        const mod10 = n % 10, mod100 = n % 100;
-        if (mod10 === 1 && mod100 !== 11) return `Залишилася ${n} невиконана вправа`;
-        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `Залишилися ${n} невиконані вправи`;
-        return `Залишилося ${n} невиконаних вправ`;
+      function formatIncompleteRemaining(remSets, remExCount) {
+        const sMod10 = remSets % 10, sMod100 = remSets % 100;
+        let verb = 'Залишилося';
+        let setWord = 'підходів';
+        if (sMod10 === 1 && sMod100 !== 11) { verb = 'Залишився'; setWord = 'підхід'; }
+        else if (sMod10 >= 2 && sMod10 <= 4 && (sMod100 < 12 || sMod100 > 14)) { verb = 'Залишилися'; setWord = 'підходи'; }
+
+        const eMod10 = remExCount % 10, eMod100 = remExCount % 100;
+        const prep = remExCount === 1 ? 'в' : 'у';
+        const exWord = (eMod10 === 1 && eMod100 !== 11) ? 'вправі' : 'вправах';
+        return `${verb} ${remSets} ${setWord} ${prep} ${remExCount} ${exWord}`;
       }
 
       function pluralSetsLeft(n) {
@@ -448,6 +562,167 @@
         if (mod10 === 1 && mod100 !== 11) return `Залишився ${n} підхід.`;
         if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `Залишилося ${n} підходи.`;
         return `Залишилося ${n} підходів.`;
+      }
+
+      const RPE_OPTIONS = [
+        { label: 'Легко', sub: '5', value: 5 },
+        { label: 'Норм', sub: '7', value: 7 },
+        { label: 'Важко', sub: '8–9', value: 8.5 },
+        { label: 'Макс', sub: '10', value: 10 }
+      ];
+
+      const SLEEP_OPTIONS = [
+        { id: '<6', label: '<6', hours: 5.5 },
+        { id: '6-7', label: '6–7', hours: 6.5 },
+        { id: '7-8', label: '7–8', hours: 7.5 },
+        { id: '8+', label: '8+', hours: 8.5 }
+      ];
+
+      const SHOULDER_OPTIONS = ['Спокійне', 'Тягне', 'Болить'];
+
+      function getExerciseType(ex) {
+        if (!ex) return 'bodyweight';
+        if (isTimedExercise(ex)) return 'isometric';
+        const weights = [ex.target_weight].concat((ex.sets || []).map(s => s.weight));
+        const hasExternalLoad = weights.some(w => {
+          const s = String(w || '').toLowerCase();
+          return /\d/.test(s) && /(кг|kg|lb|стрічк)/i.test(s);
+        });
+        return hasExternalLoad ? 'weighted' : 'bodyweight';
+      }
+
+      function formatExerciseTypeLabel(type) {
+        if (type === 'isometric') return 'Ізометрія';
+        if (type === 'weighted') return 'З обтяженням';
+        return 'Власна вага';
+      }
+
+      function computeReadinessLevel(r) {
+        if (!r) return 'normal';
+        if (r.shoulder !== 'Спокійне' || Number(r.energy) <= 4 || Number(r.soreness) >= 7) {
+          return 'low';
+        }
+        const goodSleep = r.sleepRange === '7-8' || r.sleepRange === '8+' || (r.sleepHours !== null && Number(r.sleepHours) >= 7);
+        if (Number(r.energy) >= 8 && Number(r.soreness) <= 3 && r.shoulder === 'Спокійне' && goodSleep) {
+          return 'high';
+        }
+        return 'normal';
+      }
+
+      function createDefaultReadiness() {
+        return {
+          filled: false,
+          sleepRange: null,
+          sleepHours: null,
+          energy: 7,
+          soreness: 2,
+          shoulder: 'Спокійне',
+          level: 'normal',
+          capturedAt: null
+        };
+      }
+
+      function formatReadinessLevelUa(level) {
+        if (level === 'high') return 'Висока';
+        if (level === 'low') return 'Знижена';
+        return 'Нормальна';
+      }
+
+      function mapShoulderToReportOption(shoulder) {
+        if (shoulder === 'Спокійне') return 'Без болю, повністю комфортно';
+        if (shoulder === 'Тягне') return 'Легкий дискомфорт (потрібно звернути увагу)';
+        if (shoulder === 'Болить') return 'Був біль (описано нижче)';
+        return '';
+      }
+
+      function formatRpeShort(val) {
+        if (val === null || val === undefined || Number.isNaN(Number(val))) return '—';
+        const n = Number(val);
+        return Number.isInteger(n) ? String(n) : String(n).replace('.', ',');
+      }
+
+      function getSessionAvgRpe() {
+        const vals = (session.exStats || [])
+          .map(s => s?.rpe)
+          .filter(v => v !== null && v !== undefined && !Number.isNaN(Number(v)))
+          .map(Number);
+        if (!vals.length) return null;
+        return Math.round((vals.reduce((a, b) => a + b, 0) / vals.length) * 10) / 10;
+      }
+
+      function summarizeRestRecords(records) {
+        if (!Array.isArray(records) || !records.length) return null;
+        const n = records.length;
+        const avgPlannedSec = Math.round(records.reduce((a, r) => a + (Number(r.plannedSec) || 0), 0) / n);
+        const avgActualSec = Math.round(records.reduce((a, r) => a + (Number(r.actualSec) || 0), 0) / n);
+        const avgOvertimeSec = avgActualSec - avgPlannedSec;
+        let status = 'У темпі';
+        let colorClass = 'text-acid';
+        if (avgOvertimeSec < -10) {
+          status = 'Поспішав';
+          colorClass = 'text-[#ffd60a]';
+        } else if (avgOvertimeSec > 15) {
+          status = 'Затягнув';
+          colorClass = 'text-[#ff9f0a]';
+        }
+        return { count: n, avgPlannedSec, avgActualSec, avgOvertimeSec, status, colorClass };
+      }
+
+      function getSessionRestSummary() {
+        const all = [];
+        (session.exStats || []).forEach(st => {
+          if (Array.isArray(st?.restRecords)) all.push(...st.restRecords);
+        });
+        return summarizeRestRecords(all);
+      }
+
+      function createDefaultExStats() {
+        return exercises.map(ex => ({
+          exerciseOrder: ex.order,
+          exerciseName: ex.name,
+          exerciseType: getExerciseType(ex),
+          workSec: 0,
+          restSec: 0,
+          rpe: null,
+          restRecords: []
+        }));
+      }
+
+      function buildSessionExportPayload() {
+        const totalSec = getTotalActiveSec();
+        const workSec = session.exStats.reduce((a, s) => a + (s.workSec || 0), 0);
+        const restInExSec = session.exStats.reduce((a, s) => a + (s.restSec || 0), 0);
+        return {
+          blockId: block.id,
+          blockCode: block.code,
+          blockTitle: block.title,
+          startedAt: session.startedAt,
+          finishedAt: session.finishedAt,
+          activeSec: totalSec,
+          warmupSec: session.warmupSec,
+          workSec,
+          restInExSec,
+          betweenRestSec: session.betweenRestSec,
+          avgRpe: getSessionAvgRpe(),
+          restSummary: getSessionRestSummary(),
+          readiness: session.readiness ? { ...session.readiness } : null,
+          exercises: exercises.map((ex, idx) => {
+            const st = session.exStats[idx];
+            return {
+              order: ex.order,
+              name: ex.name,
+              type: st.exerciseType || getExerciseType(ex),
+              targetWeight: ex.target_weight,
+              setsPlanned: ex.sets.length,
+              setsDone: countDoneSets(idx),
+              skipped: countDoneSets(idx) === 0 && !!session.skippedEx[idx],
+              workSec: st.workSec || 0,
+              restSec: st.restSec || 0,
+              rpe: st.rpe ?? null,
+              restRecords: Array.isArray(st.restRecords) ? st.restRecords.map(r => ({ ...r })) : []
+            };
+          })
+        };
       }
 
       // ===== СТАН СЕСІЇ =====
@@ -465,6 +740,9 @@
           phaseResumedAt: null,
           lastTickAt: null,
           restTargetSec: 90,
+          restPlannedSec: 90,
+          restExtraAddedSec: 0,
+          restPendingRecord: false,
           activeExIdx: 0,
           activeSetIdx: 0,
           prevCompletedExIdx: null,
@@ -474,7 +752,8 @@
           skippedSets: {},
           warmupSec: 0,
           betweenRestSec: 0,
-          exStats: exercises.map(() => ({ workSec: 0, restSec: 0 }))
+          readiness: createDefaultReadiness(),
+          exStats: createDefaultExStats()
         };
       }
 
@@ -488,6 +767,33 @@
           }
           if (!st.skippedEx) st.skippedEx = {};
           if (!st.skippedSets) st.skippedSets = {};
+          // М'яка ініціалізація нових полів для зворотної сумісності localStorage
+          if (!st.readiness || typeof st.readiness !== 'object') {
+            st.readiness = createDefaultReadiness();
+          } else {
+            st.readiness = { ...createDefaultReadiness(), ...st.readiness };
+            st.readiness.level = computeReadinessLevel(st.readiness);
+          }
+          if (typeof st.restPlannedSec !== 'number') {
+            st.restPlannedSec = exercises[st.activeExIdx]?.rest_sec || st.restTargetSec || 90;
+          }
+          if (typeof st.restExtraAddedSec !== 'number') st.restExtraAddedSec = 0;
+          if (typeof st.restPendingRecord !== 'boolean') {
+            st.restPendingRecord = (st.phase === 'rest_set');
+          }
+          st.exStats = st.exStats.map((item, idx) => {
+            const ex = exercises[idx];
+            return {
+              exerciseOrder: item?.exerciseOrder || ex.order,
+              exerciseName: item?.exerciseName || ex.name,
+              exerciseType: item?.exerciseType || getExerciseType(ex),
+              workSec: Number(item?.workSec) || 0,
+              restSec: Number(item?.restSec) || 0,
+              rpe: (item && item.rpe !== undefined) ? item.rpe : null,
+              restRecords: Array.isArray(item?.restRecords) ? item.restRecords : []
+            };
+          });
+
           const now = Date.now();
           if (st.phase === 'finished' && st.finishedAt && (now - st.finishedAt > 60 * 60 * 1000)) {
             localStorage.removeItem(STATE_KEY);
@@ -548,7 +854,24 @@
         const sec = getPhaseElapsedSec(now);
         if (session.phase === 'warmup') session.warmupSec += sec;
         else if (session.phase === 'exercise') session.exStats[session.activeExIdx].workSec += sec;
-        else if (session.phase === 'rest_set') session.exStats[session.activeExIdx].restSec += sec;
+        else if (session.phase === 'rest_set') {
+          const exSt = session.exStats[session.activeExIdx];
+          exSt.restSec += sec;
+          if (session.restPendingRecord) {
+            const ex = exercises[session.activeExIdx];
+            const plannedSec = session.restPlannedSec || ex?.rest_sec || 90;
+            if (!Array.isArray(exSt.restRecords)) exSt.restRecords = [];
+            exSt.restRecords.push({
+              setIdx: session.activeSetIdx,
+              plannedSec,
+              actualSec: sec,
+              overtimeSec: sec - plannedSec,
+              extraAddedSec: session.restExtraAddedSec || 0
+            });
+            session.restPendingRecord = false;
+            session.restExtraAddedSec = 0;
+          }
+        }
         else if (session.phase === 'rest_between') session.betweenRestSec += sec;
         // ready та timed_prep НЕ додаються до workSec!
         session.phaseElapsedMs = 0;
@@ -570,6 +893,10 @@
         return ex.sets.filter((_, sIdx) => session.checked[`ex_${exIdx}_set_${sIdx}`]).length;
       }
 
+      function getRemainingSetsCount() {
+        return exercises.reduce((acc, ex, idx) => acc + (ex.sets.length - countDoneSets(idx)), 0);
+      }
+
       function getIncompleteExercisesCount() {
         let count = 0;
         exercises.forEach((ex, idx) => {
@@ -578,8 +905,17 @@
         return count;
       }
 
-      function findFirstIncompleteExercise() {
-        for (let i = 0; i < exercises.length; i++) {
+      function findNextUndoneSet(exIdx, afterSetIdx) {
+        const ex = exercises[exIdx];
+        if (!ex) return -1;
+        for (let s = afterSetIdx + 1; s < ex.sets.length; s++) {
+          if (!session.checked[`ex_${exIdx}_set_${s}`]) return s;
+        }
+        return -1;
+      }
+
+      function findNextIncompleteExerciseForward(afterExIdx = -1) {
+        for (let i = afterExIdx + 1; i < exercises.length; i++) {
           if (countDoneSets(i) < exercises[i].sets.length) {
             const firstSet = exercises[i].sets.findIndex((_, sIdx) => !session.checked[`ex_${i}_set_${sIdx}`]);
             return { exIdx: i, setIdx: firstSet >= 0 ? firstSet : 0 };
@@ -588,16 +924,24 @@
         return null;
       }
 
+      function findFirstIncompleteExercise() {
+        return findNextIncompleteExerciseForward(-1);
+      }
+
       function isLastRemainingSetInSession() {
-        const ex = exercises[session.activeExIdx];
-        const isLastHere = (session.activeExIdx === exercises.length - 1) && (session.activeSetIdx === ex.sets.length - 1);
-        return isLastHere && getIncompleteExercisesCount() <= 1;
+        const curKey = `ex_${session.activeExIdx}_set_${session.activeSetIdx}`;
+        const remaining = getRemainingSetsCount();
+        return remaining === 0 || (remaining === 1 && !session.checked[curKey]);
       }
 
       // ===== ПЕРЕХОДИ МІЖ СТАНАМИ =====
       function startSession() {
         const now = Date.now();
+        const prevReadiness = session.readiness ? { ...session.readiness } : createDefaultReadiness();
+        if (prevReadiness.filled && !prevReadiness.capturedAt) prevReadiness.capturedAt = now;
+        prevReadiness.level = computeReadinessLevel(prevReadiness);
         session = createDefaultSession();
+        session.readiness = prevReadiness;
         session.startedAt = now;
         session.phase = 'warmup';
         session.paused = false;
@@ -649,6 +993,7 @@
           session.activeResumedAt = now;
         }
         delete session.skippedEx[exIdx];
+        delete session.skippedSets[`ex_${exIdx}_set_${setIdx}`];
         session.activeExIdx = exIdx;
         session.activeSetIdx = setIdx;
         session.phase = 'ready';
@@ -689,6 +1034,7 @@
           session.activeResumedAt = now;
         }
         delete session.skippedEx[exIdx];
+        delete session.skippedSets[`ex_${exIdx}_set_${setIdx}`];
         session.activeExIdx = exIdx;
         session.activeSetIdx = setIdx;
         session.phase = 'exercise';
@@ -726,29 +1072,48 @@
         const curWeight = (curSet.weight && curSet.weight !== '—') ? curSet.weight : ex.target_weight;
         session.prevCompletedSetWeight = curWeight;
         session.prevCompletedExIdx = session.activeExIdx;
+        session.prevCompletedSetIdx = session.activeSetIdx;
 
-        const hasMoreSets = session.activeSetIdx + 1 < ex.sets.length;
-        const hasMoreEx = session.activeExIdx + 1 < exercises.length;
         restBeepFired = false;
         lastRestExpiredState = false;
         window.PT_PWA?.haptic([18, 40, 18]);
 
-        if (hasMoreSets) {
-          session.activeSetIdx += 1;
+        // 02: Якщо виконано ВСІ підходи в усій програмі — одразу підсумок без зайвого відпочинку
+        if (getRemainingSetsCount() === 0) {
+          finishSession();
+          return;
+        }
+
+        // 01: Шукаємо наступний НЕВИКОНАНИЙ підхід у поточній вправі (тільки вперед)
+        const nextSetIdx = findNextUndoneSet(session.activeExIdx, session.activeSetIdx);
+        if (nextSetIdx !== -1) {
+          const plannedRest = ex.rest_sec || 90;
+          session.activeSetIdx = nextSetIdx;
           session.phase = 'rest_set';
-          session.restTargetSec = ex.rest_sec || 90;
-          session.phaseElapsedMs = 0;
-          session.phaseResumedAt = now;
-        } else if (hasMoreEx) {
-          session.activeExIdx += 1;
-          session.activeSetIdx = 0;
-          session.phase = 'rest_between';
-          session.restTargetSec = BETWEEN_EXERCISES_REST_SEC;
+          session.restPlannedSec = plannedRest;
+          session.restTargetSec = plannedRest;
+          session.restExtraAddedSec = 0;
+          session.restPendingRecord = true;
           session.phaseElapsedMs = 0;
           session.phaseResumedAt = now;
         } else {
-          requestFinishSession(false);
-          return;
+          // Усі наступні підходи поточної вправи закрито → перехід до наступної невиконаної вправи вперед
+          const nextEx = findNextIncompleteExerciseForward(session.activeExIdx);
+          if (nextEx) {
+            session.activeExIdx = nextEx.exIdx;
+            session.activeSetIdx = nextEx.setIdx;
+            session.phase = 'rest_between';
+            session.restPlannedSec = BETWEEN_EXERCISES_REST_SEC;
+            session.restTargetSec = BETWEEN_EXERCISES_REST_SEC;
+            session.restExtraAddedSec = 0;
+            session.restPendingRecord = false;
+            session.phaseElapsedMs = 0;
+            session.phaseResumedAt = now;
+          } else {
+            // Дійшли до кінця списку, але є пропущені раніше підходи → діалог повернення/завершення
+            requestFinishSession(false);
+            return;
+          }
         }
         saveSession();
         syncWakeLock();
@@ -760,17 +1125,27 @@
         commitPhaseTime(now);
         const ex = exercises[session.activeExIdx];
         session.skippedSets[`ex_${session.activeExIdx}_set_${session.activeSetIdx}`] = true;
-        const hasMoreSets = session.activeSetIdx + 1 < ex.sets.length;
-        const hasMoreEx = session.activeExIdx + 1 < exercises.length;
-        if (hasMoreSets) {
-          const nextSetIdx = session.activeSetIdx + 1;
+
+        // Шукаємо наступний невиконаний підхід цієї вправи після поточного
+        let nextSetIdx = -1;
+        for (let s = session.activeSetIdx + 1; s < ex.sets.length; s++) {
+          if (!session.checked[`ex_${session.activeExIdx}_set_${s}`]) { nextSetIdx = s; break; }
+        }
+        if (nextSetIdx !== -1) {
           if (isTimedExercise(ex)) enterReady(session.activeExIdx, nextSetIdx);
           else startExercise(session.activeExIdx, nextSetIdx);
-        } else if (hasMoreEx) {
-          const nextExIdx = session.activeExIdx + 1;
-          enterReady(nextExIdx, 0);
         } else {
-          requestFinishSession(false);
+          // Шукаємо наступну невиконану вправу після поточної
+          let nextExIdx = -1;
+          for (let i = session.activeExIdx + 1; i < exercises.length; i++) {
+            if (countDoneSets(i) < exercises[i].sets.length) { nextExIdx = i; break; }
+          }
+          if (nextExIdx !== -1) {
+            const firstUndone = exercises[nextExIdx].sets.findIndex((_, sIdx) => !session.checked[`ex_${nextExIdx}_set_${sIdx}`]);
+            enterReady(nextExIdx, firstUndone >= 0 ? firstUndone : 0);
+          } else {
+            requestFinishSession(false);
+          }
         }
       }
 
@@ -787,10 +1162,13 @@
             const now = Date.now();
             commitPhaseTime(now);
             session.skippedEx[exIdx] = true;
-            if (exIdx + 1 < exercises.length) {
-              const nextExIdx = exIdx + 1;
-              if (isTimedExercise(exercises[nextExIdx])) enterReady(nextExIdx, 0);
-              else enterReady(nextExIdx, 0);
+            let nextExIdx = -1;
+            for (let i = exIdx + 1; i < exercises.length; i++) {
+              if (countDoneSets(i) < exercises[i].sets.length) { nextExIdx = i; break; }
+            }
+            if (nextExIdx !== -1) {
+              const firstUndone = exercises[nextExIdx].sets.findIndex((_, sIdx) => !session.checked[`ex_${nextExIdx}_set_${sIdx}`]);
+              enterReady(nextExIdx, firstUndone >= 0 ? firstUndone : 0);
             } else {
               requestFinishSession(false);
             }
@@ -806,6 +1184,9 @@
         } else {
           session.restTargetSec += sec;
         }
+        if (session.phase === 'rest_set') {
+          session.restExtraAddedSec = (session.restExtraAddedSec || 0) + sec;
+        }
         restBeepFired = false;
         lastRestExpiredState = false;
         window.PT_PWA?.haptic(14);
@@ -814,10 +1195,11 @@
       }
 
       function requestFinishSession(isManualEarly) {
-        const incomplete = getIncompleteExercisesCount();
-        if (incomplete > 0) {
+        const remSets = getRemainingSetsCount();
+        const remEx = getIncompleteExercisesCount();
+        if (remSets > 0) {
           openConfirmSheet({
-            title: `${formatIncompleteRemaining(incomplete)}. Завершити тренування?`,
+            title: `${formatIncompleteRemaining(remSets, remEx)}. Завершити тренування?`,
             body: 'Можна повернутися до пропущеної частини або завершити з фактичними даними.',
             primaryLabel: 'Повернутися до тренування',
             secondaryLabel: 'Завершити тренування',
@@ -848,6 +1230,7 @@
         session.finishedAt = now;
         if (!session.startedAt) session.startedAt = now;
         session.phase = 'finished';
+        session.exportSummary = buildSessionExportPayload();
         saveSession();
         syncWakeLock();
         openFinishScreen();
@@ -890,20 +1273,43 @@
           const done = countDoneSets(idx);
           const total = ex.sets.length;
           const isCurrent = ['ready', 'timed_prep', 'exercise', 'rest_set'].includes(session.phase) && session.activeExIdx === idx;
-          const isSkipped = !!session.skippedEx[idx] && done < total;
+          const isSkippedAll = !!session.skippedEx[idx] && done === 0;
+          const isPartial = !isCurrent && done > 0 && done < total;
           const isDone = done >= total;
+          const undoneNumbers = ex.sets
+            .map((_, sIdx) => (!session.checked[`ex_${idx}_set_${sIdx}`] ? sIdx + 1 : null))
+            .filter(Boolean);
+          const firstUndoneNum = undoneNumbers[0] || 1;
 
           let statusHtml = '';
           let cardClass = 'bg-[#2c2c2e]/70 border-transparent';
+          let actionBtnHtml = '';
+
           if (isCurrent) {
             cardClass = 'bg-[#111d04] border-[#a8ff04]/50';
             statusHtml = `<div class="text-xs font-extrabold text-acid mt-0.5">Зараз · ${done} з ${total} виконано</div>`;
           } else if (isDone) {
             cardClass = 'bg-[#18181a] border-white/5 opacity-75';
             statusHtml = `<div class="text-xs font-semibold text-[#aeaeb2] mt-0.5">${done} з ${total} виконано</div>`;
-          } else if (isSkipped) {
+          } else if (isPartial) {
             cardClass = 'bg-[#2a2409] border-[#ffd60a]/35';
-            statusHtml = `<div class="text-xs font-bold text-[#ffd60a] mt-0.5">Пропущено (${done} з ${total})</div>`;
+            const missedLabel = undoneNumbers.length === 1
+              ? `Пропущено підхід ${undoneNumbers[0]}`
+              : `Пропущено підходи ${undoneNumbers.join(', ')}`;
+            statusHtml = `<div class="text-xs font-bold text-[#ffd60a] mt-0.5">Виконано ${done} з ${total} · ${missedLabel}</div>`;
+            actionBtnHtml = `
+              <button type="button" data-return-ex="${idx}" class="shrink-0 min-h-[44px] px-3.5 rounded-xl bg-[#a8ff04] text-black text-xs font-extrabold cursor-pointer whitespace-nowrap">
+                До підходу ${firstUndoneNum}
+              </button>
+            `;
+          } else if (isSkippedAll) {
+            cardClass = 'bg-[#2a2409] border-[#ffd60a]/35';
+            statusHtml = `<div class="text-xs font-bold text-[#ffd60a] mt-0.5">Пропущено (0 з ${total})</div>`;
+            actionBtnHtml = `
+              <button type="button" data-return-ex="${idx}" class="shrink-0 min-h-[44px] px-3.5 rounded-xl bg-[#a8ff04] text-black text-xs font-extrabold cursor-pointer whitespace-nowrap">
+                Повернутися
+              </button>
+            `;
           } else {
             statusHtml = `<div class="text-xs font-medium text-[#aeaeb2] mt-0.5">${formatExercisePlanSummary(ex)}</div>`;
           }
@@ -916,11 +1322,7 @@
                 </div>
                 ${statusHtml}
               </div>
-              ${isSkipped ? `
-                <button type="button" data-return-ex="${idx}" class="shrink-0 min-h-[44px] px-3.5 rounded-xl bg-[#a8ff04] text-black text-xs font-extrabold cursor-pointer">
-                  Повернутися
-                </button>
-              ` : ''}
+              ${actionBtnHtml}
             </div>
           `;
         }).join('');
@@ -1088,7 +1490,63 @@
       })();
 
       // ===== ЕКРАНИ ФІНІШУ (1: ПІДСУМОК, 2: ЗВІТ) =====
+      const reportReadinessFieldIds = ['f-sleep', 'f-energy', 'f-soreness', 'f-shoulder'];
+      reportReadinessFieldIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        const markEdited = () => { el.dataset.userEdited = '1'; };
+        el.addEventListener('input', markEdited);
+        el.addEventListener('change', markEdited);
+      });
+
+      function prefillReportFromReadiness() {
+        const r = session.readiness;
+        const badge = document.getElementById('f-readiness-auto-badge');
+        if (!r || !r.filled) {
+          if (badge) badge.classList.add('hidden');
+          return;
+        }
+        let anyFilled = false;
+        const setIfNotEdited = (id, val) => {
+          const el = document.getElementById(id);
+          if (!el || val === null || val === undefined || val === '') return;
+          if (el.dataset.userEdited === '1') return;
+          el.value = String(val);
+          el.classList.add('!border-[#a8ff04]/50');
+          anyFilled = true;
+        };
+        if (r.sleepHours !== null && r.sleepHours !== undefined) {
+          setIfNotEdited('f-sleep', r.sleepHours);
+        }
+        setIfNotEdited('f-energy', r.energy);
+        setIfNotEdited('f-soreness', r.soreness);
+        const shoulderOpt = mapShoulderToReportOption(r.shoulder);
+        if (shoulderOpt) setIfNotEdited('f-shoulder', shoulderOpt);
+        if (badge) badge.classList.toggle('hidden', !anyFilled);
+      }
+
+      function renderFinishSessionMetrics() {
+        const avgRpe = getSessionAvgRpe();
+        const avgRpeEl = document.getElementById('fin-avg-rpe');
+        if (avgRpeEl) {
+          avgRpeEl.textContent = avgRpe !== null ? `${formatRpeShort(avgRpe)}/10` : 'Не оцінено';
+          avgRpeEl.className = avgRpe !== null
+            ? 'af-num text-base text-acid'
+            : 'text-xs font-bold text-[#98989f]';
+        }
+        const restSum = getSessionRestSummary();
+        const restSumEl = document.getElementById('fin-rest-summary');
+        if (restSumEl) {
+          if (restSum) {
+            restSumEl.innerHTML = `сер. <span class="mono text-white">${restSum.avgActualSec} с</span> (план ${restSum.avgPlannedSec} с) · <span class="${restSum.colorClass}">${restSum.status}</span>`;
+          } else {
+            restSumEl.textContent = 'Без зафіксованих пауз';
+          }
+        }
+      }
+
       function showFinishView(viewName) {
+        if (viewName === 'report') prefillReportFromReadiness();
         document.getElementById('finish-summary-view').classList.toggle('hidden', viewName !== 'summary');
         document.getElementById('finish-report-view').classList.toggle('hidden', viewName !== 'report');
         document.getElementById('finish-screen').scrollTo({ top: 0, behavior: 'instant' });
@@ -1112,9 +1570,17 @@
         document.getElementById('fin-rest-time').textContent = formatDuration(restSec);
 
         const bikeInput = document.getElementById('f-bike-min');
+        const bikeBadge = document.getElementById('f-bike-auto-badge');
         if (!bikeInput.value && session.warmupSec >= 30) {
           bikeInput.value = String(Math.round(session.warmupSec / 60));
+          bikeInput.classList.add('!border-[#a8ff04]/50');
+          if (bikeBadge) bikeBadge.classList.remove('hidden');
+        } else if (bikeBadge && !bikeInput.value) {
+          bikeBadge.classList.add('hidden');
+          bikeInput.classList.remove('!border-[#a8ff04]/50');
         }
+
+        renderFinishSessionMetrics();
 
         const rows = [
           `<div class="flex items-start justify-between gap-3 pb-2.5 border-b border-white/10">
@@ -1122,20 +1588,75 @@
             <span class="mono font-bold text-[#aeaeb2] shrink-0">${formatDuration(session.warmupSec)}</span>
           </div>`
         ].concat(exercises.map((ex, idx) => {
+          const st = session.exStats[idx];
           const done = countDoneSets(idx);
           const isSkipped = done === 0 && (session.skippedEx[idx] || done < ex.sets.length);
+          const exType = st.exerciseType || getExerciseType(ex);
+          const restSum = summarizeRestRecords(st.restRecords);
+          let typeSub = formatExerciseTypeLabel(exType);
+          if (exType === 'isometric' && done > 0 && st.workSec > 0) {
+            typeSub = `Ізометрія · ~${Math.round(st.workSec / done)} с/підх.`;
+          } else if (exType === 'weighted') {
+            typeSub = cleanWeightDisplay(ex.target_weight);
+          }
+
+          const restLine = restSum
+            ? `<div class="text-xs font-semibold text-[#aeaeb2] mt-1">Паузи: сер. <span class="mono text-white">${restSum.avgActualSec} с</span> (план ${restSum.avgPlannedSec} с) · <span class="${restSum.colorClass} font-bold">${restSum.status}</span></div>`
+            : '';
+
+          const rpeRow = !isSkipped ? `
+            <div class="grid grid-cols-4 gap-1.5 pt-2" data-fin-rpe-group="${idx}">
+              ${RPE_OPTIONS.map(opt => {
+                const active = st.rpe === opt.value;
+                return `
+                  <button type="button" data-fin-rpe-ex="${idx}" data-fin-rpe-val="${opt.value}" class="af-chip !min-h-[44px] !px-1 !text-[11px] ${active ? 'is-active' : ''}">
+                    <span>${opt.label}</span>
+                    <span class="mono text-[10px] opacity-80">${opt.sub}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          ` : '';
+
           return `
-            <div class="flex items-start justify-between gap-3">
-              <span class="text-white font-medium leading-snug">${ex.name}</span>
-              ${isSkipped
-                ? `<span class="text-sm font-bold text-[#ffd60a] shrink-0">Пропущено</span>`
-                : `<span class="mono font-bold ${done === ex.sets.length ? 'text-acid' : 'text-[#aeaeb2]'} shrink-0">${done}/${ex.sets.length}</span>`
-              }
+            <div class="pb-3 border-b border-white/10 last:border-0 last:pb-0">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-white font-semibold leading-snug">${ex.name}</div>
+                  <div class="text-xs font-medium text-[#98989f] mt-0.5">${typeSub}${!isSkipped && st.workSec > 0 ? ` · робота ${formatDuration(st.workSec)}` : ''}</div>
+                </div>
+                ${isSkipped
+                  ? `<span class="text-sm font-bold text-[#ffd60a] shrink-0">Пропущено</span>`
+                  : `<span class="mono font-bold ${done === ex.sets.length ? 'text-acid' : 'text-[#aeaeb2]'} shrink-0">${done}/${ex.sets.length}</span>`
+                }
+              </div>
+              ${restLine}
+              ${rpeRow}
             </div>
           `;
         })).join('');
-        document.getElementById('fin-exercises-summary').innerHTML = rows;
 
+        const summaryEl = document.getElementById('fin-exercises-summary');
+        summaryEl.innerHTML = rows;
+        summaryEl.querySelectorAll('[data-fin-rpe-ex]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const exIdx = Number(btn.dataset.finRpeEx);
+            const val = Number(btn.dataset.finRpeVal);
+            session.exStats[exIdx].rpe = (session.exStats[exIdx].rpe === val) ? null : val;
+            session.exportSummary = buildSessionExportPayload();
+            window.PT_PWA?.haptic(12);
+            saveSession();
+            const group = summaryEl.querySelector(`[data-fin-rpe-group="${exIdx}"]`);
+            if (group) {
+              group.querySelectorAll('[data-fin-rpe-val]').forEach(b => {
+                b.classList.toggle('is-active', Number(b.dataset.finRpeVal) === session.exStats[exIdx].rpe);
+              });
+            }
+            renderFinishSessionMetrics();
+          });
+        });
+
+        prefillReportFromReadiness();
         showFinishView('summary');
         document.getElementById('finish-screen').classList.remove('hidden');
         document.getElementById('af-deck').classList.add('hidden');
@@ -1248,6 +1769,12 @@
             ? 'Контролюй ліве плече на підтягуваннях і жимі. При будь-якому болю зупини рух.'
             : 'Працюй у комфортній амплітуді з запасом 2–3 повторення.');
           const coachText = isNextBlock ? nextWorkout.coach_focus : block.day_recommended;
+          const r = session.readiness || createDefaultReadiness();
+          r.level = computeReadinessLevel(r);
+          const readinessBadgeText = !r.filled ? 'Опційно · 5 сек' : formatReadinessLevelUa(r.level);
+          const readinessBadgeClass = !r.filled
+            ? 'pill pill-muted'
+            : (r.level === 'low' ? 'pill bg-[#3b330d] text-[#ffd60a]' : (r.level === 'high' ? 'pill pill-done' : 'pill pill-muted'));
 
           stage.innerHTML = `
             <div class="space-y-4">
@@ -1259,6 +1786,66 @@
               <!-- Коротке попередження безпеки — завжди видиме -->
               <div class="rounded-2xl bg-[#2a2409] border border-[#ffd60a]/35 px-4 py-3 text-[14px] text-[#f5e6a3] leading-snug">
                 <span class="font-extrabold text-[#ffd60a]">Безпека: </span>${safetyText}
+              </div>
+
+              <!-- Чек готовності перед стартом (опційно, 5 сек) -->
+              <div class="surface-card p-4 space-y-3.5" id="readiness-card">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-sm font-extrabold text-white">Готовність перед стартом</div>
+                  <span id="readiness-level-badge" class="${readinessBadgeClass}">${readinessBadgeText}</span>
+                </div>
+
+                <!-- Сон -->
+                <div class="space-y-1.5">
+                  <div class="text-xs font-bold text-[#aeaeb2]">Сон (год)</div>
+                  <div class="grid grid-cols-4 gap-2">
+                    ${SLEEP_OPTIONS.map(opt => `
+                      <button type="button" data-sleep-id="${opt.id}" data-sleep-hours="${opt.hours}" class="af-chip ${r.sleepRange === opt.id ? 'is-active' : ''}">
+                        <span>${opt.label}</span>
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <!-- Енергія та крепатура -->
+                <div class="grid grid-cols-2 gap-3 pt-0.5">
+                  <div>
+                    <div class="flex items-center justify-between text-xs font-bold mb-1">
+                      <span class="text-[#aeaeb2]">Енергія</span>
+                      <span id="r-energy-val" class="mono text-white">${r.energy}/10</span>
+                    </div>
+                    <input id="r-energy-slider" type="range" min="1" max="10" step="1" value="${r.energy}" class="af-range" aria-label="Енергія від 1 до 10" />
+                  </div>
+                  <div>
+                    <div class="flex items-center justify-between text-xs font-bold mb-1">
+                      <span class="text-[#aeaeb2]">Крепатура</span>
+                      <span id="r-soreness-val" class="mono text-white">${r.soreness}/10</span>
+                    </div>
+                    <input id="r-soreness-slider" type="range" min="0" max="10" step="1" value="${r.soreness}" class="af-range" aria-label="Крепатура від 0 до 10" />
+                  </div>
+                </div>
+
+                <!-- Ліве плече -->
+                <div class="space-y-1.5">
+                  <div class="text-xs font-bold text-[#aeaeb2]">Ліве плече</div>
+                  <div class="grid grid-cols-3 gap-2">
+                    ${SHOULDER_OPTIONS.map(opt => {
+                      const activeClass = r.shoulder === opt
+                        ? (opt === 'Спокійне' ? 'is-active' : (opt === 'Тягне' ? 'is-warn' : 'is-danger'))
+                        : '';
+                      return `
+                        <button type="button" data-shoulder-opt="${opt}" class="af-chip ${activeClass}">
+                          <span>${opt}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+                </div>
+
+                <!-- Спокійне попередження при низькій готовності -->
+                <div id="readiness-warn-box" class="${r.level === 'low' ? '' : 'hidden'} rounded-2xl bg-[#2a2409] border border-[#ffd60a]/35 px-3.5 py-2.5 text-[13px] font-semibold text-[#f5e6a3] leading-snug">
+                  Знизь обсяг на 1 підхід або контролюй амплітуду без болю.
+                </div>
               </div>
 
               <!-- Коментар тренера — згорнутий за замовчуванням -->
@@ -1289,6 +1876,74 @@
               </div>
             </div>
           `;
+
+          function syncReadinessUi() {
+            const cur = session.readiness;
+            cur.level = computeReadinessLevel(cur);
+            cur.capturedAt = Date.now();
+            const badgeEl = document.getElementById('readiness-level-badge');
+            const warnEl = document.getElementById('readiness-warn-box');
+            if (badgeEl) {
+              badgeEl.textContent = formatReadinessLevelUa(cur.level);
+              badgeEl.className = cur.level === 'low'
+                ? 'pill bg-[#3b330d] text-[#ffd60a]'
+                : (cur.level === 'high' ? 'pill pill-done' : 'pill pill-muted');
+            }
+            if (warnEl) warnEl.classList.toggle('hidden', cur.level !== 'low');
+            saveSession();
+          }
+
+          stage.querySelectorAll('[data-sleep-id]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.sleepId;
+              const hrs = Number(btn.dataset.sleepHours);
+              session.readiness.filled = true;
+              session.readiness.sleepRange = id;
+              session.readiness.sleepHours = hrs;
+              stage.querySelectorAll('[data-sleep-id]').forEach(b => b.classList.toggle('is-active', b.dataset.sleepId === id));
+              window.PT_PWA?.haptic(10);
+              syncReadinessUi();
+            });
+          });
+
+          const energySlider = document.getElementById('r-energy-slider');
+          if (energySlider) {
+            energySlider.addEventListener('input', () => {
+              const v = Number(energySlider.value);
+              session.readiness.filled = true;
+              session.readiness.energy = v;
+              document.getElementById('r-energy-val').textContent = `${v}/10`;
+              syncReadinessUi();
+            });
+          }
+
+          const sorenessSlider = document.getElementById('r-soreness-slider');
+          if (sorenessSlider) {
+            sorenessSlider.addEventListener('input', () => {
+              const v = Number(sorenessSlider.value);
+              session.readiness.filled = true;
+              session.readiness.soreness = v;
+              document.getElementById('r-soreness-val').textContent = `${v}/10`;
+              syncReadinessUi();
+            });
+          }
+
+          stage.querySelectorAll('[data-shoulder-opt]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const val = btn.dataset.shoulderOpt;
+              session.readiness.filled = true;
+              session.readiness.shoulder = val;
+              stage.querySelectorAll('[data-shoulder-opt]').forEach(b => {
+                const o = b.dataset.shoulderOpt;
+                b.classList.remove('is-active', 'is-warn', 'is-danger');
+                if (o === val) {
+                  b.classList.add(o === 'Спокійне' ? 'is-active' : (o === 'Тягне' ? 'is-warn' : 'is-danger'));
+                }
+              });
+              window.PT_PWA?.haptic(10);
+              syncReadinessUi();
+            });
+          });
 
           deckControls.innerHTML = `
             <div class="pt-3">
@@ -1429,12 +2084,26 @@
           }
 
           // ЗВИЧАЙНА СИЛОВА ВПРАВА (на повторення) — PDF с. 5
-          const pct = Math.round(((session.activeExIdx + (session.activeSetIdx / ex.sets.length)) / exercises.length) * 100);
-          const nextStepLine = (session.activeSetIdx + 1 < ex.sets.length)
-            ? `Далі відпочинок · ${ex.rest_sec || 90} с`
-            : (session.activeExIdx + 1 < exercises.length
-              ? `Далі перехід · ${exercises[session.activeExIdx + 1].name}`
-              : 'Останній підхід тренування');
+          const totalSetsAll = exercises.reduce((a, e) => a + e.sets.length, 0);
+          const doneSetsAll = totalSetsAll - getRemainingSetsCount();
+          const pct = Math.round((doneSetsAll / Math.max(1, totalSetsAll)) * 100);
+
+          const nextUndoneHere = findNextUndoneSet(session.activeExIdx, session.activeSetIdx);
+          let nextStepLine = 'Останній підхід тренування';
+          if (isLastOfAll) {
+            nextStepLine = 'Останній підхід тренування';
+          } else if (nextUndoneHere !== -1) {
+            nextStepLine = `Далі відпочинок · ${ex.rest_sec || 90} с`;
+          } else {
+            const nextExInfo = findNextIncompleteExerciseForward(session.activeExIdx);
+            if (nextExInfo && nextExInfo.exIdx !== session.activeExIdx) {
+              nextStepLine = `Далі перехід · ${exercises[nextExInfo.exIdx].name}`;
+            } else {
+              nextStepLine = 'Далі підсумок або повернення до пропущеного';
+            }
+          }
+
+          const bodyweightSubLabel = /^без гумки$/i.test(setWeight) ? 'Без гумки' : 'Власна вага';
 
           stage.innerHTML = `
             <div class="space-y-4">
@@ -1456,7 +2125,7 @@
               ${bodyweight ? `
                 <div class="af-workout-card p-5 space-y-1">
                   <div class="af-num text-[38px] text-white leading-tight">${formatRepsHero(curSet.target)}</div>
-                  <div class="text-[14px] font-semibold text-[#aeaeb2]">Власна вага</div>
+                  <div class="text-[14px] font-semibold text-[#aeaeb2]">${bodyweightSubLabel}</div>
                 </div>
               ` : `
                 <div class="af-workout-card p-5 space-y-1.5">
@@ -1476,14 +2145,18 @@
                   const current = sIdx === session.activeSetIdx;
                   const sType = extractSetType(s.label);
                   const sW = cleanWeightDisplay((s.weight && s.weight !== '—') ? s.weight : ex.target_weight);
-                  const sDesc = isBodyweight(sW)
-                    ? `${formatRepsHero(s.target)}`
-                    : `${sW.replace(' на руку', '')} × ${formatShortTarget(s.target)}`;
-                  const statusText = done ? 'Готово' : skipped ? 'Пропущено' : current ? 'Зараз' : '';
-                  const statusColor = done ? 'text-[#8e8e93]' : skipped ? 'text-[#ffd60a]' : current ? 'text-acid font-extrabold' : '';
+                  const isBandRow = /^(без гумки|з гумкою)$/i.test(sW);
+                  const sDesc = isBandRow
+                    ? `${formatRepsHero(s.target)} · ${sW.toLowerCase()}`
+                    : (isBodyweight(sW)
+                      ? `${formatRepsHero(s.target)}`
+                      : `${sW.replace(' на руку', '')} × ${formatShortTarget(s.target)}`);
+                  const statusText = current ? 'Зараз' : done ? 'Готово' : skipped ? 'Пропущено' : '';
+                  const statusColor = current ? 'text-acid font-extrabold' : done ? 'text-[#8e8e93]' : skipped ? 'text-[#ffd60a]' : '';
+                  const pillStateClass = current ? 'is-current' : done ? 'is-done' : skipped ? 'is-skipped' : '';
 
                   return `
-                    <button type="button" data-jump-set="${sIdx}" class="set-pill ${done ? 'is-done' : skipped ? 'is-skipped' : current ? 'is-current' : ''}">
+                    <button type="button" data-jump-set="${sIdx}" class="set-pill ${pillStateClass}">
                       <div class="flex items-center gap-2.5 min-w-0">
                         <span class="mono text-xs font-bold ${current ? 'text-acid' : 'text-[#8e8e93]'} shrink-0">${sIdx + 1}</span>
                         <span class="text-[15px] font-bold truncate">${sType ? `${sType} · ` : ''}${sDesc}</span>
@@ -1535,10 +2208,10 @@
           renderDeck({
             primaryLabel: 'Почати зараз',
             onPrimary: () => startExercise(session.activeExIdx, session.activeSetIdx),
-            leftSecLabel: 'Скасувати',
-            onLeftSec: () => enterReady(session.activeExIdx, session.activeSetIdx),
-            rightSecLabel: 'Пауза',
-            onRightSec: togglePause,
+            leftSecLabel: 'Пауза',
+            onLeftSec: togglePause,
+            rightSecLabel: 'Скасувати',
+            onRightSec: () => enterReady(session.activeExIdx, session.activeSetIdx),
             showMetaTimer: true
           });
           updateTimers();
@@ -1550,7 +2223,10 @@
           const ex = exercises[session.activeExIdx];
           const nextSet = ex.sets[session.activeSetIdx] || ex.sets[0];
           const prevSet = ex.sets[session.activeSetIdx - 1];
-          const prevW = prevSet ? ((prevSet.weight && prevSet.weight !== '—') ? prevSet.weight : ex.target_weight) : session.prevCompletedSetWeight;
+          const completedNum = (session.prevCompletedSetIdx !== undefined && session.prevCompletedSetIdx !== null)
+            ? session.prevCompletedSetIdx + 1
+            : session.activeSetIdx;
+          const prevW = session.prevCompletedSetWeight || ((prevSet && prevSet.weight && prevSet.weight !== '—') ? prevSet.weight : ex.target_weight);
           const nextW = (nextSet.weight && nextSet.weight !== '—') ? nextSet.weight : ex.target_weight;
           const nextWClean = cleanWeightDisplay(nextW);
           const weightChangeHint = getWeightChangeHint(prevW, nextW);
@@ -1561,17 +2237,25 @@
 
           hdrTitle.textContent = `Вправа ${session.activeExIdx + 1} з ${exercises.length}`;
 
+          const overtimeNow = Math.max(0, elapsed - session.restTargetSec);
+          const overtimeColor = overtimeNow >= 30 ? 'text-[#ff453a]' : 'text-[#ff9f0a]';
+
           stage.innerHTML = `
             <div class="space-y-5 pt-1">
               ${expired ? `
-                <div class="text-center space-y-1.5 py-2">
+                <div class="text-center space-y-2 py-2">
                   <div class="text-sm font-extrabold uppercase tracking-wider text-acid">Відпочинок завершено</div>
                   <div class="display text-[36px] text-white">Час починати</div>
-                  <div id="stage-phase-timer" class="af-num text-sm text-[#8e8e93]"></div>
+                  <div id="stage-phase-timer" class="af-num text-[26px] font-extrabold ${overtimeColor}">+${formatDuration(overtimeNow)}</div>
+                  <div class="pt-1">
+                    <button type="button" id="act-add-15" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#2c2c2e] text-white text-[15px] font-bold active:scale-95 transition">
+                      +15 секунд
+                    </button>
+                  </div>
                 </div>
               ` : `
                 <div class="text-center space-y-2.5">
-                  <div class="text-sm font-extrabold text-acid">Підхід ${session.activeSetIdx} з ${ex.sets.length} завершено</div>
+                  <div class="text-sm font-extrabold text-acid">Підхід ${completedNum} з ${ex.sets.length} завершено</div>
                   <div class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">Відпочинок</div>
                   <div id="stage-phase-timer" class="af-num text-[76px] text-white leading-none">${formatDuration(session.restTargetSec - elapsed)}</div>
                   <div class="af-progress-track max-w-xs mx-auto">
@@ -1593,7 +2277,7 @@
                   Підхід ${session.activeSetIdx + 1} з ${ex.sets.length}${nextSetType ? ` · ${nextSetType}` : ''}
                 </div>
                 <div class="text-[18px] font-extrabold text-white pt-0.5">
-                  ${formatRepsHero(nextSet.target)}${!isBodyweight(nextWClean) ? ` · <span class="text-acid">${nextWClean}</span>` : ''}
+                  ${formatRepsHero(nextSet.target)}${!isBodyweight(nextWClean) ? ` · <span class="text-acid">${nextWClean}</span>` : (/^без гумки$/i.test(nextWClean) ? ' · <span class="text-[#aeaeb2]">без гумки</span>' : '')}
                 </div>
                 ${weightChangeHint ? `
                   <div class="rounded-xl bg-[#2a2409] border border-[#ffd60a]/40 px-3.5 py-2 text-[14px] font-extrabold text-[#ffd60a] mt-1">
@@ -1610,10 +2294,10 @@
           renderDeck({
             primaryLabel: expired ? 'Почати підхід' : 'Почати наступний підхід',
             onPrimary: startNextFromRest,
-            leftSecLabel: expired ? 'Ще 15 секунд' : 'Пауза',
-            onLeftSec: expired ? () => addRestTime(15) : togglePause,
-            rightSecLabel: expired ? 'Пауза' : 'Ще',
-            onRightSec: expired ? togglePause : openMoreSheet,
+            leftSecLabel: 'Пауза',
+            onLeftSec: togglePause,
+            rightSecLabel: 'Ще',
+            onRightSec: openMoreSheet,
             showMetaTimer: true
           });
           updateTimers();
@@ -1623,8 +2307,10 @@
         // 7. ПЕРЕХІД МІЖ ВПРАВАМИ (rest_between) — PDF с. 9
         if (session.phase === 'rest_between') {
           const ex = exercises[session.activeExIdx];
-          const prevEx = exercises[session.prevCompletedExIdx !== null ? session.prevCompletedExIdx : Math.max(0, session.activeExIdx - 1)];
-          const prevDone = prevEx ? countDoneSets(exercises.indexOf(prevEx)) : 0;
+          const prevExIdx = session.prevCompletedExIdx !== null ? session.prevCompletedExIdx : Math.max(0, session.activeExIdx - 1);
+          const prevEx = exercises[prevExIdx];
+          const prevDone = prevEx ? countDoneSets(prevExIdx) : 0;
+          const prevRpe = prevEx ? session.exStats[prevExIdx]?.rpe : null;
           const equipHint = getEquipmentPrepHint(ex);
           const elapsed = getPhaseElapsedSec();
           const expired = (session.restTargetSec - elapsed) <= 0;
@@ -1632,19 +2318,47 @@
 
           hdrTitle.textContent = 'Перехід між вправами';
 
+          const prevFullyDone = prevEx && prevDone >= prevEx.sets.length;
           stage.innerHTML = `
             <div class="space-y-5 pt-1">
-              ${prevEx ? `
+              ${prevEx ? (prevFullyDone ? `
                 <div class="rounded-2xl bg-[#111d04] border border-[#a8ff04]/25 px-4 py-3 text-[14px] font-extrabold text-acid">
                   ${prevEx.name} завершено · ${prevDone} з ${prevEx.sets.length} підходів
+                </div>
+              ` : `
+                <div class="rounded-2xl bg-[#2a2409] border border-[#ffd60a]/35 px-4 py-3 text-[14px] font-extrabold text-[#ffd60a]">
+                  ${prevEx.name} · виконано ${prevDone} з ${prevEx.sets.length} підходів
+                </div>
+              `) : ''}
+
+              ${prevEx ? `
+                <!-- Швидка оцінка RPE попередньої вправи (1 тап, не зупиняє таймер) -->
+                <div class="surface-card p-4 space-y-2.5" id="between-rpe-card">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="text-[13px] font-extrabold text-white leading-snug">Як зайшла «${prevEx.name}»?</div>
+                    <span id="between-rpe-status" class="text-xs font-extrabold ${prevRpe !== null ? 'text-acid' : 'text-[#98989f]'} shrink-0">${prevRpe !== null ? `RPE ${formatRpeShort(prevRpe)}` : '1 тап'}</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-2">
+                    ${RPE_OPTIONS.map(opt => `
+                      <button type="button" data-between-rpe="${opt.value}" class="af-chip !px-1 !text-xs ${prevRpe === opt.value ? 'is-active' : ''}">
+                        <span>${opt.label}</span>
+                        <span class="mono text-[11px] opacity-80">${opt.sub}</span>
+                      </button>
+                    `).join('')}
+                  </div>
                 </div>
               ` : ''}
 
               ${expired ? `
-                <div class="text-center space-y-1.5 py-2">
+                <div class="text-center space-y-2 py-2">
                   <div class="text-sm font-extrabold uppercase tracking-wider text-acid">Відпочинок завершено</div>
                   <div class="display text-[34px] text-white">Час починати</div>
                   <div id="stage-phase-timer" class="af-num text-sm text-[#8e8e93]"></div>
+                  <div class="pt-1">
+                    <button type="button" id="act-add-15" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#2c2c2e] text-white text-[15px] font-bold active:scale-95 transition">
+                      +15 секунд
+                    </button>
+                  </div>
                 </div>
               ` : `
                 <div class="text-center space-y-2.5">
@@ -1675,16 +2389,37 @@
             </div>
           `;
 
+          if (prevEx) {
+            stage.querySelectorAll('[data-between-rpe]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const val = Number(btn.dataset.betweenRpe);
+                const cur = session.exStats[prevExIdx].rpe;
+                session.exStats[prevExIdx].rpe = (cur === val) ? null : val;
+                window.PT_PWA?.haptic(12);
+                saveSession();
+                const nextVal = session.exStats[prevExIdx].rpe;
+                stage.querySelectorAll('[data-between-rpe]').forEach(b => {
+                  b.classList.toggle('is-active', Number(b.dataset.betweenRpe) === nextVal);
+                });
+                const statusEl = document.getElementById('between-rpe-status');
+                if (statusEl) {
+                  statusEl.textContent = nextVal !== null ? `RPE ${formatRpeShort(nextVal)}` : '1 тап';
+                  statusEl.className = `text-xs font-extrabold shrink-0 ${nextVal !== null ? 'text-acid' : 'text-[#98989f]'}`;
+                }
+              });
+            });
+          }
+
           const add15Btn = document.getElementById('act-add-15');
           if (add15Btn) add15Btn.addEventListener('click', () => addRestTime(15));
 
           renderDeck({
             primaryLabel: 'Почати наступну вправу',
             onPrimary: startNextFromRest,
-            leftSecLabel: expired ? 'Ще 15 секунд' : 'Пауза',
-            onLeftSec: expired ? () => addRestTime(15) : togglePause,
-            rightSecLabel: expired ? 'Пауза' : 'Ще',
-            onRightSec: expired ? togglePause : openMoreSheet,
+            leftSecLabel: 'Пауза',
+            onLeftSec: togglePause,
+            rightSecLabel: 'Ще',
+            onRightSec: openMoreSheet,
             showMetaTimer: true
           });
           updateTimers();
@@ -1810,8 +2545,14 @@
           const stageTimer = document.getElementById('stage-phase-timer');
           const bar = document.getElementById('rest-progress-bar');
           if (expired) {
-            if (stageTimer && Math.abs(left) > 0) {
-              stageTimer.textContent = `+${formatDuration(Math.abs(left))}`;
+            const overSec = Math.abs(left);
+            if (stageTimer) {
+              stageTimer.textContent = `+${formatDuration(overSec)}`;
+              if (session.phase === 'rest_set') {
+                stageTimer.className = overSec >= 30
+                  ? 'af-num text-[26px] font-extrabold text-[#ff453a]'
+                  : 'af-num text-[26px] font-extrabold text-[#ff9f0a]';
+              }
             }
           } else {
             if (stageTimer) stageTimer.textContent = formatDuration(left);
@@ -1841,37 +2582,65 @@
         const workSec = session.exStats.reduce((a, s) => a + s.workSec, 0);
         const restSec = session.exStats.reduce((a, s) => a + s.restSec, 0) + session.betweenRestSec;
 
-        const bikeMin = document.getElementById('f-bike-min').value || Math.round(session.warmupSec / 60);
-        const bikeHr = document.getElementById('f-bike-hr').value || 'не вказано';
-        const bikeRpm = document.getElementById('f-bike-rpm').value || 'не вказано';
-        const sleep = document.getElementById('f-sleep').value || 'не вказано';
-        const energy = document.getElementById('f-energy').value || 'не вказано';
-        const soreness = document.getElementById('f-soreness').value || 'не вказано';
-        const shoulder = document.getElementById('f-shoulder').value;
-        const weight = document.getElementById('f-weight').value;
-        const nutrition = document.getElementById('f-nutrition').value || 'не вказано';
-        const notes = document.getElementById('f-notes').value || 'без змін, за планом';
+        const bikeMinVal = document.getElementById('f-bike-min').value.trim();
+        const bikeMin = bikeMinVal !== '' ? `${bikeMinVal} хв` : (session.warmupSec >= 30 ? `${Math.round(session.warmupSec / 60)} хв (з таймера)` : 'не вказано');
+        const bikeHr = document.getElementById('f-bike-hr').value.trim() || 'не вказано';
+        const bikeRpm = document.getElementById('f-bike-rpm').value.trim() || 'не вказано';
+        const sleepVal = document.getElementById('f-sleep').value.trim();
+        const sleep = sleepVal !== '' ? `${sleepVal} год` : 'не вказано';
+        const energyVal = document.getElementById('f-energy').value.trim();
+        const energy = energyVal !== '' ? `${energyVal}/10` : 'не вказано';
+        const sorenessVal = document.getElementById('f-soreness').value.trim();
+        const soreness = sorenessVal !== '' ? `${sorenessVal}/10` : 'не вказано';
+        const shoulder = document.getElementById('f-shoulder').value || 'не вказано';
+        const weight = document.getElementById('f-weight').value.trim();
+        const nutrition = document.getElementById('f-nutrition').value.trim() || 'не вказано';
+        const notes = document.getElementById('f-notes').value.trim() || 'не вказано';
+
+        const avgRpe = getSessionAvgRpe();
+        const sessionRestSum = getSessionRestSummary();
+        const r = session.readiness;
+        let readinessLine = null;
+        if (r && r.filled) {
+          const sleepPart = r.sleepRange ? `${r.sleepRange} год` : (r.sleepHours !== null ? `${r.sleepHours} год` : 'не вказано');
+          readinessLine = `Готовність перед стартом: ${formatReadinessLevelUa(r.level)} | сон ${sleepPart}, енергія ${r.energy}/10, крепатура ${r.soreness}/10, ліве плече: ${r.shoulder}.`;
+        }
 
         const exLines = exercises.map((ex, idx) => {
           const st = session.exStats[idx];
           const doneSets = countDoneSets(idx);
-          const status = (doneSets === 0 && session.skippedEx[idx])
-            ? 'пропущено (0/' + ex.sets.length + ')'
-            : `виконано ${doneSets}/${ex.sets.length} підх. | робота ${formatDuration(st.workSec)}, відпочинок ${formatDuration(st.restSec)}`;
-          return `- ${ex.order}. ${ex.name} (${ex.target_weight}): ${status}`;
+          const isSkipped = doneSets === 0 && session.skippedEx[idx];
+          if (isSkipped) {
+            return `- ${ex.order}. ${ex.name} (${ex.target_weight}): пропущено (0/${ex.sets.length})`;
+          }
+          const parts = [
+            `виконано ${doneSets}/${ex.sets.length} підх.`,
+            `робота ${formatDuration(st.workSec)}, відпочинок ${formatDuration(st.restSec)}`
+          ];
+          if (st.rpe !== null && st.rpe !== undefined) {
+            parts.push(`RPE ${formatRpeShort(st.rpe)}`);
+          }
+          const restSum = summarizeRestRecords(st.restRecords);
+          if (restSum) {
+            parts.push(`паузи сер. ${restSum.avgActualSec}с / план ${restSum.avgPlannedSec}с (${restSum.status.toLowerCase()})`);
+          }
+          return `- ${ex.order}. ${ex.name} (${ex.target_weight}): ${parts.join(' | ')}`;
         });
 
         const report = [
           `Привіт, тренере! Завершив тренування (${today}) — Блок ${block.code} (${block.title}).`,
           `Час: ${formatClock(session.startedAt)}–${formatClock(session.finishedAt)} | Активна тривалість: ${Math.round(totalSec / 60)} хв (${formatDuration(totalSec)})`,
           `Таймери: розігрів ${formatDuration(session.warmupSec)} | робота ${formatDuration(workSec)} | відпочинок у вправах ${formatDuration(restSec - session.betweenRestSec)} | відпочинок між вправами ${formatDuration(session.betweenRestSec)}`,
-          `Вело-розігрів: ${bikeMin} хв, середній пульс ${bikeHr}, каденс ${bikeRpm}.`,
+          avgRpe !== null ? `Середній RPE: ${formatRpeShort(avgRpe)}/10` : null,
+          sessionRestSum ? `Паузи між підходами: сер. ${sessionRestSum.avgActualSec}с / план ${sessionRestSum.avgPlannedSec}с (${sessionRestSum.status})` : null,
+          readinessLine,
+          `Вело-розігрів: ${bikeMin}, середній пульс ${bikeHr}, каденс ${bikeRpm}.`,
           ``,
           `Силові вправи:`,
           ...exLines,
           ``,
           `Відновлення та стан:`,
-          `- Сон: ${sleep} год | Енергія: ${energy}/10 | Крепатура: ${soreness}/10`,
+          `- Сон: ${sleep} | Енергія: ${energy} | Крепатура: ${soreness}`,
           `- Ліве плече / суглоби: ${shoulder}`,
           weight ? `- Ранкова вага: ${weight} кг` : null,
           `- Харчування / вода / голод: ${nutrition}`,
