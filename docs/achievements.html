@@ -23,13 +23,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/theme.css?v=202612150157" />
+  <link rel="stylesheet" href="assets/theme.css?v=202612151732" />
 </head>
 <body class="min-h-screen">
 
   <header class="app-header">
     <div class="max-w-2xl mx-auto px-4 py-2 flex items-center justify-between gap-2">
-      <h1 class="display text-[26px] text-white">Рекорди</h1>
+      <h1 class="display text-[32px] text-white">Рекорди</h1>
       <div class="flex items-center gap-2">
         <span id="unlocked-counter" class="pill pill-lime">0 / 0</span>
         <button type="button" id="pwa-refresh-btn" class="icon-btn" aria-label="Оновити дані" title="Оновити дані">
@@ -54,12 +54,12 @@
       </div>
       <div class="surface-card p-4">
         <div class="text-xs font-bold text-[#b8b8c7]">Активні тижні</div>
-        <div id="streak-weeks" class="display text-4xl text-coralring tnum mt-1">0</div>
+        <div id="streak-weeks" class="display text-4xl text-[#ff375f] tnum mt-1">0</div>
         <div class="text-xs text-[#b8b8c7] mt-0.5">поспіль</div>
       </div>
       <div class="surface-card p-4">
         <div class="text-xs font-bold text-[#b8b8c7]">Усього</div>
-        <div id="streak-total" class="display text-4xl text-cyanring tnum mt-1">0</div>
+        <div id="streak-total" class="display text-4xl text-[#5ac8fa] tnum mt-1">0</div>
         <div class="text-xs text-[#b8b8c7] mt-0.5">у системі</div>
       </div>
     </section>
@@ -85,7 +85,7 @@
   </main>
 
   <nav aria-label="Головна навігація" class="app-nav">
-    <div class="app-nav-grid-5">
+    <div class="app-nav-pill">
       <a href="index.html" class="nav-tab">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Головна</span>
@@ -110,8 +110,8 @@
     </div>
   </nav>
 
-  <script src="assets/data-snapshot.js?v=202612150157"></script>
-  <script src="assets/pwa.js?v=202612150157"></script>
+  <script src="assets/data-snapshot.js?v=202612151732"></script>
+  <script src="assets/pwa.js?v=202612151732"></script>
   <script>
     (function () {
       const ach = window.FITNESS_DATA?.achievements;

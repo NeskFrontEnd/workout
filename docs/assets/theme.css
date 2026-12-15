@@ -1,22 +1,28 @@
-/* Дизайн-система v3 «Персональний тренер» — Gym-First OLED PWA (WCAG AA) */
+/* Дизайн-система Apple Fitness Edition — «Персональний тренер» PWA */
 :root {
   --bg-base: #000000;
-  --bg-card: #151519;
-  --bg-elevated: #202027;
-  --accent-lime: #d4ff33;
-  --accent-cyan: #5ce1e6;
-  --accent-coral: #ff8a75;
-  --danger: #ff5c5c;
-  --done-bg: #242c14;
+  --bg-card: #1c1c1e;
+  --bg-elevated: #2c2c2e;
+  --bg-olive: #111d04;
+  --bg-olive-pill: #1d2e08;
+  --bg-olive-active: #273d0b;
 
-  /* WCAG AA контраст на #000000 та #151519 (усі > 7:1) */
+  --af-lime: #a8ff04;
+  --af-yellow: #ffd60a;
+  --af-yellow-bg: #3b330d;
+  --af-red: #ff453a;
+  --af-red-bg: #3a191b;
+  --af-cyan: #5ac8fa;
+  --af-pink: #ff375f;
+
+  /* WCAG AA контраст на #000000, #1c1c1e та #111d04 */
   --text-primary: #ffffff;
-  --text-secondary: #b8b8c7;
-  --text-muted: #9e9eb0;
+  --text-secondary: #aeaeb2;
+  --text-muted: #98989f;
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --nav-height: calc(68px + var(--safe-bottom));
+  --nav-height: calc(74px + var(--safe-bottom));
 }
 
 html {
@@ -28,7 +34,7 @@ html {
 body {
   background: var(--bg-base);
   color: var(--text-primary);
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Manrope', sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overscroll-behavior-y: none;
@@ -37,14 +43,21 @@ body {
 }
 
 .display {
-  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Manrope', sans-serif;
   font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+}
+
+.af-num {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'SF Pro Display', 'Manrope', sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .mono {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, monospace;
   font-variant-numeric: tabular-nums;
 }
 
@@ -52,15 +65,72 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* OLED Картки */
+/* Поверхні Apple Fitness */
 .surface-card {
   background: var(--bg-card);
-  border-radius: 24px;
+  border-radius: 26px;
 }
 
 .surface-elevated {
   background: var(--bg-elevated);
-  border-radius: 16px;
+  border-radius: 18px;
+}
+
+/* Фірмова темно-оливкова картка тренування (як на скріні Apple Fitness) */
+.af-workout-card {
+  background: var(--bg-olive);
+  border-radius: 28px;
+  border: 1px solid rgba(168, 255, 4, 0.08);
+  transition: transform 0.14s ease, border-color 0.15s ease;
+}
+
+.af-workout-card.is-recommended {
+  border-color: rgba(168, 255, 4, 0.35);
+}
+
+.af-workout-card:active {
+  transform: scale(0.985);
+}
+
+/* Оливкова пігулка всередині картки (як кнопки внизу карток Apple Fitness) */
+.af-olive-pill {
+  background: var(--bg-olive-pill);
+  border-radius: 18px;
+  min-height: 46px;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+  text-decoration: none;
+}
+
+.af-olive-pill:active {
+  background: var(--bg-olive-active);
+  transform: scale(0.97);
+}
+
+/* Кругла лаймова кнопка Play на картці тренування (52×52px) */
+.af-card-play {
+  width: 52px;
+  height: 52px;
+  border-radius: 9999px;
+  background: var(--af-lime);
+  color: #000000;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.12s ease;
+  text-decoration: none;
+}
+
+.af-card-play:active {
+  transform: scale(0.92);
 }
 
 /* Верхній бар (safe-area-inset-top) */
@@ -69,36 +139,42 @@ body {
   top: 0;
   z-index: 40;
   padding-top: var(--safe-top);
-  background: #000000;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 .app-main {
   padding-bottom: calc(var(--nav-height) + 28px);
 }
 
-/* 5-слотова нижня навігація з акцентованою кнопкою Play у центрі */
+/* Плаваюча капсула навігації Apple Fitness (5 слотів з круглим Play у центрі) */
 .app-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   z-index: 45;
-  background: #0a0a0d;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-bottom: var(--safe-bottom);
+  padding: 8px 14px calc(10px + var(--safe-bottom));
+  pointer-events: none;
   user-select: none;
   -webkit-user-select: none;
 }
 
-.app-nav-grid-5 {
+.app-nav-pill {
+  pointer-events: auto;
+  max-width: 26rem;
+  margin: 0 auto;
+  background: rgba(28, 28, 30, 0.94);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  padding: 5px 6px;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: center;
-  max-width: 42rem;
-  margin: 0 auto;
-  height: 68px;
-  padding-inline: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
 }
 
 .nav-tab {
@@ -106,20 +182,20 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  color: #a6a6b6;
+  gap: 2px;
+  color: #aeaeb2;
   text-decoration: none;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  transition: color 0.15s ease, transform 0.1s ease;
+  border-radius: 9999px;
   min-height: 48px;
-  min-width: 48px;
+  min-width: 44px;
+  transition: color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
 }
 
 .nav-tab svg {
-  width: 21px;
-  height: 21px;
+  width: 20px;
+  height: 20px;
   stroke-width: 2;
 }
 
@@ -128,10 +204,10 @@ body {
 }
 
 .nav-tab.active {
-  color: var(--accent-lime);
+  color: var(--af-lime);
+  background: rgba(255, 255, 255, 0.09);
 }
 
-/* Центральна акцентована кнопка Play */
 .nav-play-wrap {
   display: flex;
   align-items: center;
@@ -142,26 +218,25 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
+  width: 54px;
+  height: 54px;
   border-radius: 9999px;
-  background: var(--accent-lime);
+  background: var(--af-lime);
   color: #000000;
-  box-shadow: 0 6px 22px rgba(212, 255, 51, 0.32);
-  transform: translateY(-6px);
-  transition: transform 0.12s ease, box-shadow 0.15s ease;
+  box-shadow: 0 4px 18px rgba(168, 255, 4, 0.35);
+  transition: transform 0.12s ease;
   text-decoration: none;
 }
 
 .nav-play-btn:active {
-  transform: translateY(-4px) scale(0.94);
+  transform: scale(0.92);
 }
 
 .nav-play-btn.active {
-  box-shadow: 0 0 0 3px #000000, 0 0 0 5px var(--accent-lime);
+  box-shadow: 0 0 0 2.5px #1c1c1e, 0 0 0 4.5px var(--af-lime);
 }
 
-/* Кнопка-іконка (мінімум 44×44 CSS px) */
+/* Кнопка-іконка (44×44 CSS px мінімум) */
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -170,26 +245,25 @@ body {
   min-height: 44px;
   border-radius: 9999px;
   background: var(--bg-card);
-  color: var(--text-primary);
+  color: #ffffff;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+  transition: background-color 0.15s ease, transform 0.1s ease;
   flex-shrink: 0;
   text-decoration: none;
 }
 
 .icon-btn:active {
-  transform: scale(0.93);
+  transform: scale(0.92);
   background: var(--bg-elevated);
-  color: var(--accent-lime);
 }
 
-/* Сегментований перемикач (44px+) */
+/* Segmented Control iOS */
 .segmented-control {
   display: grid;
   background: var(--bg-card);
   border-radius: 16px;
   padding: 4px;
-  gap: 6px;
+  gap: 4px;
 }
 
 .segmented-btn {
@@ -206,10 +280,10 @@ body {
 
 .segmented-btn.active {
   background: var(--bg-elevated);
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
-/* Пігулки / бейджі статусу (не інтерактивні) */
+/* Бейджі */
 .pill {
   display: inline-flex;
   align-items: center;
@@ -217,19 +291,19 @@ body {
   gap: 5px;
   padding: 5px 12px;
   border-radius: 9999px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   line-height: 1.1;
 }
 
 .pill-lime {
-  background: var(--accent-lime);
+  background: var(--af-lime);
   color: #000000;
 }
 
 .pill-done {
-  background: var(--done-bg);
-  color: var(--accent-lime);
+  background: var(--bg-olive-pill);
+  color: var(--af-lime);
 }
 
 .pill-muted {
@@ -237,70 +311,173 @@ body {
   color: var(--text-secondary);
 }
 
-/* Інтерактивні кнопки (44px+ та 60px+ для головної дії в залі) */
-.btn-primary-gym {
+/* ===== APPLE FITNESS CONTROL DECK (Екран тренування) ===== */
+.af-deck {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  background: #1c1c1e;
+  border-top-left-radius: 34px;
+  border-top-right-radius: 34px;
+  padding: 10px 20px calc(18px + var(--safe-bottom));
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.85);
+}
+
+.af-grabber {
+  width: 38px;
+  height: 5px;
+  border-radius: 9999px;
+  background: #48484a;
+  margin: 0 auto 12px;
+}
+
+/* 3 круглі кнопки керування Apple Fitness */
+.af-circle-lg {
+  width: 84px;
+  height: 84px;
+  border-radius: 9999px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  width: 100%;
-  min-height: 60px;
-  padding: 14px 20px;
-  border-radius: 18px;
-  background: var(--accent-lime);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.af-circle-lg:active {
+  transform: scale(0.92);
+}
+
+.af-circle-md {
+  width: 64px;
+  height: 64px;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.af-circle-md:active {
+  transform: scale(0.92);
+}
+
+.af-btn-pause {
+  background: #2c2c2e;
+  color: #ffffff;
+}
+
+.af-btn-resume {
+  background: var(--af-yellow-bg);
+  color: var(--af-yellow);
+}
+
+.af-btn-next-lime {
+  background: var(--af-lime);
   color: #000000;
+  box-shadow: 0 4px 20px rgba(168, 255, 4, 0.28);
+}
+
+.af-btn-subtle {
+  background: #2c2c2e;
+  color: #ffffff;
+}
+
+/* Повноширинні pill-кнопки в меню паузи (як на скріні 1 Apple Fitness) */
+.af-sheet-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 20px;
+  border-radius: 9999px;
   font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-weight: 700;
   cursor: pointer;
   transition: transform 0.1s ease, opacity 0.15s ease;
   text-decoration: none;
 }
 
-.btn-primary-gym:active {
+.af-sheet-pill:active {
   transform: scale(0.98);
 }
 
-.btn-secondary-gym {
-  display: inline-flex;
-  align-items: center;
+.af-sheet-pill-danger {
+  background: var(--af-red-bg);
+  color: var(--af-red);
+}
+
+.af-sheet-pill-neutral {
+  background: #2c2c2e;
+  color: #ffffff;
+}
+
+.af-sheet-pill-lime {
+  background: var(--af-lime);
+  color: #000000;
+  font-weight: 800;
+}
+
+/* Пігулка параметра вправи (як 10 REPS / 135 LBS на скріні Apple Fitness+) */
+.af-metric-pill {
+  background: var(--bg-olive-pill);
+  border-radius: 20px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  gap: 6px;
-  min-height: 48px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: var(--bg-elevated);
-  color: var(--text-primary);
-  font-size: 0.88rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.1s ease, background-color 0.15s ease;
-  text-decoration: none;
+  gap: 4px;
 }
 
-.btn-secondary-gym:active {
-  transform: scale(0.97);
-  background: #2b2b34;
+/* Сегментована шкала прогресу вправи */
+.af-progress-track {
+  width: 100%;
+  height: 7px;
+  background: #2c2c2e;
+  border-radius: 9999px;
+  overflow: hidden;
 }
 
-.btn-danger-soft {
-  display: inline-flex;
+.af-progress-fill {
+  height: 100%;
+  background: var(--af-lime);
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+/* Рядок підходу */
+.set-pill {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 12px;
   min-height: 48px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: #2b1518;
-  color: #ff8f8f;
-  font-size: 0.88rem;
-  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: #1c1c1e;
+  border: 1.5px solid transparent;
+  color: #ffffff;
   cursor: pointer;
-  transition: transform 0.1s ease;
+  width: 100%;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.btn-danger-soft:active {
-  transform: scale(0.97);
+.set-pill.is-current {
+  border-color: var(--af-lime);
+  background: var(--bg-olive);
+}
+
+.set-pill.is-done {
+  background: var(--bg-olive-pill);
+  color: var(--af-lime);
 }
 
 /* Чіпс сесії тижня (2×2) */
@@ -309,7 +486,7 @@ body {
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--bg-elevated);
   color: var(--text-secondary);
   font-size: 0.85rem;
@@ -319,25 +496,25 @@ body {
 }
 
 .week-chip.is-next {
-  background: #181a12;
-  border-color: var(--accent-lime);
-  color: var(--text-primary);
+  background: var(--bg-olive);
+  border-color: var(--af-lime);
+  color: #ffffff;
 }
 
 .week-chip.is-done {
-  background: var(--done-bg);
-  color: var(--accent-lime);
+  background: var(--bg-olive-pill);
+  color: var(--af-lime);
 }
 
 /* Поля вводу — 16px, min-height 48px, без автозуму на iOS */
 .field-input {
   width: 100%;
   min-height: 48px;
-  background: var(--bg-elevated);
-  border: 1.5px solid #30303a;
-  border-radius: 14px;
-  padding: 0.75rem 0.9rem;
-  color: var(--text-primary);
+  background: #2c2c2e;
+  border: 1.5px solid #3a3a3c;
+  border-radius: 16px;
+  padding: 0.75rem 0.95rem;
+  color: #ffffff;
   font-size: 16px;
   line-height: 1.35;
   outline: none;
@@ -347,70 +524,14 @@ body {
 }
 
 .field-input::placeholder {
-  color: #8c8ca0;
+  color: #98989f;
 }
 
 .field-input:focus {
-  border-color: var(--accent-lime);
+  border-color: var(--af-lime);
 }
 
-/* Рядок підходу на екрані тренування */
-.set-pill {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 48px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  background: var(--bg-elevated);
-  border: 1.5px solid transparent;
-  color: var(--text-primary);
-  cursor: pointer;
-  width: 100%;
-  text-align: left;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.set-pill.is-current {
-  border-color: var(--accent-lime);
-  background: #1c1f12;
-}
-
-.set-pill.is-done {
-  background: var(--done-bg);
-  color: #c5dc8a;
-}
-
-/* Прогрес-бар */
-.progress-track {
-  width: 100%;
-  height: 8px;
-  background: var(--bg-elevated);
-  border-radius: 9999px;
-  overflow: hidden;
-}
-
-.progress-fill {
-  height: 100%;
-  background: var(--accent-lime);
-  border-radius: 9999px;
-  transition: width 0.3s ease;
-}
-
-/* Нижня зона керування на екрані тренування (без скролу) */
-.gym-bottom-bar {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 45;
-  background: #0a0a0d;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 12px 16px calc(12px + var(--safe-bottom));
-}
-
-/* Суцільний непрозорий екран фінішу / діалогу (БЕЗ прозорості та блюру) */
+/* Суцільний непрозорий екран фінішу */
 .solid-overlay {
   position: fixed;
   inset: 0;
@@ -424,18 +545,6 @@ body {
   padding-bottom: calc(var(--safe-bottom) + 2.5rem);
 }
 
-/* Діалог підтвердження (непрозорий темний фон + високий контраст) */
-.confirm-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  background: rgba(0, 0, 0, 0.88);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 16px 16px calc(16px + var(--safe-bottom));
-}
-
 /* PWA-тост */
 .pwa-toast {
   position: fixed;
@@ -445,10 +554,10 @@ body {
   z-index: 80;
   width: calc(100% - 28px);
   max-width: 26rem;
-  background: #1d1d24;
-  border: 1.5px solid var(--accent-lime);
-  border-radius: 16px;
-  padding: 12px 14px;
+  background: #2c2c2e;
+  border: 1.5px solid var(--af-lime);
+  border-radius: 18px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -472,18 +581,18 @@ details[open] .summary-chevron {
   transition: transform 0.2s ease;
 }
 
-/* Селектор метрики (Progress, 44px+) */
+/* Селектор метрики (Progress) */
 .metric-select {
   appearance: none;
   -webkit-appearance: none;
   background: var(--bg-card);
-  color: var(--text-primary);
+  color: #ffffff;
   font-size: 0.95rem;
   font-weight: 700;
   min-height: 46px;
   padding: 10px 42px 10px 18px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   outline: none;
   cursor: pointer;
 }

@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/theme.css?v=202612150157" />
+  <link rel="stylesheet" href="assets/theme.css?v=202612151732" />
 </head>
 <body class="min-h-screen">
 
@@ -42,14 +42,14 @@
 
     <!-- 1. Компактний блок «Наступне тренування» (ЗА ЗАМОВЧУВАННЯМ ЗГОРНУТИЙ) -->
     <section>
-      <details id="next-workout-details" class="surface-card overflow-hidden">
+      <details id="next-workout-details" class="af-workout-card is-recommended overflow-hidden">
         <summary class="px-5 py-4 flex items-center justify-between gap-3">
           <div class="min-w-0">
-            <div class="flex items-center gap-2">
-              <span class="pill pill-lime">Далі</span>
-              <span id="next-day-label" class="text-xs font-semibold text-[#b8b8c7]">Вівторок</span>
+            <div class="flex items-center gap-2 flex-nowrap">
+              <span class="pill pill-lime shrink-0">Далі</span>
+              <span id="next-day-label" class="text-xs font-semibold text-[#c7d4b0] truncate">Вівторок</span>
             </div>
-            <h1 id="next-title" class="text-lg font-extrabold text-white mt-1.5 truncate">Блок А · База + Підтягування</h1>
+            <h1 id="next-title" class="text-lg font-extrabold text-white mt-1.5 leading-snug">Блок А · База + Підтягування</h1>
             <div id="next-meta" class="text-xs font-medium text-[#b8b8c7] mt-0.5">5 вправ · 45–50 хв</div>
           </div>
           <div class="flex items-center gap-2 shrink-0 text-[#b8b8c7]">
@@ -64,7 +64,7 @@
             <span class="text-acid font-bold">Безпека: </span><span id="next-safety"></span>
           </p>
           <div id="next-exercises-preview" class="space-y-1.5 text-sm text-[#d4d4e0]"></div>
-          <a id="next-go-btn" href="workout.html?block=1" class="btn-primary-gym mt-2">
+          <a id="next-go-btn" href="workout.html?block=1" class="af-sheet-pill af-sheet-pill-lime mt-2">
             Перейти до сесії
           </a>
         </div>
@@ -83,7 +83,7 @@
           <div class="relative w-[82px] h-[82px]">
             <svg viewBox="0 0 80 80" class="w-full h-full -rotate-90">
               <circle cx="40" cy="40" r="32" fill="none" stroke="#262630" stroke-width="7.5" />
-              <circle id="ring-sessions" cx="40" cy="40" r="32" fill="none" stroke="#d4ff33" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
+              <circle id="ring-sessions" cx="40" cy="40" r="32" fill="none" stroke="#a8ff04" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
             </svg>
             <div id="ring-sessions-val" class="absolute inset-0 flex items-center justify-center text-base font-extrabold text-white tnum">0/4</div>
           </div>
@@ -95,7 +95,7 @@
           <div class="relative w-[82px] h-[82px]">
             <svg viewBox="0 0 80 80" class="w-full h-full -rotate-90">
               <circle cx="40" cy="40" r="32" fill="none" stroke="#262630" stroke-width="7.5" />
-              <circle id="ring-volume" cx="40" cy="40" r="32" fill="none" stroke="#5ce1e6" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
+              <circle id="ring-volume" cx="40" cy="40" r="32" fill="none" stroke="#5ac8fa" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
             </svg>
             <div id="ring-volume-val" class="absolute inset-0 flex items-center justify-center text-base font-extrabold text-white tnum">0%</div>
           </div>
@@ -107,7 +107,7 @@
           <div class="relative w-[82px] h-[82px]">
             <svg viewBox="0 0 80 80" class="w-full h-full -rotate-90">
               <circle cx="40" cy="40" r="32" fill="none" stroke="#262630" stroke-width="7.5" />
-              <circle id="ring-streak" cx="40" cy="40" r="32" fill="none" stroke="#ff8a75" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
+              <circle id="ring-streak" cx="40" cy="40" r="32" fill="none" stroke="#ff375f" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" />
             </svg>
             <div id="ring-streak-val" class="absolute inset-0 flex items-center justify-center text-base font-extrabold text-white tnum">0</div>
           </div>
@@ -140,7 +140,7 @@
 
   <!-- 5-слотова навігація з центральною кнопкою Play -->
   <nav aria-label="Головна навігація" class="app-nav">
-    <div class="app-nav-grid-5">
+    <div class="app-nav-pill">
       <a href="index.html" class="nav-tab active" aria-current="page">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Головна</span>
@@ -165,8 +165,8 @@
     </div>
   </nav>
 
-  <script src="assets/data-snapshot.js?v=202612150157"></script>
-  <script src="assets/pwa.js?v=202612150157"></script>
+  <script src="assets/data-snapshot.js?v=202612151732"></script>
+  <script src="assets/pwa.js?v=202612151732"></script>
   <script>
     (function () {
       const data = window.FITNESS_DATA;
@@ -186,7 +186,8 @@
       // Компактний згорнутий блок «Наступне тренування»
       const nextBlock = blocks.find(b => b.id === (nextWorkout.block_id || 1)) || blocks[0];
       const nextExList = (nextWorkout.exercises && nextWorkout.exercises.length) ? nextWorkout.exercises : nextBlock.exercises;
-      document.getElementById('next-day-label').textContent = nextWorkout.scheduled_label || nextBlock.day_recommended;
+      const rawLabel = nextWorkout.scheduled_label || nextBlock.day_recommended;
+      document.getElementById('next-day-label').textContent = rawLabel.replace(/^Фаза\s*\d+\s*·\s*/i, '');
       document.getElementById('next-title').textContent = `Блок ${nextBlock.code} · ${nextBlock.title}`;
       document.getElementById('next-meta').textContent = `${nextExList.length} вправ · ${nextBlock.duration_min} хв · розігрів ${nextBlock.cardio.duration_min} хв`;
       document.getElementById('next-focus').textContent = nextWorkout.coach_focus || '';

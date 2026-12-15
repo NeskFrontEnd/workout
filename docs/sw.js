@@ -1,5 +1,5 @@
 /* Service Worker для PWA «Персональний тренер» */
-const CACHE_NAME = 'pt-pwa-202612150157';
+const CACHE_NAME = 'pt-pwa-202612151732';
 
 const CORE_ASSETS = [
   './',
