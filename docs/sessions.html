@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Тренер" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>Вибір тренування · Персональний тренер</title>
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/theme.css?v=202612150157" />
+</head>
+<body class="min-h-screen">
+
+  <header class="app-header">
+    <div class="max-w-2xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+      <h1 class="display text-[26px] text-white">Обери тренування</h1>
+      <button type="button" id="pwa-refresh-btn" class="icon-btn" aria-label="Оновити дані" title="Оновити дані">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 pt-4 app-main space-y-4">
+
+    <!-- Активна незавершена сесія (якщо є в localStorage) -->
+    <section id="active-session-banner" class="hidden"></section>
+
+    <!-- Список доступних тренувальних сесій -->
+    <section id="sessions-cards" class="space-y-4"></section>
+
+  </main>
+
+  <nav aria-label="Головна навігація" class="app-nav">
+    <div class="app-nav-grid-5">
+      <a href="index.html" class="nav-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Головна</span>
+      </a>
+      <a href="plan.html" class="nav-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>План</span>
+      </a>
+      <div class="nav-play-wrap">
+        <a href="sessions.html" class="nav-play-btn active" aria-current="page" aria-label="Вибір тренування">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+        </a>
+      </div>
+      <a href="progress.html" class="nav-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <span>Прогрес</span>
+      </a>
+      <a href="achievements.html" class="nav-tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <span>Рекорди</span>
+      </a>
+    </div>
+  </nav>
+
+  <script src="assets/data-snapshot.js?v=202612150157"></script>
+  <script src="assets/pwa.js?v=202612150157"></script>
+  <script>
+    (function () {
+      const data = window.FITNESS_DATA;
+      if (!data) return;
+
+      const blocks = data.profile.program.blocks;
+      const nextBlockId = data.workouts.next_workout?.block_id || 1;
+      const STATE_PREFIX = 'pt_workout_v3_block_';
+
+      // Перевірка активної незавершеної сесії
+      const bannerEl = document.getElementById('active-session-banner');
+      for (const b of blocks) {
+        try {
+          const raw = localStorage.getItem(STATE_PREFIX + b.id);
+          if (!raw) continue;
+          const st = JSON.parse(raw);
+          if (st && st.phase && st.phase !== 'idle' && st.phase !== 'finished') {
+            bannerEl.classList.remove('hidden');
+            bannerEl.innerHTML = `
+              <a href="workout.html?block=${b.id}" class="block rounded-[24px] bg-acid text-black p-5 active:scale-[0.98] transition">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-wider">Активна сесія${st.paused ? ' · На паузі' : ''}</span>
+                  <span class="text-xs font-extrabold">Продовжити →</span>
+                </div>
+                <div class="display text-2xl text-black mt-1">Блок ${b.code} · ${b.title}</div>
+              </a>
+            `;
+            break;
+          }
+        } catch {}
+      }
+
+      // Картки всіх сесій
+      document.getElementById('sessions-cards').innerHTML = blocks.map(block => {
+        const isNext = block.id === nextBlockId;
+        const badge = isNext
+          ? `<span class="pill pill-lime">Рекомендовано</span>`
+          : `<span class="pill pill-muted">${block.id === 3 ? 'Фаза 2' : block.day_recommended}</span>`;
+        const exercisesText = block.exercises.map(ex => ex.name).join(' · ');
+
+        return `
+          <a href="workout.html?block=${block.id}" class="block surface-card p-5 border-2 ${isNext ? 'border-acid' : 'border-transparent'} active:scale-[0.98] transition">
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-[#b8b8c7]">${block.day_recommended} · ${block.duration_min} хв · ${block.exercises.length} вправ</div>
+                <h2 class="display text-2xl text-white mt-1">Блок ${block.code} · ${block.title}</h2>
+              </div>
+              ${badge}
+            </div>
+            <p class="text-sm text-[#c8c8d6] leading-relaxed mt-3">${exercisesText}</p>
+            <div class="mt-4 flex items-center justify-between text-sm font-extrabold ${isNext ? 'text-acid' : 'text-white'}">
+              <span>Відкрити сесію</span>
+              <span aria-hidden="true">→</span>
+            </div>
+          </a>
+        `;
+      }).join('');
+    })();
+  </script>
+</body>
+</html>

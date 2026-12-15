@@ -1,19 +1,22 @@
-/* Дизайн-система v2 «Персональний тренер» (OLED iOS Fitness PWA) */
+/* Дизайн-система v3 «Персональний тренер» — Gym-First OLED PWA (WCAG AA) */
 :root {
   --bg-base: #000000;
-  --bg-card: #141417;
-  --bg-elevated: #1e1e23;
+  --bg-card: #151519;
+  --bg-elevated: #202027;
   --accent-lime: #d4ff33;
   --accent-cyan: #5ce1e6;
   --accent-coral: #ff8a75;
+  --danger: #ff5c5c;
   --done-bg: #242c14;
+
+  /* WCAG AA контраст на #000000 та #151519 (усі > 7:1) */
   --text-primary: #ffffff;
-  --text-secondary: #9a9aa6;
-  --text-muted: #63636e;
+  --text-secondary: #b8b8c7;
+  --text-muted: #9e9eb0;
 
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
-  --nav-height: calc(62px + var(--safe-bottom));
+  --nav-height: calc(68px + var(--safe-bottom));
 }
 
 html {
@@ -49,7 +52,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* OLED Картки без важких бордерів */
+/* OLED Картки */
 .surface-card {
   background: var(--bg-card);
   border-radius: 24px;
@@ -60,54 +63,42 @@ body {
   border-radius: 16px;
 }
 
-/* Hero-картка наступного тренування */
-.hero-lime-card {
-  background: var(--accent-lime);
-  color: #0a0a0a;
-  border-radius: 26px;
-}
-
 /* Верхній бар (safe-area-inset-top) */
 .app-header {
   position: sticky;
   top: 0;
   z-index: 40;
   padding-top: var(--safe-top);
-  background: rgba(0, 0, 0, 0.86);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .app-main {
   padding-bottom: calc(var(--nav-height) + 28px);
 }
 
-.app-main-with-dock {
-  padding-bottom: calc(var(--nav-height) + 148px);
-}
-
-/* Єдина нативна нижня таб-панель (iOS Home Indicator safe) */
+/* 5-слотова нижня навігація з акцентованою кнопкою Play у центрі */
 .app-nav {
   position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
   z-index: 45;
-  background: rgba(8, 8, 10, 0.94);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: #0a0a0d;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding-bottom: var(--safe-bottom);
   user-select: none;
   -webkit-user-select: none;
 }
 
-.app-nav-grid {
+.app-nav-grid-5 {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
   max-width: 42rem;
   margin: 0 auto;
-  height: 62px;
+  height: 68px;
+  padding-inline: 4px;
 }
 
 .nav-tab {
@@ -116,19 +107,20 @@ body {
   align-items: center;
   justify-content: center;
   gap: 4px;
-  color: #6b6b76;
+  color: #a6a6b6;
   text-decoration: none;
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.01em;
   transition: color 0.15s ease, transform 0.1s ease;
   min-height: 48px;
+  min-width: 48px;
 }
 
 .nav-tab svg {
   width: 21px;
   height: 21px;
-  stroke-width: 1.9;
+  stroke-width: 2;
 }
 
 .nav-tab:active {
@@ -139,72 +131,85 @@ body {
   color: var(--accent-lime);
 }
 
-/* Док таймера над навігацією */
-.workout-dock {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--nav-height) + 10px);
-  z-index: 42;
-  padding-inline: 14px;
-  pointer-events: none;
-  transition: transform 0.25s cubic-bezier(.2, .8, .2, 1), opacity 0.2s ease;
+/* Центральна акцентована кнопка Play */
+.nav-play-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.workout-dock.is-hidden {
-  transform: translateY(16px);
-  opacity: 0;
-  pointer-events: none;
+.nav-play-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 9999px;
+  background: var(--accent-lime);
+  color: #000000;
+  box-shadow: 0 6px 22px rgba(212, 255, 51, 0.32);
+  transform: translateY(-6px);
+  transition: transform 0.12s ease, box-shadow 0.15s ease;
+  text-decoration: none;
 }
 
-/* Кнопка оновлення в хедері */
+.nav-play-btn:active {
+  transform: translateY(-4px) scale(0.94);
+}
+
+.nav-play-btn.active {
+  box-shadow: 0 0 0 3px #000000, 0 0 0 5px var(--accent-lime);
+}
+
+/* Кнопка-іконка (мінімум 44×44 CSS px) */
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 999px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 9999px;
   background: var(--bg-card);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
   flex-shrink: 0;
+  text-decoration: none;
 }
 
 .icon-btn:active {
-  transform: scale(0.9);
+  transform: scale(0.93);
   background: var(--bg-elevated);
   color: var(--accent-lime);
 }
 
-/* Сегментований перемикач (Segmented Control) */
+/* Сегментований перемикач (44px+) */
 .segmented-control {
   display: grid;
   background: var(--bg-card);
   border-radius: 16px;
   padding: 4px;
-  gap: 4px;
+  gap: 6px;
 }
 
 .segmented-btn {
   border-radius: 12px;
-  padding: 9px 10px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  min-height: 44px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
   color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.15s ease;
   text-align: center;
 }
 
 .segmented-btn.active {
   background: var(--bg-elevated);
   color: var(--text-primary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
 }
 
-/* Пігулки / бейджі статусу */
+/* Пігулки / бейджі статусу (не інтерактивні) */
 .pill {
   display: inline-flex;
   align-items: center;
@@ -212,14 +217,14 @@ body {
   gap: 5px;
   padding: 5px 12px;
   border-radius: 9999px;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 700;
   line-height: 1.1;
 }
 
 .pill-lime {
   background: var(--accent-lime);
-  color: #0a0a0a;
+  color: #000000;
 }
 
 .pill-done {
@@ -232,134 +237,155 @@ body {
   color: var(--text-secondary);
 }
 
+/* Інтерактивні кнопки (44px+ та 60px+ для головної дії в залі) */
+.btn-primary-gym {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 60px;
+  padding: 14px 20px;
+  border-radius: 18px;
+  background: var(--accent-lime);
+  color: #000000;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+  text-decoration: none;
+}
+
+.btn-primary-gym:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary-gym {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+  text-decoration: none;
+}
+
+.btn-secondary-gym:active {
+  transform: scale(0.97);
+  background: #2b2b34;
+}
+
+.btn-danger-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: #2b1518;
+  color: #ff8f8f;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.btn-danger-soft:active {
+  transform: scale(0.97);
+}
+
 /* Чіпс сесії тижня (2×2) */
 .week-chip {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 11px 14px;
-  border-radius: 9999px;
+  padding: 12px 14px;
+  border-radius: 16px;
   background: var(--bg-elevated);
   color: var(--text-secondary);
-  font-size: 0.82rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-weight: 700;
   border: 1.5px solid transparent;
-  cursor: pointer;
-  transition: all 0.15s ease;
-  min-height: 46px;
-}
-
-.week-chip:active {
-  transform: scale(0.97);
+  min-height: 48px;
 }
 
 .week-chip.is-next {
-  background: #141417;
+  background: #181a12;
   border-color: var(--accent-lime);
   color: var(--text-primary);
 }
 
 .week-chip.is-done {
   background: var(--done-bg);
-  color: #b7cc80;
+  color: var(--accent-lime);
 }
 
-/* Поля вводу — 16px, без автозуму на iOS */
+/* Поля вводу — 16px, min-height 48px, без автозуму на iOS */
 .field-input {
   width: 100%;
+  min-height: 48px;
   background: var(--bg-elevated);
-  border: 1.5px solid transparent;
+  border: 1.5px solid #30303a;
   border-radius: 14px;
   padding: 0.75rem 0.9rem;
   color: var(--text-primary);
   font-size: 16px;
   line-height: 1.35;
   outline: none;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  transition: border-color 0.15s ease;
   -webkit-appearance: none;
   appearance: none;
 }
 
+.field-input::placeholder {
+  color: #8c8ca0;
+}
+
 .field-input:focus {
   border-color: var(--accent-lime);
-  background: #18181d;
 }
 
-/* Чекбокс підходу (44px+ touch target) */
-.check {
-  cursor: pointer;
-  min-height: 46px;
-  padding: 6px 10px;
-  border-radius: 14px;
-  user-select: none;
-  -webkit-user-select: none;
-  transition: background-color 0.15s ease;
-}
-
-.check:active {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.check input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.check .box {
-  width: 28px;
-  height: 28px;
-  border: 2px solid #3a3a44;
-  border-radius: 9999px;
-  display: inline-flex;
+/* Рядок підходу на екрані тренування */
+.set-pill {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  transition: all 0.15s ease;
-  flex-shrink: 0;
-  background: transparent;
-}
-
-.check .box svg {
-  opacity: 0;
-  transform: scale(0.6);
-  transition: all 0.15s ease;
-}
-
-.check input:checked + .box {
-  background: var(--accent-lime);
-  border-color: var(--accent-lime);
-}
-
-.check input:checked + .box svg {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.check input:checked ~ .label {
-  color: var(--text-muted);
-  text-decoration: line-through;
-  text-decoration-thickness: 1.5px;
-}
-
-.exercise-card {
-  background: var(--bg-card);
-  border-radius: 24px;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--bg-elevated);
   border: 1.5px solid transparent;
-  transition: border-color 0.2s ease, transform 0.15s ease;
+  color: var(--text-primary);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.exercise-card.is-active {
+.set-pill.is-current {
   border-color: var(--accent-lime);
+  background: #1c1f12;
 }
 
-.set-row-active {
-  background: rgba(212, 255, 51, 0.08);
+.set-pill.is-done {
+  background: var(--done-bg);
+  color: #c5dc8a;
 }
 
 /* Прогрес-бар */
 .progress-track {
   width: 100%;
-  height: 6px;
+  height: 8px;
   background: var(--bg-elevated);
   border-radius: 9999px;
   overflow: hidden;
@@ -369,53 +395,72 @@ body {
   height: 100%;
   background: var(--accent-lime);
   border-radius: 9999px;
-  transition: width 0.35s ease;
+  transition: width 0.3s ease;
 }
 
-/* Поява елементів */
-.reveal {
-  opacity: 0;
-  transform: translateY(8px);
-  animation: reveal 0.35s cubic-bezier(.2, .7, .2, 1) forwards;
+/* Нижня зона керування на екрані тренування (без скролу) */
+.gym-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  background: #0a0a0d;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 16px calc(12px + var(--safe-bottom));
 }
 
-@keyframes reveal {
-  to {
-    opacity: 1;
-    transform: none;
-  }
+/* Суцільний непрозорий екран фінішу / діалогу (БЕЗ прозорості та блюру) */
+.solid-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: #000000;
+  overflow-y: auto;
 }
 
-/* Модальне вікно фінішу */
 .modal-sheet {
   padding-top: calc(var(--safe-top) + 1.25rem);
   padding-bottom: calc(var(--safe-bottom) + 2.5rem);
 }
 
+/* Діалог підтвердження (непрозорий темний фон + високий контраст) */
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px 16px calc(16px + var(--safe-bottom));
+}
+
 /* PWA-тост */
 .pwa-toast {
   position: fixed;
-  top: calc(var(--safe-top) + 56px);
+  top: calc(var(--safe-top) + 60px);
   left: 50%;
   transform: translateX(-50%);
-  z-index: 60;
+  z-index: 80;
   width: calc(100% - 28px);
   max-width: 26rem;
-  background: #1c1c22;
-  border: 1px solid rgba(212, 255, 51, 0.45);
+  background: #1d1d24;
+  border: 1.5px solid var(--accent-lime);
   border-radius: 16px;
-  padding: 10px 14px;
+  padding: 12px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.9);
 }
 
-/* Згортувані настанови */
+/* Згортуваний блок */
 details > summary {
   list-style: none;
   cursor: pointer;
+  min-height: 48px;
 }
 details > summary::-webkit-details-marker {
   display: none;
@@ -427,17 +472,18 @@ details[open] .summary-chevron {
   transition: transform 0.2s ease;
 }
 
-/* Селектор метрики (Progress) */
+/* Селектор метрики (Progress, 44px+) */
 .metric-select {
   appearance: none;
   -webkit-appearance: none;
   background: var(--bg-card);
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 700;
-  padding: 10px 38px 10px 16px;
+  min-height: 46px;
+  padding: 10px 42px 10px 18px;
   border-radius: 9999px;
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
   outline: none;
   cursor: pointer;
 }

@@ -23,73 +23,69 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/theme.css?v=202612150114" />
+  <link rel="stylesheet" href="assets/theme.css?v=202612150157" />
 </head>
 <body class="min-h-screen">
 
   <header class="app-header">
-    <div class="max-w-2xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-      <h1 class="display text-[28px] text-white">Рекорди</h1>
+    <div class="max-w-2xl mx-auto px-4 py-2 flex items-center justify-between gap-2">
+      <h1 class="display text-[26px] text-white">Рекорди</h1>
       <div class="flex items-center gap-2">
         <span id="unlocked-counter" class="pill pill-lime">0 / 0</span>
         <button type="button" id="pwa-refresh-btn" class="icon-btn" aria-label="Оновити дані" title="Оновити дані">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-2xl mx-auto px-4 app-main space-y-4">
+  <main class="max-w-2xl mx-auto px-4 pt-4 app-main space-y-5">
 
-    <!-- Серії -->
-    <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1 reveal">
+    <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
       <div class="surface-card p-4">
-        <div class="text-[11px] font-semibold text-[#9a9aa6]">Поточна серія</div>
+        <div class="text-xs font-bold text-[#b8b8c7]">Поточна серія</div>
         <div id="streak-current" class="display text-4xl text-acid tnum mt-1">0</div>
-        <div class="text-[11px] text-[#63636e] mt-0.5">тренувань</div>
+        <div class="text-xs text-[#b8b8c7] mt-0.5">тренувань</div>
       </div>
       <div class="surface-card p-4">
-        <div class="text-[11px] font-semibold text-[#9a9aa6]">Найкраща</div>
+        <div class="text-xs font-bold text-[#b8b8c7]">Найкраща</div>
         <div id="streak-best" class="display text-4xl text-white tnum mt-1">0</div>
-        <div class="text-[11px] text-[#63636e] mt-0.5">тренувань</div>
+        <div class="text-xs text-[#b8b8c7] mt-0.5">тренувань</div>
       </div>
       <div class="surface-card p-4">
-        <div class="text-[11px] font-semibold text-[#9a9aa6]">Активні тижні</div>
+        <div class="text-xs font-bold text-[#b8b8c7]">Активні тижні</div>
         <div id="streak-weeks" class="display text-4xl text-coralring tnum mt-1">0</div>
-        <div class="text-[11px] text-[#63636e] mt-0.5">поспіль</div>
+        <div class="text-xs text-[#b8b8c7] mt-0.5">поспіль</div>
       </div>
       <div class="surface-card p-4">
-        <div class="text-[11px] font-semibold text-[#9a9aa6]">Усього</div>
+        <div class="text-xs font-bold text-[#b8b8c7]">Усього</div>
         <div id="streak-total" class="display text-4xl text-cyanring tnum mt-1">0</div>
-        <div class="text-[11px] text-[#63636e] mt-0.5">у системі</div>
+        <div class="text-xs text-[#b8b8c7] mt-0.5">у системі</div>
       </div>
     </section>
 
-    <!-- Найближчі цілі -->
-    <section class="surface-card p-5 reveal" style="animation-delay: 0.05s">
-      <h2 class="text-[17px] font-bold text-white mb-3.5">Найближчі цілі</h2>
-      <div id="goals-list" class="space-y-3.5"></div>
+    <section class="surface-card p-5">
+      <h2 class="text-lg font-extrabold text-white mb-3.5">Найближчі цілі</h2>
+      <div id="goals-list" class="space-y-4"></div>
     </section>
 
-    <!-- Особисті рекорди (PR) -->
-    <section class="surface-card p-5 reveal" style="animation-delay: 0.09s">
+    <section class="surface-card p-5">
       <div class="flex items-center justify-between gap-2 mb-3.5">
-        <h2 class="text-[17px] font-bold text-white">Особисті рекорди</h2>
+        <h2 class="text-lg font-extrabold text-white">Особисті рекорди</h2>
         <span class="pill pill-muted">Підтверджені</span>
       </div>
       <div id="pr-list" class="space-y-3"></div>
     </section>
 
-    <!-- Бейджі -->
-    <section class="reveal" style="animation-delay: 0.13s">
-      <h2 class="text-[17px] font-bold text-white px-1 mb-3">Система досягнень</h2>
+    <section>
+      <h2 class="text-lg font-extrabold text-white px-1 mb-3">Система досягнень</h2>
       <div id="badges-grid" class="grid sm:grid-cols-2 gap-3"></div>
     </section>
 
   </main>
 
   <nav aria-label="Головна навігація" class="app-nav">
-    <div class="app-nav-grid">
+    <div class="app-nav-grid-5">
       <a href="index.html" class="nav-tab">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Головна</span>
@@ -98,6 +94,11 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>План</span>
       </a>
+      <div class="nav-play-wrap">
+        <a href="sessions.html" class="nav-play-btn" aria-label="Почати тренування">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>
+        </a>
+      </div>
       <a href="progress.html" class="nav-tab">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
         <span>Прогрес</span>
@@ -109,8 +110,8 @@
     </div>
   </nav>
 
-  <script src="assets/data-snapshot.js?v=202612150114"></script>
-  <script src="assets/pwa.js?v=202612150114"></script>
+  <script src="assets/data-snapshot.js?v=202612150157"></script>
+  <script src="assets/pwa.js?v=202612150157"></script>
   <script>
     (function () {
       const ach = window.FITNESS_DATA?.achievements;
@@ -127,8 +128,8 @@
       document.getElementById('goals-list').innerHTML = ach.next_goals.map(g => `
         <div>
           <div class="flex items-baseline justify-between gap-2 mb-2">
-            <span class="text-[13px] font-semibold text-white">${g.title}</span>
-            <span class="text-xs font-bold text-acid tnum shrink-0">${g.current} / ${g.target} ${g.unit}</span>
+            <span class="text-sm font-bold text-white">${g.title}</span>
+            <span class="text-xs font-extrabold text-acid tnum shrink-0">${g.current} / ${g.target} ${g.unit}</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" style="width: ${Math.min(100, Math.max(0, g.progress_pct))}%"></div>
@@ -137,34 +138,34 @@
       `).join('');
 
       document.getElementById('pr-list').innerHTML = ach.personal_records.map(pr => `
-        <div class="surface-elevated p-3.5 flex items-start justify-between gap-3">
+        <div class="surface-elevated p-4 flex items-start justify-between gap-3">
           <div class="flex items-start gap-2.5 min-w-0">
-            <span class="text-acid text-[10px] mt-1 shrink-0">▲</span>
+            <span class="text-acid text-xs mt-0.5 shrink-0">▲</span>
             <div class="min-w-0">
               <div class="text-sm font-bold text-white">${pr.exercise}</div>
-              <div class="text-xs text-[#9a9aa6] mt-0.5">${pr.note}</div>
+              <div class="text-xs text-[#c8c8d6] mt-0.5">${pr.note}</div>
             </div>
           </div>
           <div class="text-right shrink-0">
             <div class="text-sm font-extrabold text-white tnum">${pr.value}</div>
-            <div class="text-[11px] text-[#63636e] mt-0.5">${pr.date}</div>
+            <div class="text-xs text-[#b8b8c7] mt-0.5">${pr.date}</div>
           </div>
         </div>
       `).join('');
 
       document.getElementById('badges-grid').innerHTML = ach.badges.map(b => `
-        <article class="surface-card p-4 flex flex-col justify-between gap-3 ${b.unlocked ? '' : 'opacity-75'}">
+        <article class="surface-card p-4 flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="pill ${b.unlocked ? 'pill-done' : 'pill-muted'}">${b.category}</span>
-              <span class="text-[11px] font-bold ${b.unlocked ? 'text-acid' : 'text-[#63636e]'}">
+              <span class="text-xs font-bold ${b.unlocked ? 'text-acid' : 'text-[#b8b8c7]'}">
                 ${b.unlocked ? 'Відкрито ✓' : 'У процесі'}
               </span>
             </div>
             <h3 class="text-base font-extrabold text-white">${b.title}</h3>
-            <p class="text-xs text-[#9a9aa6] mt-1 leading-relaxed">${b.description}</p>
+            <p class="text-xs text-[#c8c8d6] mt-1 leading-relaxed">${b.description}</p>
           </div>
-          <div class="text-[11px] text-[#63636e] pt-2 border-t border-white/5">
+          <div class="text-xs text-[#b8b8c7] pt-2 border-t border-white/10">
             ${b.unlocked ? `Дата: ${b.unlocked_date}` : 'Ще не розблоковано'}
           </div>
         </article>
