@@ -23,180 +23,192 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/theme.css?v=202612151857" />
+  <link rel="stylesheet" href="assets/theme.css?v=2026121520073" />
 </head>
 <body class="min-h-screen bg-black text-white">
 
-  <!-- Мінімалістичний верхній бар -->
+  <!-- Верхній бар: Назад | Поточний етап | План -->
   <header class="app-header">
     <div class="max-w-2xl mx-auto px-4 py-2 flex items-center justify-between gap-2">
       <a href="sessions.html" class="icon-btn" aria-label="Назад до тренувань">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       </a>
       <div class="text-center min-w-0 flex-1">
-        <div id="hdr-block-title" class="text-sm font-bold text-white truncate">Блок А</div>
-        <div id="hdr-sub-status" class="text-xs font-semibold text-[#aeaeb2]">Готовий до старту</div>
+        <div id="hdr-title" class="text-[15px] font-extrabold text-white truncate">Блок Б</div>
       </div>
-      <div class="w-[44px] h-[44px] shrink-0"></div>
+      <div id="hdr-right-slot" class="min-w-[44px] flex justify-end shrink-0"></div>
     </div>
   </header>
 
-  <!-- Робоча зона (чисто чорний #000000 фон, великі показники) -->
-  <main id="stage-container" class="max-w-2xl mx-auto px-5 pt-4 pb-[250px]"></main>
+  <!-- Робоча зона -->
+  <main id="stage-container" class="max-w-2xl mx-auto px-5 pt-3 pb-[190px]"></main>
 
-  <!-- APPLE FITNESS CONTROL DECK (нижня шторка #1c1c1e з жовтим таймером і круглими кнопками) -->
+  <!-- НИЖНЯ ПАНЕЛЬ КЕРУВАННЯ (без зайвих іконок, з інтерактивним свайпом вгору/вниз) -->
   <section id="af-deck" class="af-deck" aria-label="Керування тренуванням">
     <div class="max-w-2xl mx-auto">
-      <div class="af-grabber" aria-hidden="true"></div>
+      <!-- Активна полоска (grabber): свайп вгору → Пауза, свайп вниз → Повернути назад -->
+      <button type="button" id="deck-grabber-zone" class="af-grabber-zone hidden" aria-label="Потягніть вгору для паузи або вниз щоб продовжити">
+        <span class="af-grabber" aria-hidden="true"></span>
+      </button>
 
-      <!-- Верхній рядок шторки: іконка активності | жовтий таймер | кільце прогресу -->
-      <div id="deck-header" class="flex items-center justify-between gap-3 mb-4">
-        <div class="w-10 h-10 rounded-full bg-[#1d2e08] flex items-center justify-center shrink-0">
-          <svg id="deck-activity-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a8ff04" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M4 9v6"/><path d="M20 9v6"/><path d="M7 6v12"/><path d="M17 6v12"/><path d="M10 12h4"/></svg>
-        </div>
-
-        <div id="deck-total-timer" class="af-num text-[38px] leading-none text-[#ffd60a]">00:00</div>
-
-        <!-- Міні-кільце прогресу Apple Activity style -->
-        <div class="w-10 h-10 relative shrink-0" aria-label="Прогрес тренування">
-          <svg viewBox="0 0 40 40" class="w-full h-full -rotate-90">
-            <circle cx="20" cy="20" r="15" fill="none" stroke="#3a191b" stroke-width="3.6" />
-            <circle id="deck-ring-outer" cx="20" cy="20" r="15" fill="none" stroke="#ff375f" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25" />
-            <circle cx="20" cy="20" r="10.2" fill="none" stroke="#1d2e08" stroke-width="3.4" />
-            <circle id="deck-ring-mid" cx="20" cy="20" r="10.2" fill="none" stroke="#a8ff04" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="64.09" stroke-dashoffset="64.09" />
-            <circle cx="20" cy="20" r="5.6" fill="none" stroke="#122b36" stroke-width="3.2" />
-            <circle id="deck-ring-inner" cx="20" cy="20" r="5.6" fill="none" stroke="#5ac8fa" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="35.19" stroke-dashoffset="18" />
-          </svg>
-        </div>
-      </div>
-
-      <!-- Кнопки керування -->
+      <!-- Кнопки керування / Панель паузи -->
       <div id="deck-controls"></div>
-
-      <!-- Розкривне меню Паузи (червона «Завершити» + дії, як на скріні 1 Apple Fitness) -->
-      <div id="deck-pause-menu" class="hidden mt-5 space-y-2.5"></div>
     </div>
   </section>
 
-  <!-- СУЦІЛЬНИЙ НЕПРОЗОРИЙ ЕКРАН ФІНІШУ ТА ЗВІТУ -->
+  <!-- МОДАЛЬНА НИЖНЯ ПАНЕЛЬ (План / Меню «Ще» / Підтвердження) -->
+  <div id="modal-backdrop" class="af-sheet-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="modal-sheet" class="af-bottom-sheet"></div>
+  </div>
+
+  <!-- ЕКРАН ФІНІШУ: 2 ОКРЕМИХ ЕКРАНИ (1: Підсумок, 2: Звіт тренеру) -->
   <div id="finish-screen" class="solid-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="finish-title">
-    <div class="max-w-2xl mx-auto px-4 modal-sheet space-y-5">
+    <div class="max-w-2xl mx-auto px-5 modal-sheet">
 
-      <div class="flex items-center justify-between gap-3">
-        <span class="pill pill-lime">Тренування завершено</span>
-        <div class="flex items-center gap-2">
-          <button type="button" id="fin-new-session-btn" class="af-sheet-pill af-sheet-pill-neutral !w-auto !min-h-[44px] !px-4 !text-xs">Нова сесія</button>
-          <a href="index.html" id="fin-home-top-btn" class="af-sheet-pill af-sheet-pill-neutral !w-auto !min-h-[44px] !px-4 !text-xs">На головну</a>
-        </div>
-      </div>
-
-      <div>
-        <h2 id="finish-title" class="display text-3xl text-white">Підсумок сесії</h2>
-        <p id="finish-subtitle" class="text-sm font-medium text-[#aeaeb2] mt-1"></p>
-      </div>
-
-      <div class="grid grid-cols-2 gap-3">
-        <div class="surface-card p-5">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">Загальний час</div>
-          <div id="fin-total-time" class="af-num text-3xl text-[#ffd60a] mt-1.5">00:00</div>
-        </div>
-        <div class="surface-card p-5">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">Підходів</div>
-          <div id="fin-sets-done" class="af-num text-3xl text-acid mt-1.5">0/0</div>
-        </div>
-        <div class="surface-card p-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">Робота</div>
-          <div id="fin-work-time" class="af-num text-2xl text-white mt-1">00:00</div>
-        </div>
-        <div class="surface-card p-4">
-          <div class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">Відпочинок</div>
-          <div id="fin-rest-time" class="af-num text-2xl text-white mt-1">00:00</div>
-        </div>
-      </div>
-
-      <div class="surface-card p-5">
-        <div class="text-sm font-extrabold text-white mb-3">Деталі по вправах</div>
-        <div id="fin-exercises-summary" class="space-y-2.5 text-sm text-[#e5e5ea]"></div>
-      </div>
-
-      <form id="finish-form" class="surface-card p-5 space-y-4">
-        <div class="text-base font-extrabold text-white">Дані для звіту тренеру</div>
-
-        <div class="grid grid-cols-3 gap-3">
-          <div>
-            <label for="f-bike-min" class="block text-xs font-bold text-[#d1d1d6] mb-1.5">Вело (хв)</label>
-            <input id="f-bike-min" type="number" inputmode="numeric" min="0" max="120" placeholder="6" class="field-input mono" />
-          </div>
-          <div>
-            <label for="f-bike-hr" class="block text-xs font-bold text-[#d1d1d6] mb-1.5">Пульс</label>
-            <input id="f-bike-hr" type="number" inputmode="numeric" min="60" max="220" placeholder="115" class="field-input mono" />
-          </div>
-          <div>
-            <label for="f-bike-rpm" class="block text-xs font-bold text-[#d1d1d6] mb-1.5">Каденс</label>
-            <input id="f-bike-rpm" type="number" inputmode="numeric" min="40" max="140" placeholder="82" class="field-input mono" />
-          </div>
+      <!-- ЕКРАН 1: ПІДСУМОК -->
+      <div id="finish-summary-view" class="space-y-5">
+        <div class="space-y-1.5">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-acid">Тренування завершено</div>
+          <h2 id="finish-title" class="display text-[28px] text-white">Блок Б</h2>
+          <p id="finish-subtitle" class="text-sm font-semibold text-[#aeaeb2]"></p>
         </div>
 
-        <div class="grid grid-cols-3 gap-3">
-          <div>
-            <label for="f-sleep" class="block text-xs font-bold text-[#d1d1d6] mb-1.5">Сон (год)</label>
-            <input id="f-sleep" type="number" inputmode="decimal" step="0.5" min="0" max="16" placeholder="7" class="field-input mono" />
-          </div>
-          <div>
-            <label for="f-energy" class="block text-xs font-bold text-[#d1d1d6] mb-1.5">Енергія</label>
-            <input id="f-energy" type="number" inputmode="numeric" min="1" max="10" placeholder="7" class="field-input mono" />
-          </div>
-          <div>
-            <label for="f-soreness" class="block text-xs font-bold text-[#d1d1d6] mb-1.5">Крепатура</label>
-            <input id="f-soreness" type="number" inputmode="numeric" min="0" max="10" placeholder="2" class="field-input mono" />
-          </div>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-3">
-          <div>
-            <label for="f-shoulder" class="block text-xs font-bold text-[#d1d1d6] mb-1.5">Ліве плече / суглоби</label>
-            <select id="f-shoulder" class="field-input">
-              <option value="Без болю, повністю комфортно">Без болю, повністю комфортно</option>
-              <option value="Легкий дискомфорт (потрібно звернути увагу)">Легкий дискомфорт</option>
-              <option value="Був біль (описано нижче)">Був біль</option>
-            </select>
-          </div>
-          <div>
-            <label for="f-weight" class="block text-xs font-bold text-[#d1d1d6] mb-1.5">Ранкова вага (кг, опц.)</label>
-            <input id="f-weight" type="number" inputmode="decimal" step="0.1" min="50" max="160" placeholder="96.7" class="field-input mono" />
-          </div>
-        </div>
-
-        <div>
-          <label for="f-nutrition" class="block text-xs font-bold text-[#d1d1d6] mb-1.5">Харчування, вода та голод</label>
-          <input id="f-nutrition" type="text" placeholder="Напр.: пообідав о 15:00, вода 1.5 л, голод помірний" class="field-input" />
-        </div>
-
-        <div>
-          <label for="f-notes" class="block text-xs font-bold text-[#d1d1d6] mb-1.5">Зміни ваг / повторень або коментар</label>
-          <textarea id="f-notes" rows="2" placeholder="Напр.: на підтягуваннях 1 чисте + 1 до середини, решта за планом" class="field-input"></textarea>
-        </div>
-
-        <button type="submit" class="af-sheet-pill af-sheet-pill-lime">
-          Сформувати і скопіювати звіт
-        </button>
-      </form>
-
-      <div id="generated-report-box" class="surface-card p-5 space-y-3 hidden">
-        <div class="text-sm font-extrabold text-acid">Звіт готовий і скопійований</div>
-        <textarea id="generated-report-text" rows="10" readonly class="field-input mono text-xs leading-relaxed"></textarea>
         <div class="grid grid-cols-2 gap-3">
-          <button type="button" id="copy-again-btn" class="af-sheet-pill af-sheet-pill-neutral !min-h-[48px] !text-sm">Скопіювати</button>
-          <button type="button" id="share-report-btn" class="af-sheet-pill af-sheet-pill-neutral !min-h-[48px] !text-sm hidden">Поділитися</button>
-          <a href="index.html" id="fin-home-done-btn" class="af-sheet-pill af-sheet-pill-lime col-span-2">Завершити і на головну</a>
+          <div class="surface-card p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">Загальний час</div>
+            <div id="fin-total-time" class="af-num text-[28px] text-white mt-1">00:00</div>
+          </div>
+          <div class="surface-card p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">Підходів</div>
+            <div id="fin-sets-done" class="af-num text-[28px] text-acid mt-1">0/0</div>
+          </div>
+          <div class="surface-card p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">Робота</div>
+            <div id="fin-work-time" class="af-num text-xl text-white mt-1">00:00</div>
+          </div>
+          <div class="surface-card p-4">
+            <div class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">Відпочинок</div>
+            <div id="fin-rest-time" class="af-num text-xl text-white mt-1">00:00</div>
+          </div>
+        </div>
+
+        <div class="surface-card p-5 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-[#aeaeb2]">Результат по вправах</div>
+          <div id="fin-exercises-summary" class="space-y-3 text-[15px]"></div>
+        </div>
+
+        <div class="space-y-2.5 pt-1">
+          <button type="button" id="fin-open-report-btn" class="af-sheet-pill af-sheet-pill-lime">
+            Заповнити звіт тренеру
+          </button>
+          <a href="index.html" id="fin-home-btn" class="af-sheet-pill af-sheet-pill-neutral">
+            На головну
+          </a>
+        </div>
+      </div>
+
+      <!-- ЕКРАН 2: ЗВІТ ТРЕНЕРУ -->
+      <div id="finish-report-view" class="space-y-5 hidden">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <h2 class="display text-[26px] text-white">Звіт тренеру</h2>
+            <p class="text-sm text-[#aeaeb2] mt-0.5">Скопіюй текст і надішли у нову сесію з тренером</p>
+          </div>
+        </div>
+
+        <form id="finish-form" class="space-y-4">
+          <!-- Група 1: Вело -->
+          <div class="surface-card p-5 space-y-3">
+            <div class="text-sm font-extrabold text-acid">Вело · хвилини, пульс, каденс</div>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label for="f-bike-min" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Вело (хв)</label>
+                <input id="f-bike-min" type="number" inputmode="numeric" min="0" max="120" placeholder="6" class="field-input mono" />
+              </div>
+              <div>
+                <label for="f-bike-hr" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Пульс</label>
+                <input id="f-bike-hr" type="number" inputmode="numeric" min="60" max="220" placeholder="115" class="field-input mono" />
+              </div>
+              <div>
+                <label for="f-bike-rpm" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Каденс</label>
+                <input id="f-bike-rpm" type="number" inputmode="numeric" min="40" max="140" placeholder="82" class="field-input mono" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Група 2: Самопочуття -->
+          <div class="surface-card p-5 space-y-3">
+            <div class="text-sm font-extrabold text-acid">Самопочуття</div>
+            <div class="grid grid-cols-3 gap-3">
+              <div>
+                <label for="f-sleep" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Сон (год)</label>
+                <input id="f-sleep" type="number" inputmode="decimal" step="0.5" min="0" max="16" placeholder="7" class="field-input mono" />
+              </div>
+              <div>
+                <label for="f-energy" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Енергія</label>
+                <input id="f-energy" type="number" inputmode="numeric" min="1" max="10" placeholder="7" class="field-input mono" />
+              </div>
+              <div>
+                <label for="f-soreness" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Крепатура</label>
+                <input id="f-soreness" type="number" inputmode="numeric" min="0" max="10" placeholder="2" class="field-input mono" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3 pt-1">
+              <div>
+                <label for="f-shoulder" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Ліве плече / суглоби</label>
+                <select id="f-shoulder" class="field-input">
+                  <option value="Без болю, повністю комфортно">Без болю, повністю комфортно</option>
+                  <option value="Легкий дискомфорт (потрібно звернути увагу)">Легкий дискомфорт</option>
+                  <option value="Був біль (описано нижче)">Був біль</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-weight" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Ранкова вага (за бажанням)</label>
+                <input id="f-weight" type="number" inputmode="decimal" step="0.1" min="50" max="160" placeholder="96.7" class="field-input mono" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Група 3: Коментарі -->
+          <div class="surface-card p-5 space-y-3">
+            <div class="text-sm font-extrabold text-acid">Коментарі</div>
+            <div>
+              <label for="f-nutrition" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Харчування, вода та голод</label>
+              <input id="f-nutrition" type="text" placeholder="Напр.: пообідав о 15:00, вода 1.5 л, голод помірний" class="field-input" />
+            </div>
+            <div>
+              <label for="f-notes" class="block text-xs font-bold text-[#aeaeb2] mb-1.5">Зміни ваги або повторень</label>
+              <textarea id="f-notes" rows="2" placeholder="Напр.: на підтягуваннях 1 чисте + 1 до середини, решта за планом" class="field-input"></textarea>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <button type="submit" class="af-sheet-pill af-sheet-pill-lime">
+              Сформувати і скопіювати звіт
+            </button>
+            <button type="button" id="fin-back-summary-btn" class="af-sheet-pill af-sheet-pill-neutral">
+              До підсумку
+            </button>
+          </div>
+        </form>
+
+        <div id="generated-report-box" class="surface-card p-5 space-y-3 hidden">
+          <div id="generated-report-status" class="text-sm font-extrabold text-acid">Звіт сформовано</div>
+          <textarea id="generated-report-text" rows="10" readonly class="field-input mono text-xs leading-relaxed"></textarea>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" id="copy-again-btn" class="af-sheet-pill af-sheet-pill-neutral !min-h-[48px] !text-sm">Скопіювати</button>
+            <button type="button" id="share-report-btn" class="af-sheet-pill af-sheet-pill-neutral !min-h-[48px] !text-sm hidden">Поділитися</button>
+            <a href="index.html" id="fin-home-done-btn" class="af-sheet-pill af-sheet-pill-lime col-span-2">На головну</a>
+          </div>
         </div>
       </div>
 
     </div>
   </div>
 
-  <script src="assets/data-snapshot.js?v=202612151857"></script>
-  <script src="assets/pwa.js?v=202612151857"></script>
+  <script src="assets/data-snapshot.js?v=2026121520073"></script>
+  <script src="assets/pwa.js?v=2026121520073"></script>
   <script>
     (function () {
       const data = window.FITNESS_DATA;
@@ -210,6 +222,9 @@
 
       const BETWEEN_EXERCISES_REST_SEC = 120;
       const STALE_SESSION_MS = 3 * 60 * 60 * 1000;
+      const TIMED_PREP_SEC = 5;
+      const WARMUP_MIN_SEC = 5 * 60;
+      const WARMUP_MAX_SEC = 7 * 60;
       const STATE_KEY = 'pt_workout_v3_block_' + block.id;
 
       try {
@@ -222,7 +237,11 @@
         if (wInput) wInput.placeholder = String(latestWeight);
       }
 
-      document.getElementById('hdr-block-title').textContent = `Блок ${block.code} · ${block.title}`;
+      function titleCaseTitle(str) {
+        if (!str) return '';
+        const lower = str.toLowerCase();
+        return lower.charAt(0).toUpperCase() + lower.slice(1);
+      }
 
       function buildExercises() {
         if (isNextBlock && nextWorkout.exercises && nextWorkout.exercises.length) {
@@ -230,8 +249,23 @@
         }
         return block.exercises.map(ex => {
           const sets = [];
+          const repParts = String(ex.reps || '').includes('/') ? String(ex.reps).split('/').map(s => s.trim()) : null;
+          const weightClean = String(ex.target_weight || '').replace(/^Піраміда:\s*/i, '');
+          const weightParts = weightClean.includes('/') && !/власна вага\s*\/\s*резинка/i.test(weightClean)
+            ? weightClean.split('/').map(s => s.trim())
+            : null;
+          const unitMatch = weightClean.match(/(кг\s*(?:на руку|\/\s*руку)?|lb)/i);
+          const unitSuffix = unitMatch ? ' ' + unitMatch[1] : '';
+
           for (let i = 1; i <= ex.sets; i++) {
-            sets.push({ label: `Підхід ${i}`, target: ex.reps, weight: ex.target_weight });
+            const target = (repParts && repParts[i - 1]) ? repParts[i - 1] : ex.reps;
+            let weight = ex.target_weight;
+            if (weightParts && weightParts[i - 1]) {
+              const part = weightParts[i - 1];
+              weight = /[а-яa-z]/i.test(part) ? part : (part + unitSuffix);
+            }
+            const label = (weightParts && i === 1) ? `Підхід ${i} (розігрів)` : (weightParts ? `Підхід ${i} (робочий)` : `Підхід ${i}`);
+            sets.push({ label, target, weight });
           }
           return {
             order: ex.order,
@@ -254,18 +288,15 @@
         cadence_target: block.cardio.cadence_rpm
       };
 
-      // Чисті векторні SVG-іконки (нуль текстових емодзі)
       const SVG = {
-        pause: `<svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="2"/><rect x="13.5" y="4" width="4.5" height="16" rx="2"/></svg>`,
-        resume: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>`,
-        play: `<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>`,
-        check: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
-        arrowRight: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`,
-        skipNext: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor"/><line x1="19" y1="5" x2="19" y2="19"/></svg>`,
-        closeX: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
-        reset: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>`
+        play: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 20 12 7 20 7 4"/></svg>`,
+        pause: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/></svg>`,
+        more: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>`,
+        check: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+        chevronDown: `<svg class="summary-chevron w-4 h-4 text-[#aeaeb2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`
       };
 
+      // ===== УТИЛІТИ ФОРМАТУВАННЯ ТА РОЗПІЗНАВАННЯ ВПРАВ =====
       function formatDuration(totalSec) {
         const s = Math.max(0, Math.floor(totalSec));
         const h = Math.floor(s / 3600);
@@ -281,11 +312,150 @@
         return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
       }
 
+      function isBodyweight(weightStr) {
+        const w = String(weightStr || '').trim().toLowerCase();
+        return !w || w === '—' || w === '-' || w.startsWith('власна вага');
+      }
+
+      function cleanWeightDisplay(weightStr) {
+        if (!weightStr) return '';
+        return String(weightStr)
+          .replace(/\s*\(статично\)/gi, '')
+          .replace(/\s*\/\s*руку/gi, ' на руку')
+          .trim();
+      }
+
+      function extractSetType(label) {
+        const l = String(label || '').toLowerCase();
+        if (l.includes('розігрів') || l.includes('розмин')) return 'Розминка';
+        if (l.includes('робоч')) return 'Робочий';
+        return '';
+      }
+
+      function formatRepsHero(targetStr) {
+        const raw = String(targetStr || '').trim();
+        const pureNum = raw.match(/^(\d+)\s*(?:повт\.?|повторень|повторення)?$/i);
+        if (pureNum) {
+          const n = Number(pureNum[1]);
+          const mod10 = n % 10, mod100 = n % 100;
+          let word = 'повторень';
+          if (mod10 === 1 && mod100 !== 11) word = 'повторення';
+          else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) word = 'повторення';
+          return `${n} ${word}`;
+        }
+        return raw.replace(/повт\./gi, 'повторень').replace(/-/g, '–');
+      }
+
+      function formatShortTarget(targetStr) {
+        return String(targetStr || '').replace(/\s*повт\.?/gi, '').replace(/-/g, '–').trim();
+      }
+
+      function isTimedExercise(ex) {
+        const sample = (ex.sets?.[0]?.target || '') + ' ' + (ex.name || '');
+        return /(^|[\s\d–-])сек(?=$|[\s.,])|секунд|планк/i.test(sample);
+      }
+
+      function parseTimedRange(targetStr) {
+        const nums = String(targetStr || '').match(/\d+/g);
+        if (!nums || !nums.length) return { minSec: 30, maxSec: 45, label: '30–45 с' };
+        if (nums.length >= 2) {
+          const minSec = Number(nums[0]);
+          const maxSec = Number(nums[1]);
+          return { minSec, maxSec, label: `${minSec}–${maxSec} с` };
+        }
+        const v = Number(nums[0]);
+        return { minSec: v, maxSec: v, label: `${v} с` };
+      }
+
+      function formatExercisePlanSummary(ex) {
+        const uniqueTargets = [...new Set(ex.sets.map(s => formatShortTarget(s.target)))];
+        const uniqueWeights = [...new Set(ex.sets.map(s => cleanWeightDisplay(s.weight && s.weight !== '—' ? s.weight : ex.target_weight)))];
+        let repsPart = '';
+        if (uniqueTargets.length === 1) {
+          repsPart = `${ex.sets.length} × ${uniqueTargets[0]}`;
+        } else {
+          repsPart = `${ex.sets.map(s => formatShortTarget(s.target)).join(' / ')} повт.`;
+        }
+        let weightPart = '';
+        if (uniqueWeights.length === 1) {
+          weightPart = isBodyweight(uniqueWeights[0]) ? 'Власна вага' : uniqueWeights[0];
+        } else {
+          weightPart = cleanWeightDisplay(ex.target_weight);
+        }
+        if (isBodyweight(weightPart) && /на бік|на сторону/i.test(repsPart)) {
+          return repsPart;
+        }
+        return `${repsPart} · ${weightPart}`;
+      }
+
+      function parseWeightNumber(weightStr) {
+        const m = String(weightStr || '').replace(',', '.').match(/(\d+(?:\.\d+)?)/);
+        return m ? parseFloat(m[1]) : null;
+      }
+
+      function formatWeightNumberUa(num) {
+        return String(num).replace('.', ',');
+      }
+
+      function getWeightChangeHint(prevWeightStr, nextWeightStr) {
+        const prevClean = cleanWeightDisplay(prevWeightStr);
+        const nextClean = cleanWeightDisplay(nextWeightStr);
+        if (!prevClean || !nextClean || prevClean === nextClean) return '';
+        const pNum = parseWeightNumber(prevClean);
+        const nNum = parseWeightNumber(nextClean);
+        if (pNum !== null && nNum !== null && pNum !== nNum) {
+          if (nNum > pNum) return `Збільш вагу з ${formatWeightNumberUa(pNum)} до ${formatWeightNumberUa(nNum)} кг`;
+          return `Зменш вагу з ${formatWeightNumberUa(pNum)} до ${formatWeightNumberUa(nNum)} кг`;
+        }
+        return `Зміни навантаження: ${nextClean}`;
+      }
+
+      function getEquipmentPrepHint(ex) {
+        const firstWeight = cleanWeightDisplay((ex.sets?.[0]?.weight && ex.sets[0].weight !== '—') ? ex.sets[0].weight : ex.target_weight);
+        const lowName = ex.name.toLowerCase();
+        const lowW = firstWeight.toLowerCase();
+        if (isBodyweight(firstWeight)) {
+          if (lowName.includes('бруси')) return 'Перевір кріплення та люфт брусів';
+          return '';
+        }
+        if (lowW.includes('стрічк')) return `Підготуй еластичну стрічку (${firstWeight.replace(/стрічка\s*/i, '')})`;
+        if (lowW.includes('резинк')) return 'Підготуй резинку';
+        if (lowW.includes('на руку')) {
+          const num = parseWeightNumber(firstWeight);
+          return num !== null ? `Підготуй дві гантелі по ${formatWeightNumberUa(num)} кг` : `Підготуй дві гантелі (${firstWeight})`;
+        }
+        if (lowName.includes('гантел')) return `Підготуй гантелю ${firstWeight}`;
+        return `Підготуй: ${firstWeight}`;
+      }
+
+      function getCompactTechTip(note) {
+        if (!note) return '';
+        const sentences = String(note)
+          .split(/(?<=[.!])\s+/)
+          .filter(s => !/після 2 чистих|підключимо пізніше|ціль — дійти/i.test(s));
+        return sentences.slice(0, 2).join(' ').trim();
+      }
+
+      function formatIncompleteRemaining(n) {
+        const mod10 = n % 10, mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return `Залишилася ${n} невиконана вправа`;
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `Залишилися ${n} невиконані вправи`;
+        return `Залишилося ${n} невиконаних вправ`;
+      }
+
+      function pluralSetsLeft(n) {
+        const mod10 = n % 10, mod100 = n % 100;
+        if (mod10 === 1 && mod100 !== 11) return `Залишився ${n} підхід.`;
+        if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `Залишилося ${n} підходи.`;
+        return `Залишилося ${n} підходів.`;
+      }
+
+      // ===== СТАН СЕСІЇ =====
       function createDefaultSession() {
         return {
           version: 3,
           blockId: block.id,
-          phase: 'idle',
+          phase: 'idle', // idle | warmup | ready | timed_prep | exercise | rest_set | rest_between | finished
           paused: false,
           startedAt: null,
           finishedAt: null,
@@ -297,7 +467,11 @@
           restTargetSec: 90,
           activeExIdx: 0,
           activeSetIdx: 0,
+          prevCompletedExIdx: null,
+          prevCompletedSetWeight: null,
           checked: {},
+          skippedEx: {},
+          skippedSets: {},
           warmupSec: 0,
           betweenRestSec: 0,
           exStats: exercises.map(() => ({ workSec: 0, restSec: 0 }))
@@ -312,10 +486,16 @@
           if (!st || st.version !== 3 || !st.exStats || st.exStats.length !== exercises.length) {
             return createDefaultSession();
           }
+          if (!st.skippedEx) st.skippedEx = {};
+          if (!st.skippedSets) st.skippedSets = {};
           const now = Date.now();
           if (st.phase === 'finished' && st.finishedAt && (now - st.finishedAt > 60 * 60 * 1000)) {
             localStorage.removeItem(STATE_KEY);
             return createDefaultSession();
+          }
+          if (st.phase === 'timed_prep') {
+            st.phase = 'ready';
+            st.phaseElapsedMs = 0;
           }
           if (st.phase !== 'idle' && st.phase !== 'finished' && !st.paused && st.lastTickAt && (now - st.lastTickAt > STALE_SESSION_MS)) {
             const safeEnd = st.lastTickAt;
@@ -334,6 +514,14 @@
 
       let session = loadSession();
       let restBeepFired = false;
+      let warmupBeepFired = false;
+      let timedMinBeepFired = false;
+      let timedMaxBeepFired = false;
+      let lastRestExpiredState = false;
+      let lastWarmupStage = 0;
+      let lastTimedStage = 0;
+      let lastPrepSecShown = null;
+      let activeModal = null; // null | 'plan' | 'more' | 'confirm'
 
       function saveSession() {
         try {
@@ -362,12 +550,13 @@
         else if (session.phase === 'exercise') session.exStats[session.activeExIdx].workSec += sec;
         else if (session.phase === 'rest_set') session.exStats[session.activeExIdx].restSec += sec;
         else if (session.phase === 'rest_between') session.betweenRestSec += sec;
+        // ready та timed_prep НЕ додаються до workSec!
         session.phaseElapsedMs = 0;
         session.phaseResumedAt = session.paused ? null : now;
       }
 
       function syncWakeLock() {
-        const running = ['warmup', 'exercise', 'rest_set', 'rest_between'].includes(session.phase) && !session.paused;
+        const running = !['idle', 'finished'].includes(session.phase) && !session.paused;
         if (running) window.PT_PWA?.requestWakeLock();
         else window.PT_PWA?.releaseWakeLock();
       }
@@ -376,6 +565,36 @@
         if (document.visibilityState === 'visible') syncWakeLock();
       });
 
+      function countDoneSets(exIdx) {
+        const ex = exercises[exIdx];
+        return ex.sets.filter((_, sIdx) => session.checked[`ex_${exIdx}_set_${sIdx}`]).length;
+      }
+
+      function getIncompleteExercisesCount() {
+        let count = 0;
+        exercises.forEach((ex, idx) => {
+          if (countDoneSets(idx) < ex.sets.length) count += 1;
+        });
+        return count;
+      }
+
+      function findFirstIncompleteExercise() {
+        for (let i = 0; i < exercises.length; i++) {
+          if (countDoneSets(i) < exercises[i].sets.length) {
+            const firstSet = exercises[i].sets.findIndex((_, sIdx) => !session.checked[`ex_${i}_set_${sIdx}`]);
+            return { exIdx: i, setIdx: firstSet >= 0 ? firstSet : 0 };
+          }
+        }
+        return null;
+      }
+
+      function isLastRemainingSetInSession() {
+        const ex = exercises[session.activeExIdx];
+        const isLastHere = (session.activeExIdx === exercises.length - 1) && (session.activeSetIdx === ex.sets.length - 1);
+        return isLastHere && getIncompleteExercisesCount() <= 1;
+      }
+
+      // ===== ПЕРЕХОДИ МІЖ СТАНАМИ =====
       function startSession() {
         const now = Date.now();
         session = createDefaultSession();
@@ -387,17 +606,19 @@
         session.phaseElapsedMs = 0;
         session.phaseResumedAt = now;
         session.lastTickAt = now;
-        restBeepFired = false;
+        warmupBeepFired = false;
+        lastWarmupStage = 0;
         window.PT_PWA?.haptic(25);
         saveSession();
         syncWakeLock();
         render();
       }
 
-      function togglePause() {
+      function setPaused(shouldPause) {
         if (session.phase === 'idle' || session.phase === 'finished') return;
+        if (session.paused === shouldPause) return;
         const now = Date.now();
-        if (!session.paused) {
+        if (shouldPause) {
           if (session.activeResumedAt) session.activeMs += Math.max(0, now - session.activeResumedAt);
           if (session.phaseResumedAt) session.phaseElapsedMs += Math.max(0, now - session.phaseResumedAt);
           session.activeResumedAt = null;
@@ -405,11 +626,55 @@
           session.paused = true;
         } else {
           session.activeResumedAt = now;
-          session.phaseResumedAt = now;
+          session.phaseResumedAt = (session.phase === 'ready') ? null : now;
           session.lastTickAt = now;
           session.paused = false;
         }
         window.PT_PWA?.haptic(18);
+        saveSession();
+        syncWakeLock();
+        render();
+      }
+
+      function togglePause() {
+        setPaused(!session.paused);
+      }
+
+      function enterReady(exIdx, setIdx) {
+        const now = Date.now();
+        if (session.phase === 'warmup') session.checked['cardio_done'] = true;
+        commitPhaseTime(now);
+        if (session.paused) {
+          session.paused = false;
+          session.activeResumedAt = now;
+        }
+        delete session.skippedEx[exIdx];
+        session.activeExIdx = exIdx;
+        session.activeSetIdx = setIdx;
+        session.phase = 'ready';
+        session.phaseElapsedMs = 0;
+        session.phaseResumedAt = null;
+        restBeepFired = false;
+        timedMinBeepFired = false;
+        timedMaxBeepFired = false;
+        lastTimedStage = 0;
+        window.PT_PWA?.haptic(18);
+        saveSession();
+        syncWakeLock();
+        render();
+      }
+
+      function startTimedPrep() {
+        const now = Date.now();
+        if (session.paused) {
+          session.paused = false;
+          session.activeResumedAt = now;
+        }
+        session.phase = 'timed_prep';
+        session.phaseElapsedMs = 0;
+        session.phaseResumedAt = now;
+        lastPrepSecShown = TIMED_PREP_SEC;
+        window.PT_PWA?.haptic(20);
         saveSession();
         syncWakeLock();
         render();
@@ -423,27 +688,49 @@
           session.paused = false;
           session.activeResumedAt = now;
         }
+        delete session.skippedEx[exIdx];
         session.activeExIdx = exIdx;
         session.activeSetIdx = setIdx;
         session.phase = 'exercise';
         session.phaseElapsedMs = 0;
         session.phaseResumedAt = now;
         restBeepFired = false;
-        window.PT_PWA?.haptic(20);
+        timedMinBeepFired = false;
+        timedMaxBeepFired = false;
+        lastTimedStage = 0;
+        window.PT_PWA?.haptic(22);
         saveSession();
         syncWakeLock();
         render();
+      }
+
+      function startNextFromRest() {
+        const ex = exercises[session.activeExIdx];
+        if (isTimedExercise(ex)) {
+          enterReady(session.activeExIdx, session.activeSetIdx);
+        } else {
+          startExercise(session.activeExIdx, session.activeSetIdx);
+        }
       }
 
       function completeSet() {
         const now = Date.now();
         commitPhaseTime(now);
         const ex = exercises[session.activeExIdx];
-        session.checked[`ex_${session.activeExIdx}_set_${session.activeSetIdx}`] = true;
+        const curSet = ex.sets[session.activeSetIdx] || ex.sets[0];
+        const setKey = `ex_${session.activeExIdx}_set_${session.activeSetIdx}`;
+        session.checked[setKey] = true;
+        delete session.skippedSets[setKey];
+        delete session.skippedEx[session.activeExIdx];
+
+        const curWeight = (curSet.weight && curSet.weight !== '—') ? curSet.weight : ex.target_weight;
+        session.prevCompletedSetWeight = curWeight;
+        session.prevCompletedExIdx = session.activeExIdx;
 
         const hasMoreSets = session.activeSetIdx + 1 < ex.sets.length;
         const hasMoreEx = session.activeExIdx + 1 < exercises.length;
         restBeepFired = false;
+        lastRestExpiredState = false;
         window.PT_PWA?.haptic([18, 40, 18]);
 
         if (hasMoreSets) {
@@ -460,7 +747,7 @@
           session.phaseElapsedMs = 0;
           session.phaseResumedAt = now;
         } else {
-          finishSession();
+          requestFinishSession(false);
           return;
         }
         saveSession();
@@ -468,21 +755,88 @@
         render();
       }
 
-      function goToNextExercise() {
-        const nextIdx = session.activeExIdx + 1;
-        if (nextIdx < exercises.length) startExercise(nextIdx, 0);
-        else finishSession();
+      function skipCurrentSet() {
+        const now = Date.now();
+        commitPhaseTime(now);
+        const ex = exercises[session.activeExIdx];
+        session.skippedSets[`ex_${session.activeExIdx}_set_${session.activeSetIdx}`] = true;
+        const hasMoreSets = session.activeSetIdx + 1 < ex.sets.length;
+        const hasMoreEx = session.activeExIdx + 1 < exercises.length;
+        if (hasMoreSets) {
+          const nextSetIdx = session.activeSetIdx + 1;
+          if (isTimedExercise(ex)) enterReady(session.activeExIdx, nextSetIdx);
+          else startExercise(session.activeExIdx, nextSetIdx);
+        } else if (hasMoreEx) {
+          const nextExIdx = session.activeExIdx + 1;
+          enterReady(nextExIdx, 0);
+        } else {
+          requestFinishSession(false);
+        }
+      }
+
+      function confirmSkipExercise(exIdx) {
+        const ex = exercises[exIdx];
+        const remaining = ex.sets.length - countDoneSets(exIdx);
+        openConfirmSheet({
+          title: `Пропустити «${ex.name}»?`,
+          body: pluralSetsLeft(Math.max(1, remaining)),
+          primaryLabel: 'Повернутися до вправи',
+          secondaryLabel: 'Пропустити вправу',
+          secondaryDanger: true,
+          onSecondary: () => {
+            const now = Date.now();
+            commitPhaseTime(now);
+            session.skippedEx[exIdx] = true;
+            if (exIdx + 1 < exercises.length) {
+              const nextExIdx = exIdx + 1;
+              if (isTimedExercise(exercises[nextExIdx])) enterReady(nextExIdx, 0);
+              else enterReady(nextExIdx, 0);
+            } else {
+              requestFinishSession(false);
+            }
+          }
+        });
       }
 
       function addRestTime(sec) {
-        session.restTargetSec += sec;
+        const elapsed = getPhaseElapsedSec();
+        if (session.restTargetSec <= elapsed) {
+          // Після закінчення відпочинку повертаємося до відліку +15 с від поточного моменту
+          session.restTargetSec = elapsed + sec;
+        } else {
+          session.restTargetSec += sec;
+        }
         restBeepFired = false;
+        lastRestExpiredState = false;
         window.PT_PWA?.haptic(14);
         saveSession();
-        updateTimers();
+        render();
+      }
+
+      function requestFinishSession(isManualEarly) {
+        const incomplete = getIncompleteExercisesCount();
+        if (incomplete > 0) {
+          openConfirmSheet({
+            title: `${formatIncompleteRemaining(incomplete)}. Завершити тренування?`,
+            body: 'Можна повернутися до пропущеної частини або завершити з фактичними даними.',
+            primaryLabel: 'Повернутися до тренування',
+            secondaryLabel: 'Завершити тренування',
+            secondaryDanger: true,
+            onPrimary: () => {
+              if (!isManualEarly) {
+                const target = findFirstIncompleteExercise();
+                if (target) enterReady(target.exIdx, target.setIdx);
+              }
+            },
+            onSecondary: () => finishSession()
+          });
+          return;
+        }
+        finishSession();
       }
 
       function finishSession() {
+        closeModal();
         const now = Date.now();
         if (!session.paused && session.activeResumedAt) {
           session.activeMs += Math.max(0, now - session.activeResumedAt);
@@ -499,24 +853,245 @@
         openFinishScreen();
       }
 
-      function resetSession() {
-        if (!confirm('Скинути поточну сесію без збереження звіту?')) return;
-        session = createDefaultSession();
-        saveSession();
-        syncWakeLock();
-        document.getElementById('finish-screen').classList.add('hidden');
-        render();
+      function confirmResetSession() {
+        openConfirmSheet({
+          title: 'Скинути поточну сесію?',
+          body: 'Усі виконані підходи та час цього тренування буде втрачено без збереження.',
+          primaryLabel: 'Повернутися до тренування',
+          secondaryLabel: 'Скинути сесію',
+          secondaryDanger: true,
+          onSecondary: () => {
+            session = createDefaultSession();
+            saveSession();
+            syncWakeLock();
+            document.getElementById('finish-screen').classList.add('hidden');
+            render();
+          }
+        });
       }
 
-      function updateActivityRings() {
-        const totalSets = exercises.reduce((a, ex) => a + ex.sets.length, 0);
-        const doneSets = exercises.reduce((a, ex, idx) =>
-          a + ex.sets.filter((_, sIdx) => session.checked[`ex_${idx}_set_${sIdx}`]).length, 0);
-        const setRatio = totalSets ? doneSets / totalSets : 0;
-        const timeRatio = Math.min(1, getTotalActiveSec() / (block.duration_min * 60 || 2700));
+      // ===== МОДАЛЬНІ НИЖНІ ПАНЕЛІ (ПЛАН / ЩЕ / ПІДТВЕРДЖЕННЯ) =====
+      const modalBackdrop = document.getElementById('modal-backdrop');
+      const modalSheet = document.getElementById('modal-sheet');
 
-        document.getElementById('deck-ring-outer').style.strokeDashoffset = String(94.25 * (1 - Math.max(0.08, timeRatio)));
-        document.getElementById('deck-ring-mid').style.strokeDashoffset = String(64.09 * (1 - Math.max(0.08, setRatio)));
+      function closeModal() {
+        activeModal = null;
+        modalBackdrop.classList.add('hidden');
+        modalSheet.innerHTML = '';
+      }
+
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      function openPlanSheet() {
+        activeModal = 'plan';
+        const rows = exercises.map((ex, idx) => {
+          const done = countDoneSets(idx);
+          const total = ex.sets.length;
+          const isCurrent = ['ready', 'timed_prep', 'exercise', 'rest_set'].includes(session.phase) && session.activeExIdx === idx;
+          const isSkipped = !!session.skippedEx[idx] && done < total;
+          const isDone = done >= total;
+
+          let statusHtml = '';
+          let cardClass = 'bg-[#2c2c2e]/70 border-transparent';
+          if (isCurrent) {
+            cardClass = 'bg-[#111d04] border-[#a8ff04]/50';
+            statusHtml = `<div class="text-xs font-extrabold text-acid mt-0.5">Зараз · ${done} з ${total} виконано</div>`;
+          } else if (isDone) {
+            cardClass = 'bg-[#18181a] border-white/5 opacity-75';
+            statusHtml = `<div class="text-xs font-semibold text-[#aeaeb2] mt-0.5">${done} з ${total} виконано</div>`;
+          } else if (isSkipped) {
+            cardClass = 'bg-[#2a2409] border-[#ffd60a]/35';
+            statusHtml = `<div class="text-xs font-bold text-[#ffd60a] mt-0.5">Пропущено (${done} з ${total})</div>`;
+          } else {
+            statusHtml = `<div class="text-xs font-medium text-[#aeaeb2] mt-0.5">${formatExercisePlanSummary(ex)}</div>`;
+          }
+
+          return `
+            <div class="rounded-2xl border p-3.5 flex items-center justify-between gap-3 ${cardClass}">
+              <div class="min-w-0">
+                <div class="text-[16px] font-bold ${isCurrent ? 'text-acid' : isDone ? 'text-[#aeaeb2]' : 'text-white'} leading-snug">
+                  <span class="mono text-xs mr-1.5 opacity-80">${ex.order}</span>${ex.name}
+                </div>
+                ${statusHtml}
+              </div>
+              ${isSkipped ? `
+                <button type="button" data-return-ex="${idx}" class="shrink-0 min-h-[44px] px-3.5 rounded-xl bg-[#a8ff04] text-black text-xs font-extrabold cursor-pointer">
+                  Повернутися
+                </button>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        modalSheet.innerHTML = `
+          <div class="af-grabber mx-auto mb-3"></div>
+          <div class="space-y-4">
+            <div>
+              <h2 class="display text-[22px] text-white">Програма тренування</h2>
+              <p class="text-xs font-semibold text-[#aeaeb2] mt-0.5">Блок ${block.code} · ${titleCaseTitle(block.title)}</p>
+            </div>
+            <div class="space-y-2.5">${rows}</div>
+            <button type="button" id="plan-close-btn" class="af-sheet-pill af-sheet-pill-lime">
+              Повернутися до тренування
+            </button>
+          </div>
+        `;
+        modalBackdrop.classList.remove('hidden');
+
+        document.getElementById('plan-close-btn').addEventListener('click', closeModal);
+        modalSheet.querySelectorAll('[data-return-ex]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.returnEx);
+            const firstSet = exercises[idx].sets.findIndex((_, sIdx) => !session.checked[`ex_${idx}_set_${sIdx}`]);
+            closeModal();
+            enterReady(idx, firstSet >= 0 ? firstSet : 0);
+          });
+        });
+      }
+
+      function openMoreSheet() {
+        activeModal = 'more';
+        const inExerciseStage = ['ready', 'timed_prep', 'exercise', 'rest_set'].includes(session.phase);
+        modalSheet.innerHTML = `
+          <div class="af-grabber mx-auto mb-3"></div>
+          <div class="space-y-2.5">
+            <h2 class="display text-[20px] text-white mb-2">Дії тренування</h2>
+            <button type="button" id="more-plan" class="af-sheet-pill af-sheet-pill-neutral">Переглянути програму</button>
+            ${inExerciseStage ? `
+              <button type="button" id="more-skip-set" class="af-sheet-pill af-sheet-pill-neutral">Пропустити підхід</button>
+              <button type="button" id="more-skip-ex" class="af-sheet-pill af-sheet-pill-yellow">Пропустити вправу</button>
+            ` : ''}
+            <button type="button" id="more-finish" class="af-sheet-pill af-sheet-pill-danger">Завершити тренування</button>
+            <button type="button" id="more-reset" class="af-sheet-pill af-sheet-pill-outline !text-[#aeaeb2] !border-white/10 !text-[15px]">Скинути сесію</button>
+            <button type="button" id="more-cancel" class="af-deck-sec-btn w-full mt-1">Закрити</button>
+          </div>
+        `;
+        modalBackdrop.classList.remove('hidden');
+
+        document.getElementById('more-plan').addEventListener('click', () => { closeModal(); openPlanSheet(); });
+        const skipSetBtn = document.getElementById('more-skip-set');
+        if (skipSetBtn) skipSetBtn.addEventListener('click', () => { closeModal(); skipCurrentSet(); });
+        const skipExBtn = document.getElementById('more-skip-ex');
+        if (skipExBtn) skipExBtn.addEventListener('click', () => { closeModal(); confirmSkipExercise(session.activeExIdx); });
+        document.getElementById('more-finish').addEventListener('click', () => { closeModal(); requestFinishSession(true); });
+        document.getElementById('more-reset').addEventListener('click', () => { closeModal(); confirmResetSession(); });
+        document.getElementById('more-cancel').addEventListener('click', closeModal);
+      }
+
+      function openConfirmSheet({ title, body, primaryLabel, secondaryLabel, secondaryDanger, onPrimary, onSecondary }) {
+        activeModal = 'confirm';
+        modalSheet.innerHTML = `
+          <div class="af-grabber mx-auto mb-3"></div>
+          <div class="space-y-4">
+            <div class="space-y-1.5">
+              <h2 class="display text-[22px] text-white leading-snug">${title}</h2>
+              ${body ? `<p class="text-[15px] text-[#aeaeb2] leading-relaxed">${body}</p>` : ''}
+            </div>
+            <div class="space-y-2.5">
+              <button type="button" id="confirm-primary" class="af-sheet-pill af-sheet-pill-lime">${primaryLabel}</button>
+              <button type="button" id="confirm-secondary" class="af-sheet-pill ${secondaryDanger ? 'af-sheet-pill-danger' : 'af-sheet-pill-neutral'}">${secondaryLabel}</button>
+            </div>
+          </div>
+        `;
+        modalBackdrop.classList.remove('hidden');
+
+        document.getElementById('confirm-primary').addEventListener('click', () => {
+          closeModal();
+          if (onPrimary) onPrimary();
+        });
+        document.getElementById('confirm-secondary').addEventListener('click', () => {
+          closeModal();
+          if (onSecondary) onSecondary();
+        });
+      }
+
+      // ===== ІНТЕРАКТИВНИЙ СВАЙП ПОЛОСКИ (GRABBER) =====
+      (function initGrabberSwipe() {
+        const deck = document.getElementById('af-deck');
+        const grabberZone = document.getElementById('deck-grabber-zone');
+        let startY = null;
+        let currentDeltaY = 0;
+        let moved = false;
+
+        function onStart(clientY) {
+          if (session.phase === 'idle' || session.phase === 'finished') return;
+          startY = clientY;
+          currentDeltaY = 0;
+          moved = false;
+          deck.classList.add('is-dragging');
+        }
+
+        function onMove(clientY) {
+          if (startY === null) return;
+          currentDeltaY = clientY - startY;
+          if (Math.abs(currentDeltaY) > 6) moved = true;
+          // Легкий візуальний відгук при перетягуванні
+          const clamped = session.paused
+            ? Math.max(0, Math.min(80, currentDeltaY))
+            : Math.min(0, Math.max(-50, currentDeltaY));
+          deck.style.transform = `translateY(${clamped}px)`;
+        }
+
+        function onEnd() {
+          if (startY === null) return;
+          deck.classList.remove('is-dragging');
+          deck.style.transform = '';
+          const dy = currentDeltaY;
+          startY = null;
+          currentDeltaY = 0;
+
+          if (!moved) {
+            // Тап по полосці також перемикає паузу
+            togglePause();
+            return;
+          }
+          // Свайп вгору (dy <= -28) відкриває паузу; свайп вниз (dy >= 28) згортає паузу назад
+          if (!session.paused && dy <= -28) {
+            setPaused(true);
+          } else if (session.paused && dy >= 28) {
+            setPaused(false);
+          }
+        }
+
+        grabberZone.addEventListener('touchstart', (e) => {
+          if (e.touches.length === 1) onStart(e.touches[0].clientY);
+        }, { passive: true });
+        grabberZone.addEventListener('touchmove', (e) => {
+          if (startY !== null && e.touches.length === 1) {
+            e.preventDefault();
+            onMove(e.touches[0].clientY);
+          }
+        }, { passive: false });
+        grabberZone.addEventListener('touchend', onEnd);
+        grabberZone.addEventListener('touchcancel', onEnd);
+
+        // Підтримка миші / pointer для тестування на десктопі
+        grabberZone.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'touch') return;
+          grabberZone.setPointerCapture?.(e.pointerId);
+          onStart(e.clientY);
+        });
+        grabberZone.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch' || startY === null) return;
+          onMove(e.clientY);
+        });
+        grabberZone.addEventListener('pointerup', (e) => {
+          if (e.pointerType === 'touch') return;
+          onEnd();
+        });
+        grabberZone.addEventListener('pointercancel', (e) => {
+          if (e.pointerType === 'touch') return;
+          onEnd();
+        });
+      })();
+
+      // ===== ЕКРАНИ ФІНІШУ (1: ПІДСУМОК, 2: ЗВІТ) =====
+      function showFinishView(viewName) {
+        document.getElementById('finish-summary-view').classList.toggle('hidden', viewName !== 'summary');
+        document.getElementById('finish-report-view').classList.toggle('hidden', viewName !== 'report');
+        document.getElementById('finish-screen').scrollTo({ top: 0, behavior: 'instant' });
       }
 
       function openFinishScreen() {
@@ -524,11 +1099,13 @@
         const workSec = session.exStats.reduce((a, s) => a + s.workSec, 0);
         const restSec = session.exStats.reduce((a, s) => a + s.restSec, 0) + session.betweenRestSec;
         const totalSets = exercises.reduce((a, ex) => a + ex.sets.length, 0);
-        const doneSets = exercises.reduce((a, ex, idx) =>
-          a + ex.sets.filter((_, sIdx) => session.checked[`ex_${idx}_set_${sIdx}`]).length, 0);
+        const doneSets = exercises.reduce((a, ex, idx) => a + countDoneSets(idx), 0);
+        const doneExercises = exercises.filter((ex, idx) => countDoneSets(idx) > 0).length;
 
+        document.getElementById('finish-title').textContent = `Блок ${block.code} · ${titleCaseTitle(block.title)}`;
         document.getElementById('finish-subtitle').textContent =
-          `Блок ${block.code} (${block.title}) · ${formatClock(session.startedAt)} — ${formatClock(session.finishedAt)}`;
+          `${formatDuration(totalSec)} · ${doneExercises} з ${exercises.length} вправ · ${doneSets} з ${totalSets} підходів · ${formatClock(session.startedAt)}–${formatClock(session.finishedAt)}`;
+
         document.getElementById('fin-total-time').textContent = formatDuration(totalSec);
         document.getElementById('fin-sets-done').textContent = `${doneSets}/${totalSets}`;
         document.getElementById('fin-work-time').textContent = formatDuration(workSec);
@@ -540,78 +1117,173 @@
         }
 
         const rows = [
-          `<div class="flex justify-between gap-3 pb-2.5 border-b border-white/10">
-            <span class="font-semibold text-white">00 · Розігрів (вело)</span>
-            <span class="mono font-bold text-white shrink-0">${formatDuration(session.warmupSec)}</span>
+          `<div class="flex items-start justify-between gap-3 pb-2.5 border-b border-white/10">
+            <span class="font-semibold text-white">Вело-розігрів</span>
+            <span class="mono font-bold text-[#aeaeb2] shrink-0">${formatDuration(session.warmupSec)}</span>
           </div>`
         ].concat(exercises.map((ex, idx) => {
-          const st = session.exStats[idx];
-          const done = ex.sets.filter((_, sIdx) => session.checked[`ex_${idx}_set_${sIdx}`]).length;
+          const done = countDoneSets(idx);
+          const isSkipped = done === 0 && (session.skippedEx[idx] || done < ex.sets.length);
           return `
-            <div class="flex justify-between gap-3">
-              <span class="truncate">${ex.order}. ${ex.name}</span>
-              <span class="mono font-bold text-[#aeaeb2] shrink-0">${done}/${ex.sets.length} · ${formatDuration(st.workSec)}</span>
+            <div class="flex items-start justify-between gap-3">
+              <span class="text-white font-medium leading-snug">${ex.name}</span>
+              ${isSkipped
+                ? `<span class="text-sm font-bold text-[#ffd60a] shrink-0">Пропущено</span>`
+                : `<span class="mono font-bold ${done === ex.sets.length ? 'text-acid' : 'text-[#aeaeb2]'} shrink-0">${done}/${ex.sets.length}</span>`
+              }
             </div>
           `;
         })).join('');
         document.getElementById('fin-exercises-summary').innerHTML = rows;
 
+        showFinishView('summary');
         document.getElementById('finish-screen').classList.remove('hidden');
         document.getElementById('af-deck').classList.add('hidden');
       }
 
+      // ===== РЕНДЕР ПАНЕЛІ КЕРУВАННЯ =====
+      function getCurrentStageSummary() {
+        if (session.phase === 'warmup') return { title: 'Вело-розігрів', sub: `Ціль ${cardioInfo.duration_min} хв` };
+        const ex = exercises[session.activeExIdx];
+        if (!ex) return { title: `Блок ${block.code}`, sub: '' };
+        if (session.phase === 'rest_set') return { title: ex.name, sub: `Відпочинок перед підходом ${session.activeSetIdx + 1} з ${ex.sets.length}` };
+        if (session.phase === 'rest_between') return { title: ex.name, sub: `Перехід до вправи ${session.activeExIdx + 1} з ${exercises.length}` };
+        return { title: ex.name, sub: `Підхід ${session.activeSetIdx + 1} з ${ex.sets.length}` };
+      }
+
+      function renderDeck({ primaryLabel, primaryIcon, onPrimary, showMetaTimer = true, leftSecLabel = 'Пауза', onLeftSec = togglePause, rightSecLabel = 'Ще', onRightSec = openMoreSheet }) {
+        const grabberZone = document.getElementById('deck-grabber-zone');
+        const deckControls = document.getElementById('deck-controls');
+        const stage = document.getElementById('stage-container');
+
+        grabberZone.classList.remove('hidden');
+
+        // СПЛОЩЕНЕ МЕНЮ ПАУЗИ (PDF с. 11)
+        if (session.paused) {
+          stage.style.paddingBottom = '330px';
+          const info = getCurrentStageSummary();
+          deckControls.innerHTML = `
+            <div class="space-y-3 pt-1">
+              <div class="space-y-0.5">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-[#ffd60a]">Тренування на паузі</div>
+                <div class="text-[17px] font-extrabold text-white leading-snug">${info.title}</div>
+                <div class="text-sm text-[#aeaeb2]">${info.sub} · Час тренування <span id="pause-total-timer" class="af-num text-white">${formatDuration(getTotalActiveSec())}</span></div>
+              </div>
+              <div class="space-y-2 pt-1">
+                <button type="button" id="act-resume" class="af-sheet-pill af-sheet-pill-lime">
+                  ${SVG.play}
+                  <span>Продовжити тренування</span>
+                </button>
+                <button type="button" id="act-pause-plan" class="af-sheet-pill af-sheet-pill-neutral !min-h-[48px] !text-[15px]">
+                  Переглянути програму
+                </button>
+                <button type="button" id="act-pause-finish" class="af-sheet-pill af-sheet-pill-danger !min-h-[48px] !text-[15px]">
+                  Завершити тренування
+                </button>
+              </div>
+            </div>
+          `;
+          document.getElementById('act-resume').addEventListener('click', () => setPaused(false));
+          document.getElementById('act-pause-plan').addEventListener('click', openPlanSheet);
+          document.getElementById('act-pause-finish').addEventListener('click', () => requestFinishSession(true));
+          return;
+        }
+
+        // РОБОЧИЙ КОМПАКТНИЙ ВИГЛЯД (130–150 px, PDF с. 16)
+        stage.style.paddingBottom = '165px';
+
+        deckControls.innerHTML = `
+          <div class="space-y-1">
+            <button type="button" id="act-primary" class="af-sheet-pill af-sheet-pill-lime">
+              ${primaryIcon || ''}
+              <span>${primaryLabel}</span>
+            </button>
+            <div class="grid grid-cols-3 items-center">
+              <div class="flex justify-start">
+                <button type="button" id="act-sec-left" class="af-deck-sec-btn !px-2">${leftSecLabel}</button>
+              </div>
+              <div class="flex justify-center">
+                ${showMetaTimer ? `<span id="deck-total-timer" class="af-num text-[14px] text-[#8e8e93]" aria-label="Загальний час сесії">${formatDuration(getTotalActiveSec())}</span>` : ''}
+              </div>
+              <div class="flex justify-end">
+                ${rightSecLabel ? `<button type="button" id="act-sec-right" class="af-deck-sec-btn !px-2">${rightSecLabel}</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('act-primary').addEventListener('click', onPrimary);
+        document.getElementById('act-sec-left').addEventListener('click', onLeftSec);
+        if (rightSecLabel && onRightSec) {
+          document.getElementById('act-sec-right').addEventListener('click', onRightSec);
+        }
+      }
+
+      // ===== ГОЛОВНИЙ РЕНДЕР =====
       function render() {
         const stage = document.getElementById('stage-container');
         const deck = document.getElementById('af-deck');
-        const deckHeader = document.getElementById('deck-header');
+        const grabberZone = document.getElementById('deck-grabber-zone');
         const deckControls = document.getElementById('deck-controls');
-        const pauseMenu = document.getElementById('deck-pause-menu');
-        const subStatus = document.getElementById('hdr-sub-status');
-        const totalTimerEl = document.getElementById('deck-total-timer');
+        const hdrTitle = document.getElementById('hdr-title');
+        const hdrRight = document.getElementById('hdr-right-slot');
 
         if (session.phase === 'finished') {
           openFinishScreen();
           return;
         }
+
         deck.classList.remove('hidden');
         document.getElementById('finish-screen').classList.add('hidden');
 
-        // Колір таймера в шторці (жовтий у роботі, сірий на паузі — як в Apple Fitness)
-        totalTimerEl.className = session.paused
-          ? 'af-num text-[38px] leading-none text-[#8e8e93]'
-          : 'af-num text-[38px] leading-none text-[#ffd60a]';
-
-        // 1. СТАН IDLE (До старту)
+        // 1. ПРОГРАМА ПЕРЕД СТАРТОМ (idle) — PDF с. 3
         if (session.phase === 'idle') {
-          subStatus.textContent = `${block.duration_min} хв · ${exercises.length} вправ`;
-          deckHeader.classList.add('hidden');
-          pauseMenu.classList.add('hidden');
-          stage.style.paddingBottom = '130px';
+          const totalSets = exercises.reduce((a, ex) => a + ex.sets.length, 0);
+          hdrTitle.textContent = `Блок ${block.code}`;
+          hdrRight.innerHTML = '';
+          grabberZone.classList.add('hidden');
+          stage.style.paddingBottom = '120px';
+
+          const safetyText = isNextBlock ? nextWorkout.safety_reminder : (block.id === 1
+            ? 'Контролюй ліве плече на підтягуваннях і жимі. При будь-якому болю зупини рух.'
+            : 'Працюй у комфортній амплітуді з запасом 2–3 повторення.');
+          const coachText = isNextBlock ? nextWorkout.coach_focus : block.day_recommended;
 
           stage.innerHTML = `
             <div class="space-y-4">
-              <div class="af-workout-card is-recommended p-5 space-y-2.5">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="pill pill-lime">Блок ${block.code}</span>
-                  <span class="text-xs font-bold text-[#c7d4b0]">${block.duration_min} хв</span>
-                </div>
-                <h1 class="display text-[28px] text-white">${block.title}</h1>
-                <p class="text-sm text-[#dce5cc] leading-relaxed">${isNextBlock ? nextWorkout.coach_focus : block.day_recommended}</p>
-                <div class="pt-2 border-t border-white/10 text-xs text-[#c7d4b0] leading-relaxed">
-                  <span class="text-acid font-bold">Безпека: </span>${nextWorkout.safety_reminder}
-                </div>
+              <div class="space-y-1">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-acid">Блок ${block.code} · ${block.duration_min} хв · ${totalSets} підходів</div>
+                <h1 class="display text-[26px] text-white leading-tight">${titleCaseTitle(block.title)}</h1>
               </div>
 
-              <div class="surface-card p-5 space-y-2.5">
-                <div class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">План сесії</div>
-                <div class="flex items-center justify-between text-sm py-1.5 border-b border-white/5">
-                  <span class="font-bold text-white">00 · Вело-розігрів</span>
-                  <span class="text-xs font-bold text-acid">${cardioInfo.duration_min} хв</span>
+              <!-- Коротке попередження безпеки — завжди видиме -->
+              <div class="rounded-2xl bg-[#2a2409] border border-[#ffd60a]/35 px-4 py-3 text-[14px] text-[#f5e6a3] leading-snug">
+                <span class="font-extrabold text-[#ffd60a]">Безпека: </span>${safetyText}
+              </div>
+
+              <!-- Коментар тренера — згорнутий за замовчуванням -->
+              <details class="surface-card px-4 py-1">
+                <summary class="flex items-center justify-between text-[14px] font-bold text-[#aeaeb2]">
+                  <span>Коментар тренера</span>
+                  ${SVG.chevronDown}
+                </summary>
+                <p class="text-[14px] text-[#e5e5ea] leading-relaxed pb-3.5 pt-1">${coachText}</p>
+              </details>
+
+              <!-- Програма з повними назвами на всю ширину -->
+              <div class="surface-card p-5 space-y-4">
+                <div class="pb-3 border-b border-white/10">
+                  <div class="text-[16px] font-bold text-white">Вело-розігрів</div>
+                  <div class="text-[14px] font-semibold text-[#aeaeb2] mt-0.5">${cardioInfo.duration_min} хв · ${cardioInfo.hr_target} уд/хв</div>
                 </div>
+
                 ${exercises.map(ex => `
-                  <div class="flex items-center justify-between gap-3 text-sm py-1.5 border-b border-white/5 last:border-0">
-                    <span class="font-semibold text-white truncate"><span class="text-acid mr-1.5">${ex.order}</span>${ex.name}</span>
-                    <span class="text-xs font-bold text-[#aeaeb2] shrink-0">${ex.sets.length} підх. · ${ex.target_weight}</span>
+                  <div class="pb-3.5 border-b border-white/10 last:border-0 last:pb-0">
+                    <div class="flex items-baseline gap-2">
+                      <span class="mono text-xs font-bold text-acid shrink-0">${ex.order}</span>
+                      <span class="text-[17px] font-bold text-white leading-snug">${ex.name}</span>
+                    </div>
+                    <div class="text-[14px] font-semibold text-[#aeaeb2] mt-1 pl-6">${formatExercisePlanSummary(ex)}</div>
                   </div>
                 `).join('')}
               </div>
@@ -619,284 +1291,532 @@
           `;
 
           deckControls.innerHTML = `
-            <button type="button" id="act-start" class="af-sheet-pill af-sheet-pill-lime">
-              ${SVG.play}
-              <span>Почати тренування</span>
-            </button>
+            <div class="pt-3">
+              <button type="button" id="act-start" class="af-sheet-pill af-sheet-pill-lime">
+                Почати розігрів
+              </button>
+            </div>
           `;
           document.getElementById('act-start').addEventListener('click', startSession);
+          return;
+        }
+
+        // Кнопка «План» у верхньому барі справа під час активної сесії (PDF с. 12)
+        hdrRight.innerHTML = `<button type="button" id="hdr-plan-btn" class="hdr-text-btn">План</button>`;
+        document.getElementById('hdr-plan-btn').addEventListener('click', openPlanSheet);
+
+        // 2. ВЕЛО-РОЗІГРІВ (warmup) — PDF с. 4
+        if (session.phase === 'warmup') {
+          hdrTitle.textContent = 'Розігрів';
+          const firstEx = exercises[0];
+          const firstExSummary = `${firstEx.sets.length} підходи × ${formatShortTarget(firstEx.sets[0].target)}`;
+
+          stage.innerHTML = `
+            <div class="space-y-5 pt-1">
+              <div class="space-y-2">
+                <div class="text-sm font-bold text-acid">Розігрів · Велотренажер</div>
+                <div class="flex items-baseline gap-3">
+                  <span id="stage-phase-timer" class="af-num text-[68px] text-white leading-none">00:00</span>
+                  <span class="text-[16px] font-bold text-[#aeaeb2]">із ${cardioInfo.duration_min} хв</span>
+                </div>
+                <div class="af-progress-track">
+                  <div id="warmup-progress-bar" class="af-progress-fill" style="width:0%"></div>
+                </div>
+                <div id="warmup-status-badge" class="text-[14px] font-bold text-[#aeaeb2] pt-0.5">Цільовий час: ${cardioInfo.duration_min} хв</div>
+              </div>
+
+              <!-- Цільові показники (не схожі на живі датчики) -->
+              <div class="surface-card p-4 space-y-2.5">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-[#aeaeb2]">Цільові показники</div>
+                <div class="flex items-center justify-between text-[15px]">
+                  <span class="text-[#aeaeb2] font-medium">Пульс</span>
+                  <span class="af-num text-white">${cardioInfo.hr_target} уд/хв</span>
+                </div>
+                <div class="flex items-center justify-between text-[15px] pt-2 border-t border-white/10">
+                  <span class="text-[#aeaeb2] font-medium">Каденс</span>
+                  <span class="af-num text-white">${cardioInfo.cadence_target} об/хв</span>
+                </div>
+              </div>
+
+              <!-- Далі -->
+              <div class="af-workout-card p-4 space-y-1">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-acid">Далі · Вправа 1 з ${exercises.length}</div>
+                <div class="text-[18px] font-extrabold text-white leading-snug">${firstEx.name}</div>
+                <div class="text-[14px] font-semibold text-[#c7d4b0]">${firstExSummary}</div>
+              </div>
+            </div>
+          `;
+
+          renderDeck({
+            primaryLabel: 'Завершити розігрів',
+            onPrimary: () => enterReady(0, 0),
+            showMetaTimer: false
+          });
           updateTimers();
           return;
         }
 
-        // Активна сесія — показуємо Apple Fitness Deck header
-        deckHeader.classList.remove('hidden');
-        stage.style.paddingBottom = session.paused ? '420px' : '240px';
-
-        // 2. РОЗІГРІВ НА ВЕЛО (стиль скріна 3 Apple Fitness)
-        if (session.phase === 'warmup') {
-          subStatus.textContent = session.paused ? 'На паузі · Розігрів' : 'Етап 00 · Розігрів';
-
-          stage.innerHTML = `
-            <div class="space-y-6 pt-2">
-              <div>
-                <div class="flex items-baseline gap-3">
-                  <span id="stage-phase-timer" class="af-num text-[64px] text-white leading-none">00:00</span>
-                  <span class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">ЧАС<br>РОЗІГРІВУ</span>
-                </div>
-              </div>
-
-              <div class="flex items-baseline gap-3">
-                <span class="af-num text-[48px] text-white leading-none">${cardioInfo.hr_target}</span>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#ff375f]">ПУЛЬС<br>УД/ХВ</span>
-              </div>
-
-              <div class="flex items-baseline gap-3">
-                <span class="af-num text-[48px] text-white leading-none">${cardioInfo.cadence_target}</span>
-                <span class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">ОБ/ХВ<br>КАДЕНС</span>
-              </div>
-
-              <div class="af-workout-card p-4 flex items-center justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="text-xs font-bold text-[#c7d4b0]">Далі за планом</div>
-                  <div class="text-base font-extrabold text-white truncate mt-0.5">01. ${exercises[0].name}</div>
-                </div>
-                <span class="pill pill-done shrink-0">${exercises[0].target_weight}</span>
-              </div>
-            </div>
-          `;
-
-          renderControlDeck({
-            leftLabel: 'Вправа 01',
-            leftHtml: `<span class="af-num text-lg font-extrabold">01</span>`,
-            onLeft: () => startExercise(0, 0),
-            rightLabel: 'До вправ',
-            rightHtml: SVG.arrowRight,
-            onRight: () => startExercise(0, 0),
-            hasNextEx: true
-          });
-        }
-
-        // 3. ВИКОНАННЯ ВПРАВИ (стиль скріна 4 Apple Fitness+)
-        else if (session.phase === 'exercise') {
+        // 3. ПІДГОТОВКА ДО ПІДХОДУ (ready) та 4. ВИКОНАННЯ (exercise) — PDF с. 5, 10
+        if (session.phase === 'ready' || session.phase === 'exercise') {
           const ex = exercises[session.activeExIdx];
           const curSet = ex.sets[session.activeSetIdx] || ex.sets[0];
-          const isLastSetOfAll = (session.activeExIdx === exercises.length - 1) && (session.activeSetIdx === ex.sets.length - 1);
-          const pct = Math.round(((session.activeExIdx + (session.activeSetIdx / ex.sets.length)) / exercises.length) * 100);
-          const setWeight = (curSet.weight && curSet.weight !== '—') ? curSet.weight : ex.target_weight;
+          const timed = isTimedExercise(ex);
+          const setWeightRaw = (curSet.weight && curSet.weight !== '—') ? curSet.weight : ex.target_weight;
+          const setWeight = cleanWeightDisplay(setWeightRaw);
+          const bodyweight = isBodyweight(setWeight);
+          const setType = extractSetType(curSet.label);
+          const techTip = getCompactTechTip(ex.note);
+          const isLastOfAll = isLastRemainingSetInSession();
 
-          subStatus.textContent = session.paused
-            ? 'На паузі'
-            : `Вправа ${session.activeExIdx + 1} з ${exercises.length} · Підхід ${session.activeSetIdx + 1} з ${ex.sets.length}`;
+          hdrTitle.textContent = `Вправа ${session.activeExIdx + 1} з ${exercises.length}`;
+
+          // ОКРЕМИЙ РЕЖИМ ДЛЯ ВПРАВ НА ЧАС (Планка / Бокова планка) — PDF с. 10
+          if (timed) {
+            const range = parseTimedRange(curSet.target);
+            if (session.phase === 'ready') {
+              stage.innerHTML = `
+                <div class="space-y-5 pt-2">
+                  <div class="space-y-1.5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-acid">Підготовка</span>
+                    <h1 class="display text-[28px] text-white leading-tight">${ex.name}</h1>
+                    <div class="text-[18px] font-bold text-[#aeaeb2]">Підхід ${session.activeSetIdx + 1} з ${ex.sets.length}</div>
+                  </div>
+
+                  <div class="surface-card p-5 space-y-1.5">
+                    <div class="text-xs font-extrabold uppercase tracking-wider text-[#aeaeb2]">Ціль</div>
+                    <div class="af-num text-[40px] text-white leading-none">${range.label}</div>
+                    <div class="text-sm text-[#aeaeb2] pt-1">Після натискання буде 5 секунд, щоб зайняти положення. Вони не входять у результат.</div>
+                  </div>
+
+                  ${techTip ? `<p class="text-[15px] text-[#d1d1d6] leading-relaxed">${techTip}</p>` : ''}
+                </div>
+              `;
+
+              renderDeck({
+                primaryLabel: 'Почати через 5 секунд',
+                onPrimary: startTimedPrep,
+                showMetaTimer: true
+              });
+            } else {
+              stage.innerHTML = `
+                <div class="space-y-5 pt-2 text-center">
+                  <div class="space-y-1">
+                    <div class="text-sm font-bold text-[#aeaeb2]">${ex.name} · Підхід ${session.activeSetIdx + 1} з ${ex.sets.length}</div>
+                    <div id="stage-phase-timer" class="af-num text-[84px] text-white leading-none pt-2">00:00</div>
+                  </div>
+
+                  <div class="af-progress-track max-w-xs mx-auto">
+                    <div id="timed-progress-bar" class="af-progress-fill" style="width:0%"></div>
+                  </div>
+
+                  <div class="space-y-1">
+                    <div class="text-[18px] font-extrabold text-acid">Ціль ${range.label}</div>
+                    <div id="timed-status-text" class="text-[15px] font-semibold text-[#aeaeb2]">Тримай положення</div>
+                  </div>
+
+                  ${techTip ? `<p class="text-[15px] text-[#d1d1d6] leading-relaxed max-w-sm mx-auto pt-2">${techTip}</p>` : ''}
+                </div>
+              `;
+
+              renderDeck({
+                primaryLabel: isLastOfAll ? 'Завершити тренування' : 'Завершити підхід',
+                onPrimary: completeSet,
+                showMetaTimer: true
+              });
+            }
+            updateTimers();
+            return;
+          }
+
+          // ЗВИЧАЙНА СИЛОВА ВПРАВА (на повторення) — PDF с. 5
+          const pct = Math.round(((session.activeExIdx + (session.activeSetIdx / ex.sets.length)) / exercises.length) * 100);
+          const nextStepLine = (session.activeSetIdx + 1 < ex.sets.length)
+            ? `Далі відпочинок · ${ex.rest_sec || 90} с`
+            : (session.activeExIdx + 1 < exercises.length
+              ? `Далі перехід · ${exercises[session.activeExIdx + 1].name}`
+              : 'Останній підхід тренування');
 
           stage.innerHTML = `
             <div class="space-y-4">
-              <!-- Лаймова шкала прогресу (як на скріні 4) -->
-              <div class="space-y-1.5">
-                <div class="af-progress-track"><div class="af-progress-fill" style="width:${Math.max(6, pct)}%"></div></div>
-                <div class="flex items-center justify-between text-xs font-bold text-[#aeaeb2]">
-                  <span>Підхід ${session.activeSetIdx + 1} з ${ex.sets.length}</span>
-                  <span id="stage-phase-timer" class="af-num text-white">00:00</span>
-                </div>
+              <!-- Один індикатор прогресу -->
+              <div class="af-progress-track">
+                <div class="af-progress-fill" style="width:${Math.max(6, pct)}%"></div>
               </div>
 
-              <!-- Назва вправи -->
-              <div>
+              <!-- Назва вправи та поточний підхід -->
+              <div class="space-y-1">
+                ${session.phase === 'ready' ? `<div class="text-xs font-extrabold uppercase tracking-wider text-acid">Підготовка до підходу</div>` : ''}
                 <h1 class="display text-[28px] text-white leading-tight">${ex.name}</h1>
-                <div class="text-sm font-semibold text-acid mt-1">Вправа ${ex.order} з 0${exercises.length}</div>
-              </div>
-
-              <!-- 2 великі темно-оливкові пігулки параметрів -->
-              <div class="grid grid-cols-2 gap-3">
-                <div class="af-metric-pill">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#c7d4b0]">ЦІЛЬ</span>
-                  <span class="af-num text-[21px] text-white leading-tight">${curSet.target}</span>
-                </div>
-                <div class="af-metric-pill">
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#c7d4b0]">ВАГА</span>
-                  <span class="af-num text-[21px] text-acid leading-tight">${setWeight}</span>
+                <div class="text-[18px] font-bold text-[#aeaeb2]">
+                  Підхід ${session.activeSetIdx + 1} з ${ex.sets.length}${setType ? ` · <span class="text-white">${setType}</span>` : ''}
                 </div>
               </div>
 
-              ${ex.note ? `<p class="text-sm text-[#d1d1d6] leading-relaxed">${ex.note}</p>` : ''}
+              <!-- Головні дані: повторення та вага (36–40 px) -->
+              ${bodyweight ? `
+                <div class="af-workout-card p-5 space-y-1">
+                  <div class="af-num text-[38px] text-white leading-tight">${formatRepsHero(curSet.target)}</div>
+                  <div class="text-[14px] font-semibold text-[#aeaeb2]">Власна вага</div>
+                </div>
+              ` : `
+                <div class="af-workout-card p-5 space-y-1.5">
+                  <div class="af-num text-[36px] text-white leading-tight">${formatRepsHero(curSet.target)}</div>
+                  <div class="af-num text-[24px] text-acid leading-tight">${setWeight}</div>
+                </div>
+              `}
 
-              <!-- Компактний список підходів -->
-              <div class="space-y-2 pt-1">
+              ${techTip ? `<p class="text-[15px] text-[#d1d1d6] leading-snug">${techTip}</p>` : ''}
+
+              <!-- Список підходів -->
+              <div class="space-y-2">
                 ${ex.sets.map((s, sIdx) => {
                   const key = `ex_${session.activeExIdx}_set_${sIdx}`;
                   const done = !!session.checked[key];
+                  const skipped = !!session.skippedSets[key] && !done;
                   const current = sIdx === session.activeSetIdx;
+                  const sType = extractSetType(s.label);
+                  const sW = cleanWeightDisplay((s.weight && s.weight !== '—') ? s.weight : ex.target_weight);
+                  const sDesc = isBodyweight(sW)
+                    ? `${formatRepsHero(s.target)}`
+                    : `${sW.replace(' на руку', '')} × ${formatShortTarget(s.target)}`;
+                  const statusText = done ? 'Готово' : skipped ? 'Пропущено' : current ? 'Зараз' : '';
+                  const statusColor = done ? 'text-[#8e8e93]' : skipped ? 'text-[#ffd60a]' : current ? 'text-acid font-extrabold' : '';
+
                   return `
-                    <button type="button" data-jump-set="${sIdx}" class="set-pill ${done ? 'is-done' : current ? 'is-current' : ''}">
-                      <span class="font-bold text-sm">${done ? '✓ ' : ''}${s.label}${s.weight && s.weight !== '—' ? ' · ' + s.weight : ''}</span>
-                      <span class="af-num text-sm font-bold shrink-0">${s.target}</span>
+                    <button type="button" data-jump-set="${sIdx}" class="set-pill ${done ? 'is-done' : skipped ? 'is-skipped' : current ? 'is-current' : ''}">
+                      <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="mono text-xs font-bold ${current ? 'text-acid' : 'text-[#8e8e93]'} shrink-0">${sIdx + 1}</span>
+                        <span class="text-[15px] font-bold truncate">${sType ? `${sType} · ` : ''}${sDesc}</span>
+                      </div>
+                      ${statusText ? `<span class="text-xs font-bold shrink-0 ${statusColor}">${statusText}</span>` : ''}
                     </button>
                   `;
                 }).join('')}
               </div>
+
+              <div class="text-[13px] font-semibold text-[#aeaeb2] pt-0.5">${nextStepLine}</div>
             </div>
           `;
 
           stage.querySelectorAll('[data-jump-set]').forEach(btn => {
-            btn.addEventListener('click', () => startExercise(session.activeExIdx, Number(btn.dataset.jumpSet)));
+            btn.addEventListener('click', () => {
+              const targetIdx = Number(btn.dataset.jumpSet);
+              if (session.phase === 'ready') enterReady(session.activeExIdx, targetIdx);
+              else startExercise(session.activeExIdx, targetIdx);
+            });
           });
 
-          const hasNextEx = session.activeExIdx + 1 < exercises.length;
-          renderControlDeck({
-            leftLabel: hasNextEx ? 'Наступна' : 'Вправа',
-            leftHtml: hasNextEx ? SVG.skipNext : `<span class="af-num text-base font-extrabold">${ex.order}</span>`,
-            onLeft: hasNextEx ? goToNextExercise : null,
-            rightLabel: isLastSetOfAll ? 'Фініш' : 'Виконав',
-            rightHtml: SVG.check,
-            onRight: completeSet,
-            hasNextEx
+          renderDeck({
+            primaryLabel: session.phase === 'ready'
+              ? 'Почати підхід'
+              : (isLastOfAll ? 'Завершити тренування' : 'Завершити підхід'),
+            onPrimary: session.phase === 'ready'
+              ? () => startExercise(session.activeExIdx, session.activeSetIdx)
+              : completeSet,
+            showMetaTimer: true
           });
+          updateTimers();
+          return;
         }
 
-        // 4. ВІДПОЧИНОК
-        else if (session.phase === 'rest_set' || session.phase === 'rest_between') {
+        // 5. ПІДГОТОВЧИЙ ВІДЛІК 5 СЕКУНД (timed_prep) — PDF с. 10
+        if (session.phase === 'timed_prep') {
+          const ex = exercises[session.activeExIdx];
+          hdrTitle.textContent = `Вправа ${session.activeExIdx + 1} з ${exercises.length}`;
+          stage.innerHTML = `
+            <div class="space-y-5 pt-8 text-center">
+              <div class="text-sm font-extrabold uppercase tracking-wider text-[#ffd60a]">Займи положення</div>
+              <div id="stage-prep-timer" class="af-num text-[96px] text-acid leading-none">5</div>
+              <div class="text-[18px] font-bold text-white">${ex.name} · Підхід ${session.activeSetIdx + 1} з ${ex.sets.length}</div>
+              <p class="text-sm text-[#aeaeb2]">Ці 5 секунд не входять у результат підходу</p>
+            </div>
+          `;
+
+          renderDeck({
+            primaryLabel: 'Почати зараз',
+            onPrimary: () => startExercise(session.activeExIdx, session.activeSetIdx),
+            leftSecLabel: 'Скасувати',
+            onLeftSec: () => enterReady(session.activeExIdx, session.activeSetIdx),
+            rightSecLabel: 'Пауза',
+            onRightSec: togglePause,
+            showMetaTimer: true
+          });
+          updateTimers();
+          return;
+        }
+
+        // 6. ВІДПОЧИНОК МІЖ ПІДХОДАМИ (rest_set) — PDF с. 7, 8
+        if (session.phase === 'rest_set') {
           const ex = exercises[session.activeExIdx];
           const nextSet = ex.sets[session.activeSetIdx] || ex.sets[0];
-          const isBetween = session.phase === 'rest_between';
+          const prevSet = ex.sets[session.activeSetIdx - 1];
+          const prevW = prevSet ? ((prevSet.weight && prevSet.weight !== '—') ? prevSet.weight : ex.target_weight) : session.prevCompletedSetWeight;
+          const nextW = (nextSet.weight && nextSet.weight !== '—') ? nextSet.weight : ex.target_weight;
+          const nextWClean = cleanWeightDisplay(nextW);
+          const weightChangeHint = getWeightChangeHint(prevW, nextW);
+          const nextSetType = extractSetType(nextSet.label);
+          const elapsed = getPhaseElapsedSec();
+          const expired = (session.restTargetSec - elapsed) <= 0;
+          lastRestExpiredState = expired;
 
-          subStatus.textContent = session.paused ? 'На паузі · Відпочинок' : (isBetween ? 'Перехід до нової вправи' : 'Відпочинок між підходами');
+          hdrTitle.textContent = `Вправа ${session.activeExIdx + 1} з ${exercises.length}`;
 
           stage.innerHTML = `
-            <div class="space-y-5 pt-2 text-center">
-              <div class="text-xs font-extrabold uppercase tracking-widest text-acid">
-                ${isBetween ? 'ВІДПОЧИНОК МІЖ ВПРАВАМИ' : 'ВІДПОЧИНОК'}
-              </div>
-              <div id="stage-phase-timer" class="af-num text-[80px] text-acid leading-none">01:30</div>
-              <div class="af-progress-track max-w-xs mx-auto">
-                <div id="rest-progress-bar" class="af-progress-fill" style="width:100%"></div>
-              </div>
-              <p id="rest-hint-text" class="text-sm font-semibold text-[#aeaeb2]">Віднови дихання та підготуй вагу</p>
+            <div class="space-y-5 pt-1">
+              ${expired ? `
+                <div class="text-center space-y-1.5 py-2">
+                  <div class="text-sm font-extrabold uppercase tracking-wider text-acid">Відпочинок завершено</div>
+                  <div class="display text-[36px] text-white">Час починати</div>
+                  <div id="stage-phase-timer" class="af-num text-sm text-[#8e8e93]"></div>
+                </div>
+              ` : `
+                <div class="text-center space-y-2.5">
+                  <div class="text-sm font-extrabold text-acid">Підхід ${session.activeSetIdx} з ${ex.sets.length} завершено</div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">Відпочинок</div>
+                  <div id="stage-phase-timer" class="af-num text-[76px] text-white leading-none">${formatDuration(session.restTargetSec - elapsed)}</div>
+                  <div class="af-progress-track max-w-xs mx-auto">
+                    <div id="rest-progress-bar" class="af-progress-fill" style="width:100%"></div>
+                  </div>
+                  <div class="pt-1">
+                    <button type="button" id="act-add-15" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#2c2c2e] text-white text-[15px] font-bold active:scale-95 transition">
+                      +15 секунд
+                    </button>
+                  </div>
+                </div>
+              `}
 
-              <div class="af-workout-card p-5 text-left space-y-1.5">
-                <div class="text-xs font-bold uppercase tracking-wider text-acid">
-                  ${isBetween ? 'Наступна вправа' : `Далі · Підхід ${session.activeSetIdx + 1} з ${ex.sets.length}`}
+              <!-- Наступний підхід -->
+              <div class="af-workout-card p-5 space-y-2">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-acid">Наступний підхід</div>
+                <div class="text-[20px] font-extrabold text-white leading-snug">${ex.name}</div>
+                <div class="text-[15px] font-bold text-[#aeaeb2]">
+                  Підхід ${session.activeSetIdx + 1} з ${ex.sets.length}${nextSetType ? ` · ${nextSetType}` : ''}
                 </div>
-                <div class="display text-2xl text-white">${ex.order}. ${ex.name}</div>
-                <div class="text-sm font-bold text-[#c7d4b0]">
-                  ${(nextSet.weight && nextSet.weight !== '—') ? nextSet.weight : ex.target_weight} · ${nextSet.target}
+                <div class="text-[18px] font-extrabold text-white pt-0.5">
+                  ${formatRepsHero(nextSet.target)}${!isBodyweight(nextWClean) ? ` · <span class="text-acid">${nextWClean}</span>` : ''}
                 </div>
+                ${weightChangeHint ? `
+                  <div class="rounded-xl bg-[#2a2409] border border-[#ffd60a]/40 px-3.5 py-2 text-[14px] font-extrabold text-[#ffd60a] mt-1">
+                    ${weightChangeHint}
+                  </div>
+                ` : ''}
               </div>
             </div>
           `;
 
-          renderControlDeck({
-            leftLabel: '+15 сек',
-            leftHtml: `<span class="af-num text-base font-extrabold">+15</span>`,
-            onLeft: () => addRestTime(15),
-            rightLabel: 'Старт',
-            rightHtml: SVG.arrowRight,
-            onRight: () => startExercise(session.activeExIdx, session.activeSetIdx),
-            hasNextEx: session.activeExIdx + 1 < exercises.length
+          const add15Btn = document.getElementById('act-add-15');
+          if (add15Btn) add15Btn.addEventListener('click', () => addRestTime(15));
+
+          renderDeck({
+            primaryLabel: expired ? 'Почати підхід' : 'Почати наступний підхід',
+            onPrimary: startNextFromRest,
+            leftSecLabel: expired ? 'Ще 15 секунд' : 'Пауза',
+            onLeftSec: expired ? () => addRestTime(15) : togglePause,
+            rightSecLabel: expired ? 'Пауза' : 'Ще',
+            onRightSec: expired ? togglePause : openMoreSheet,
+            showMetaTimer: true
           });
+          updateTimers();
+          return;
         }
 
-        updateActivityRings();
-        updateTimers();
-      }
+        // 7. ПЕРЕХІД МІЖ ВПРАВАМИ (rest_between) — PDF с. 9
+        if (session.phase === 'rest_between') {
+          const ex = exercises[session.activeExIdx];
+          const prevEx = exercises[session.prevCompletedExIdx !== null ? session.prevCompletedExIdx : Math.max(0, session.activeExIdx - 1)];
+          const prevDone = prevEx ? countDoneSets(exercises.indexOf(prevEx)) : 0;
+          const equipHint = getEquipmentPrepHint(ex);
+          const elapsed = getPhaseElapsedSec();
+          const expired = (session.restTargetSec - elapsed) <= 0;
+          lastRestExpiredState = expired;
 
-      function renderControlDeck({ leftLabel, leftHtml, onLeft, rightLabel, rightHtml, onRight, hasNextEx }) {
-        const deckControls = document.getElementById('deck-controls');
-        const pauseMenu = document.getElementById('deck-pause-menu');
+          hdrTitle.textContent = 'Перехід між вправами';
 
-        deckControls.innerHTML = `
-          <div class="grid grid-cols-3 items-end gap-2">
-            <div class="flex flex-col items-center gap-2">
-              <div class="h-[84px] flex items-center justify-center">
-                <button type="button" id="act-left" class="af-circle-md af-btn-subtle" aria-label="${leftLabel}" ${onLeft ? '' : 'disabled style="opacity:0.45"'}>
-                  ${leftHtml}
-                </button>
+          stage.innerHTML = `
+            <div class="space-y-5 pt-1">
+              ${prevEx ? `
+                <div class="rounded-2xl bg-[#111d04] border border-[#a8ff04]/25 px-4 py-3 text-[14px] font-extrabold text-acid">
+                  ${prevEx.name} завершено · ${prevDone} з ${prevEx.sets.length} підходів
+                </div>
+              ` : ''}
+
+              ${expired ? `
+                <div class="text-center space-y-1.5 py-2">
+                  <div class="text-sm font-extrabold uppercase tracking-wider text-acid">Відпочинок завершено</div>
+                  <div class="display text-[34px] text-white">Час починати</div>
+                  <div id="stage-phase-timer" class="af-num text-sm text-[#8e8e93]"></div>
+                </div>
+              ` : `
+                <div class="text-center space-y-2.5">
+                  <div class="text-xs font-bold uppercase tracking-wider text-[#aeaeb2]">Відпочинок між вправами</div>
+                  <div id="stage-phase-timer" class="af-num text-[76px] text-white leading-none">${formatDuration(session.restTargetSec - elapsed)}</div>
+                  <div class="af-progress-track max-w-xs mx-auto">
+                    <div id="rest-progress-bar" class="af-progress-fill" style="width:100%"></div>
+                  </div>
+                  <div class="pt-1">
+                    <button type="button" id="act-add-15" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#2c2c2e] text-white text-[15px] font-bold active:scale-95 transition">
+                      +15 секунд
+                    </button>
+                  </div>
+                </div>
+              `}
+
+              <!-- Наступна вправа -->
+              <div class="surface-card p-5 space-y-2 border border-white/10">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-acid">Наступна вправа · ${session.activeExIdx + 1} з ${exercises.length}</div>
+                <div class="text-[21px] font-extrabold text-white leading-snug">${ex.name}</div>
+                <div class="text-[15px] font-bold text-[#e5e5ea]">${formatExercisePlanSummary(ex)}</div>
+                ${equipHint ? `
+                  <div class="rounded-xl bg-[#2c2c2e] px-3.5 py-2 text-[14px] font-bold text-white mt-1">
+                    ${equipHint}
+                  </div>
+                ` : ''}
               </div>
-              <span class="text-xs font-semibold text-[#aeaeb2]">${leftLabel}</span>
             </div>
-
-            <div class="flex flex-col items-center gap-2">
-              <div class="h-[84px] flex items-center justify-center">
-                <button type="button" id="act-pause" class="af-circle-lg ${session.paused ? 'af-btn-resume' : 'af-btn-pause'}" aria-label="${session.paused ? 'Продовжити тренування' : 'Пауза'}">
-                  ${session.paused ? SVG.resume : SVG.pause}
-                </button>
-              </div>
-              <span class="text-xs font-semibold ${session.paused ? 'text-[#ffd60a]' : 'text-[#aeaeb2]'}">${session.paused ? 'Продовжити' : 'Пауза'}</span>
-            </div>
-
-            <div class="flex flex-col items-center gap-2">
-              <div class="h-[84px] flex items-center justify-center">
-                <button type="button" id="act-right" class="af-circle-md af-btn-next-lime" aria-label="${rightLabel}">
-                  ${rightHtml}
-                </button>
-              </div>
-              <span class="text-xs font-bold text-acid">${rightLabel}</span>
-            </div>
-          </div>
-        `;
-
-        if (onLeft) document.getElementById('act-left').addEventListener('click', onLeft);
-        document.getElementById('act-pause').addEventListener('click', togglePause);
-        document.getElementById('act-right').addEventListener('click', onRight);
-
-        // Розкривне меню Паузи (точно як на скріні 1 Apple Fitness!)
-        if (session.paused) {
-          pauseMenu.classList.remove('hidden');
-          pauseMenu.innerHTML = `
-            <button type="button" id="act-finish-red" class="af-sheet-pill af-sheet-pill-danger">
-              ${SVG.closeX}
-              <span>Завершити</span>
-            </button>
-            ${hasNextEx ? `
-              <button type="button" id="act-menu-next" class="af-sheet-pill af-sheet-pill-neutral">
-                ${SVG.skipNext}
-                <span>Наступна вправа</span>
-              </button>
-            ` : ''}
-            <button type="button" id="act-menu-reset" class="af-sheet-pill af-sheet-pill-neutral text-[#aeaeb2]">
-              ${SVG.reset}
-              <span>Скинути сесію</span>
-            </button>
           `;
-          document.getElementById('act-finish-red').addEventListener('click', finishSession);
-          const mn = document.getElementById('act-menu-next');
-          if (mn) mn.addEventListener('click', goToNextExercise);
-          document.getElementById('act-menu-reset').addEventListener('click', resetSession);
-        } else {
-          pauseMenu.classList.add('hidden');
-          pauseMenu.innerHTML = '';
+
+          const add15Btn = document.getElementById('act-add-15');
+          if (add15Btn) add15Btn.addEventListener('click', () => addRestTime(15));
+
+          renderDeck({
+            primaryLabel: 'Почати наступну вправу',
+            onPrimary: startNextFromRest,
+            leftSecLabel: expired ? 'Ще 15 секунд' : 'Пауза',
+            onLeftSec: expired ? () => addRestTime(15) : togglePause,
+            rightSecLabel: expired ? 'Пауза' : 'Ще',
+            onRightSec: expired ? togglePause : openMoreSheet,
+            showMetaTimer: true
+          });
+          updateTimers();
+          return;
         }
       }
 
+      // ===== ОНОВЛЕННЯ ТАЙМЕРІВ КОЖНУ СЕКУНДУ =====
       function updateTimers() {
         const now = Date.now();
-        document.getElementById('deck-total-timer').textContent = formatDuration(getTotalActiveSec(now));
-
-        const stageTimer = document.getElementById('stage-phase-timer');
-        if (!stageTimer) return;
+        const totalEl = document.getElementById('deck-total-timer');
+        if (totalEl) totalEl.textContent = formatDuration(getTotalActiveSec(now));
+        const pauseTotalEl = document.getElementById('pause-total-timer');
+        if (pauseTotalEl) pauseTotalEl.textContent = formatDuration(getTotalActiveSec(now));
 
         const elapsed = getPhaseElapsedSec(now);
-        if (session.phase === 'rest_set' || session.phase === 'rest_between') {
-          const left = session.restTargetSec - elapsed;
-          const bar = document.getElementById('rest-progress-bar');
-          const hint = document.getElementById('rest-hint-text');
 
+        // 1. Розігрів
+        if (session.phase === 'warmup') {
+          const timerEl = document.getElementById('stage-phase-timer');
+          const bar = document.getElementById('warmup-progress-bar');
+          const badge = document.getElementById('warmup-status-badge');
+          if (timerEl) timerEl.textContent = formatDuration(elapsed);
+          if (bar) bar.style.width = `${Math.min(100, (elapsed / WARMUP_MAX_SEC) * 100)}%`;
+
+          const stageIdx = elapsed >= WARMUP_MAX_SEC ? 2 : (elapsed >= WARMUP_MIN_SEC ? 1 : 0);
+          if (stageIdx >= 1 && !warmupBeepFired && !session.paused) {
+            warmupBeepFired = true;
+            window.PT_PWA?.beep(880, 160, 2);
+            window.PT_PWA?.haptic([50, 50, 50]);
+          }
+          if (badge) {
+            if (stageIdx === 2) {
+              badge.className = 'inline-block rounded-xl bg-[#111d04] border border-[#a8ff04]/40 px-3 py-1.5 text-[14px] font-extrabold text-acid';
+              badge.textContent = '7 хв виконано · Можна переходити до вправ';
+            } else if (stageIdx === 1) {
+              badge.className = 'inline-block rounded-xl bg-[#111d04] border border-[#a8ff04]/40 px-3 py-1.5 text-[14px] font-extrabold text-acid';
+              badge.textContent = 'Можна переходити до вправ';
+            } else {
+              badge.className = 'text-[14px] font-bold text-[#aeaeb2] pt-0.5';
+              badge.textContent = `Цільовий час: ${cardioInfo.duration_min} хв`;
+            }
+          }
+          lastWarmupStage = stageIdx;
+        }
+
+        // 2. 5-секундна підготовка до вправи на час
+        else if (session.phase === 'timed_prep' && !session.paused) {
+          const left = TIMED_PREP_SEC - elapsed;
+          const prepEl = document.getElementById('stage-prep-timer');
           if (left <= 0) {
-            if (!restBeepFired && !session.paused) {
+            window.PT_PWA?.beep(1040, 200, 1);
+            window.PT_PWA?.haptic(80);
+            startExercise(session.activeExIdx, session.activeSetIdx);
+            return;
+          }
+          if (prepEl) prepEl.textContent = String(left);
+          if (left !== lastPrepSecShown) {
+            lastPrepSecShown = left;
+            if (left <= 3) {
+              window.PT_PWA?.beep(660, 80, 1);
+              window.PT_PWA?.haptic(18);
+            }
+          }
+        }
+
+        // 3. Вправа на час
+        else if (session.phase === 'exercise' && isTimedExercise(exercises[session.activeExIdx])) {
+          const ex = exercises[session.activeExIdx];
+          const curSet = ex.sets[session.activeSetIdx] || ex.sets[0];
+          const range = parseTimedRange(curSet.target);
+          const timerEl = document.getElementById('stage-phase-timer');
+          const bar = document.getElementById('timed-progress-bar');
+          const statusEl = document.getElementById('timed-status-text');
+
+          if (timerEl) {
+            timerEl.textContent = formatDuration(elapsed);
+            timerEl.className = elapsed >= range.minSec
+              ? 'af-num text-[84px] text-acid leading-none pt-2'
+              : 'af-num text-[84px] text-white leading-none pt-2';
+          }
+          if (bar) bar.style.width = `${Math.min(100, (elapsed / Math.max(1, range.maxSec)) * 100)}%`;
+
+          if (elapsed >= range.minSec && !timedMinBeepFired && !session.paused) {
+            timedMinBeepFired = true;
+            window.PT_PWA?.beep(880, 150, 1);
+            window.PT_PWA?.haptic(60);
+          }
+          if (elapsed >= range.maxSec && !timedMaxBeepFired && !session.paused) {
+            timedMaxBeepFired = true;
+            window.PT_PWA?.beep(1040, 180, 2);
+            window.PT_PWA?.haptic([80, 60, 80]);
+          }
+          if (statusEl) {
+            if (elapsed >= range.maxSec) {
+              statusEl.className = 'text-[16px] font-extrabold text-acid';
+              statusEl.textContent = `Ціль ${range.maxSec} с виконано!`;
+            } else if (elapsed >= range.minSec) {
+              statusEl.className = 'text-[16px] font-extrabold text-acid';
+              statusEl.textContent = `Мінімум ${range.minSec} с досягнуто · Тримай до ${range.maxSec} с`;
+            } else {
+              statusEl.className = 'text-[15px] font-semibold text-[#aeaeb2]';
+              statusEl.textContent = 'Тримай положення';
+            }
+          }
+        }
+
+        // 4. Відпочинок
+        else if (session.phase === 'rest_set' || session.phase === 'rest_between') {
+          const left = session.restTargetSec - elapsed;
+          const expired = left <= 0;
+
+          if (expired !== lastRestExpiredState) {
+            if (expired && !restBeepFired && !session.paused) {
               restBeepFired = true;
               window.PT_PWA?.beep(920, 170, 2);
               window.PT_PWA?.haptic([80, 60, 80]);
             }
-            stageTimer.textContent = `+${formatDuration(Math.abs(left))}`;
-            stageTimer.className = 'af-num text-[80px] text-white leading-none';
-            if (bar) bar.style.width = '0%';
-            if (hint) hint.textContent = 'Час вийшов — натисни зелену кнопку!';
-          } else {
-            stageTimer.textContent = formatDuration(left);
-            stageTimer.className = 'af-num text-[80px] text-acid leading-none';
-            if (bar) bar.style.width = `${Math.max(0, Math.min(100, (left / session.restTargetSec) * 100))}%`;
+            render();
+            return;
           }
-        } else {
-          stageTimer.textContent = formatDuration(elapsed);
+
+          const stageTimer = document.getElementById('stage-phase-timer');
+          const bar = document.getElementById('rest-progress-bar');
+          if (expired) {
+            if (stageTimer && Math.abs(left) > 0) {
+              stageTimer.textContent = `+${formatDuration(Math.abs(left))}`;
+            }
+          } else {
+            if (stageTimer) stageTimer.textContent = formatDuration(left);
+            if (bar) bar.style.width = `${Math.max(0, Math.min(100, (left / Math.max(1, session.restTargetSec)) * 100))}%`;
+          }
         }
 
         if (session.phase !== 'idle' && session.phase !== 'finished' && !session.paused) {
@@ -904,7 +1824,16 @@
         }
       }
 
-      // Генерація звіту
+      // ===== ОБРОБНИКИ ЕКРАНІВ ПІДСУМКУ ТА ЗВІТУ =====
+      document.getElementById('fin-open-report-btn').addEventListener('click', () => showFinishView('report'));
+      document.getElementById('fin-back-summary-btn').addEventListener('click', () => showFinishView('summary'));
+
+      function clearCompletedSession() {
+        try { localStorage.removeItem(STATE_KEY); } catch {}
+      }
+      document.getElementById('fin-home-btn').addEventListener('click', clearCompletedSession);
+      document.getElementById('fin-home-done-btn').addEventListener('click', clearCompletedSession);
+
       document.getElementById('finish-form').addEventListener('submit', (e) => {
         e.preventDefault();
         const today = new Date().toISOString().slice(0, 10);
@@ -925,8 +1854,11 @@
 
         const exLines = exercises.map((ex, idx) => {
           const st = session.exStats[idx];
-          const doneSets = ex.sets.filter((_, sIdx) => session.checked[`ex_${idx}_set_${sIdx}`]).length;
-          return `- ${ex.order}. ${ex.name} (${ex.target_weight}): виконано ${doneSets}/${ex.sets.length} підх. | робота ${formatDuration(st.workSec)}, відпочинок ${formatDuration(st.restSec)}`;
+          const doneSets = countDoneSets(idx);
+          const status = (doneSets === 0 && session.skippedEx[idx])
+            ? 'пропущено (0/' + ex.sets.length + ')'
+            : `виконано ${doneSets}/${ex.sets.length} підх. | робота ${formatDuration(st.workSec)}, відпочинок ${formatDuration(st.restSec)}`;
+          return `- ${ex.order}. ${ex.name} (${ex.target_weight}): ${status}`;
         });
 
         const report = [
@@ -949,21 +1881,35 @@
         ].filter(line => line !== null).join('\n');
 
         const textarea = document.getElementById('generated-report-text');
+        const statusEl = document.getElementById('generated-report-status');
         textarea.value = report;
         const box = document.getElementById('generated-report-box');
         box.classList.remove('hidden');
         if (navigator.share) document.getElementById('share-report-btn').classList.remove('hidden');
-        navigator.clipboard?.writeText(report).then(() => {
-          window.PT_PWA?.showToast('Звіт скопійовано в буфер обміну');
-        }).catch(() => {});
+
+        // Повідомляємо про копіювання лише після успіху (PDF с. 13)
+        statusEl.textContent = 'Звіт сформовано';
+        if (navigator.clipboard?.writeText) {
+          navigator.clipboard.writeText(report).then(() => {
+            statusEl.textContent = 'Звіт сформовано і скопійовано в буфер обміну';
+            window.PT_PWA?.showToast('Звіт скопійовано в буфер обміну');
+          }).catch(() => {
+            statusEl.textContent = 'Звіт сформовано — скопіюй текст нижче';
+          });
+        } else {
+          statusEl.textContent = 'Звіт сформовано — скопіюй текст нижче';
+        }
         box.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
 
       document.getElementById('copy-again-btn').addEventListener('click', () => {
         const text = document.getElementById('generated-report-text').value;
         navigator.clipboard?.writeText(text).then(() => {
-          document.getElementById('copy-again-btn').textContent = 'Скопійовано ✓';
+          document.getElementById('copy-again-btn').textContent = 'Скопійовано';
+          window.PT_PWA?.showToast('Звіт скопійовано');
           setTimeout(() => { document.getElementById('copy-again-btn').textContent = 'Скопіювати'; }, 2000);
+        }).catch(() => {
+          window.PT_PWA?.showToast('Не вдалося скопіювати автоматично — виділи текст вручну');
         });
       });
 
@@ -972,28 +1918,14 @@
         navigator.share?.({ title: 'Звіт тренування', text }).catch(() => {});
       });
 
-      function clearCompletedAndReset() {
-        try { localStorage.removeItem(STATE_KEY); } catch {}
-        session = createDefaultSession();
-        document.getElementById('finish-screen').classList.add('hidden');
-        document.getElementById('generated-report-box').classList.add('hidden');
-        render();
-      }
-
-      document.getElementById('fin-new-session-btn').addEventListener('click', clearCompletedAndReset);
-      document.getElementById('fin-home-done-btn').addEventListener('click', () => {
-        try { localStorage.removeItem(STATE_KEY); } catch {}
-      });
-
       render();
       syncWakeLock();
       setInterval(() => {
         updateTimers();
-        updateActivityRings();
         if (session.phase !== 'idle' && session.phase !== 'finished' && !session.paused) {
           saveSession();
         }
-      }, 1000);
+      }, 500);
     })();
   </script>
 </body>

@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/theme.css?v=202612151857" />
+  <link rel="stylesheet" href="assets/theme.css?v=2026121520073" />
 </head>
 <body class="min-h-screen">
 
@@ -36,13 +36,19 @@
     </div>
   </header>
 
-  <main class="max-w-2xl mx-auto px-4 pt-2 app-main space-y-4">
+  <main class="max-w-2xl mx-auto px-4 pt-2 app-main space-y-5">
 
-    <!-- Банер активної незавершеної сесії -->
+    <!-- 1. Активна незавершена сесія (якщо є) -->
     <section id="active-session-banner" class="hidden"></section>
 
-    <!-- Темно-оливкові картки Apple Fitness -->
-    <section id="sessions-cards" class="space-y-4"></section>
+    <!-- 2. Рекомендований блок (завжди першим) -->
+    <section id="recommended-session"></section>
+
+    <!-- 3. Решта блоків у компактному вигляді -->
+    <section id="other-sessions-wrap" class="space-y-3 hidden">
+      <h2 class="text-xs font-extrabold uppercase tracking-wider text-[#aeaeb2] px-1">Інші блоки</h2>
+      <div id="other-sessions" class="space-y-3"></div>
+    </section>
 
   </main>
 
@@ -67,14 +73,14 @@
         <span>Прогрес</span>
       </a>
       <a href="achievements.html" class="nav-tab">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
         <span>Рекорди</span>
       </a>
     </div>
   </nav>
 
-  <script src="assets/data-snapshot.js?v=202612151857"></script>
-  <script src="assets/pwa.js?v=202612151857"></script>
+  <script src="assets/data-snapshot.js?v=2026121520073"></script>
+  <script src="assets/pwa.js?v=2026121520073"></script>
   <script>
     (function () {
       const data = window.FITNESS_DATA;
@@ -84,7 +90,32 @@
       const nextBlockId = data.workouts.next_workout?.block_id || 1;
       const STATE_PREFIX = 'pt_workout_v3_block_';
 
-      // Активна сесія
+      function formatDuration(totalSec) {
+        const s = Math.max(0, Math.floor(totalSec));
+        const m = Math.floor(s / 60);
+        const rem = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+      }
+
+      function titleCaseTitle(str) {
+        if (!str) return '';
+        const lower = str.toLowerCase();
+        return lower.charAt(0).toUpperCase() + lower.slice(1);
+      }
+
+      function getPhaseLabel(st, block) {
+        if (st.phase === 'warmup') return 'Розігрів';
+        if (st.phase === 'rest_set') return 'Відпочинок між підходами';
+        if (st.phase === 'rest_between') return 'Перехід між вправами';
+        if (st.phase === 'ready' || st.phase === 'exercise' || st.phase === 'timed_prep') {
+          const ex = block.exercises[st.activeExIdx];
+          return ex ? `Вправа ${st.activeExIdx + 1} з ${block.exercises.length} · ${ex.name}` : 'У процесі';
+        }
+        return 'Активна сесія';
+      }
+
+      // 1. Активна сесія
+      let activeBlockId = null;
       const bannerEl = document.getElementById('active-session-banner');
       for (const b of blocks) {
         try {
@@ -92,58 +123,100 @@
           if (!raw) continue;
           const st = JSON.parse(raw);
           if (st && st.phase && st.phase !== 'idle' && st.phase !== 'finished') {
+            activeBlockId = b.id;
+            let activeMs = st.activeMs || 0;
+            if (!st.paused && st.activeResumedAt) activeMs += Math.max(0, Date.now() - st.activeResumedAt);
+            const elapsedStr = formatDuration(Math.floor(activeMs / 1000));
+            const phaseLabel = getPhaseLabel(st, b);
+
             bannerEl.classList.remove('hidden');
             bannerEl.innerHTML = `
-              <a href="workout.html?block=${b.id}" class="block rounded-[26px] bg-[#3b330d] border border-[#ffd60a]/40 p-5 active:scale-[0.98] transition">
+              <article class="rounded-[26px] bg-[#2a2409] border border-[#ffd60a]/45 p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
                   <span class="text-xs font-extrabold uppercase tracking-wider text-[#ffd60a]">Активна сесія${st.paused ? ' · На паузі' : ''}</span>
-                  <span class="text-sm font-extrabold text-[#ffd60a]">Продовжити</span>
+                  <span class="af-num text-sm text-[#ffd60a]">${elapsedStr}</span>
                 </div>
-                <div class="display text-2xl text-white mt-1">Блок ${b.code} · ${b.title}</div>
-              </a>
+                <div>
+                  <h2 class="display text-[22px] text-white">Блок ${b.code} · ${titleCaseTitle(b.title)}</h2>
+                  <p class="text-sm text-[#e5e5ea] mt-1 leading-snug">${phaseLabel}</p>
+                </div>
+                <a href="workout.html?block=${b.id}" class="af-sheet-pill af-sheet-pill-lime">
+                  Продовжити
+                </a>
+              </article>
             `;
             break;
           }
         } catch {}
       }
 
-      const dumbbellSvg = `<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#a8ff04" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M4 9v6"/><path d="M20 9v6"/><path d="M7 6v12"/><path d="M17 6v12"/><path d="M10 12h4"/></svg>`;
-      const playSvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="8 5 20 12 8 19 8 5"/></svg>`;
-      const timerSvg = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M5 3 2 6"/><path d="m22 6-3-3"/><path d="M10 2h4"/></svg>`;
-      const listSvg = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>`;
+      // 2. Рекомендований блок (завжди першим)
+      const recommendedBlock = blocks.find(b => b.id === nextBlockId) || blocks[0];
+      const otherBlocks = blocks.filter(b => b.id !== recommendedBlock.id);
 
-      document.getElementById('sessions-cards').innerHTML = blocks.map(block => {
-        const isNext = block.id === nextBlockId;
-        return `
-          <article class="af-workout-card ${isNext ? 'is-recommended' : ''} p-5 space-y-4">
-            <div class="flex items-start justify-between gap-3">
-              <div class="flex items-center gap-3">
-                ${dumbbellSvg}
-                ${isNext ? `<span class="pill pill-lime">Рекомендовано</span>` : `<span class="pill pill-done">${block.id === 3 ? 'Фаза 2' : block.day_recommended}</span>`}
+      const recContainer = document.getElementById('recommended-session');
+      recContainer.innerHTML = `
+        <article class="af-workout-card is-recommended p-5 space-y-4">
+          <div class="space-y-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-acid">Рекомендовано</span>
+            <h2 class="display text-[24px] text-white leading-tight">Блок ${recommendedBlock.code} · ${titleCaseTitle(recommendedBlock.title)}</h2>
+            <p class="text-sm font-semibold text-[#aeaeb2]">${recommendedBlock.exercises.length} вправ · ${recommendedBlock.duration_min} хв</p>
+          </div>
+
+          <ol class="space-y-2 pt-1">
+            ${recommendedBlock.exercises.map(ex => `
+              <li class="flex items-baseline gap-2.5 text-[16px] leading-snug">
+                <span class="mono text-xs font-bold text-acid shrink-0">${ex.order}</span>
+                <span class="text-white font-medium">${ex.name}</span>
+              </li>
+            `).join('')}
+          </ol>
+
+          <div class="pt-1">
+            <a href="workout.html?block=${recommendedBlock.id}" class="af-sheet-pill af-sheet-pill-lime">
+              ${activeBlockId === recommendedBlock.id ? 'Продовжити тренування' : 'Переглянути тренування'}
+            </a>
+          </div>
+        </article>
+      `;
+
+      // 3. Решта блоків у компактному вигляді
+      if (otherBlocks.length) {
+        document.getElementById('other-sessions-wrap').classList.remove('hidden');
+        document.getElementById('other-sessions').innerHTML = otherBlocks.map(block => {
+          const tag = block.id === 3 ? 'Фаза 2' : block.day_recommended;
+          return `
+            <article class="surface-card p-4 space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1">
+                  <span class="text-xs font-bold text-[#aeaeb2]">${tag}</span>
+                  <h3 class="display text-[19px] text-white leading-snug">Блок ${block.code} · ${titleCaseTitle(block.title)}</h3>
+                  <p class="text-xs font-semibold text-[#aeaeb2]">${block.exercises.length} вправ · ${block.duration_min} хв</p>
+                </div>
               </div>
-              <a href="workout.html?block=${block.id}" class="af-card-play" aria-label="Почати Блок ${block.code}">
-                ${playSvg}
-              </a>
-            </div>
 
-            <div>
-              <h2 class="display text-[23px] text-white">Блок ${block.code} · ${block.title}</h2>
-              <p class="text-sm text-[#c7d4b0] mt-1 leading-snug">${block.exercises.map(ex => ex.name).join(' · ')}</p>
-            </div>
+              <details class="border-t border-white/10 pt-2">
+                <summary class="flex items-center justify-between text-sm font-semibold text-[#aeaeb2] !min-h-[36px] py-1">
+                  <span>Список вправ</span>
+                  <svg class="summary-chevron w-4 h-4 text-[#aeaeb2]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </summary>
+                <ol class="space-y-1.5 pt-2 pb-1">
+                  ${block.exercises.map(ex => `
+                    <li class="flex items-baseline gap-2 text-sm leading-snug">
+                      <span class="mono text-xs font-bold text-acid shrink-0">${ex.order}</span>
+                      <span class="text-[#e5e5ea]">${ex.name}</span>
+                    </li>
+                  `).join('')}
+                </ol>
+              </details>
 
-            <div class="grid grid-cols-2 gap-2.5 pt-1">
-              <a href="workout.html?block=${block.id}" class="af-olive-pill">
-                ${listSvg}
-                <span>${block.exercises.length} вправ</span>
+              <a href="workout.html?block=${block.id}" class="af-sheet-pill af-sheet-pill-neutral !min-h-[48px] !text-[15px]">
+                ${activeBlockId === block.id ? 'Продовжити тренування' : 'Переглянути тренування'}
               </a>
-              <a href="workout.html?block=${block.id}" class="af-olive-pill">
-                ${timerSvg}
-                <span>${block.duration_min} хв</span>
-              </a>
-            </div>
-          </article>
-        `;
-      }).join('');
+            </article>
+          `;
+        }).join('');
+      }
     })();
   </script>
 </body>
