@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/theme.css?v=202612160033" />
+  <link rel="stylesheet" href="assets/theme.css?v=202612160049" />
 </head>
 <body class="min-h-screen bg-black text-white">
 
@@ -227,8 +227,8 @@
     </div>
   </div>
 
-  <script src="assets/data-snapshot.js?v=202612160033"></script>
-  <script src="assets/pwa.js?v=202612160033"></script>
+  <script src="assets/data-snapshot.js?v=202612160049"></script>
+  <script src="assets/pwa.js?v=202612160049"></script>
   <script>
     (function () {
       const data = window.FITNESS_DATA;
@@ -578,8 +578,6 @@
         { id: '8+', label: '8+', hours: 8.5 }
       ];
 
-      const SHOULDER_OPTIONS = ['Спокійне', 'Тягне', 'Болить'];
-
       function getExerciseType(ex) {
         if (!ex) return 'bodyweight';
         if (isTimedExercise(ex)) return 'isometric';
@@ -599,11 +597,11 @@
 
       function computeReadinessLevel(r) {
         if (!r) return 'normal';
-        if (r.shoulder !== 'Спокійне' || Number(r.energy) <= 4 || Number(r.soreness) >= 7) {
+        if (Number(r.energy) <= 4 || Number(r.soreness) >= 7) {
           return 'low';
         }
         const goodSleep = r.sleepRange === '7-8' || r.sleepRange === '8+' || (r.sleepHours !== null && Number(r.sleepHours) >= 7);
-        if (Number(r.energy) >= 8 && Number(r.soreness) <= 3 && r.shoulder === 'Спокійне' && goodSleep) {
+        if (Number(r.energy) >= 8 && Number(r.soreness) <= 3 && goodSleep) {
           return 'high';
         }
         return 'normal';
@@ -616,7 +614,6 @@
           sleepHours: null,
           energy: 7,
           soreness: 2,
-          shoulder: 'Спокійне',
           level: 'normal',
           capturedAt: null
         };
@@ -626,13 +623,6 @@
         if (level === 'high') return 'Висока';
         if (level === 'low') return 'Знижена';
         return 'Нормальна';
-      }
-
-      function mapShoulderToReportOption(shoulder) {
-        if (shoulder === 'Спокійне') return 'Без болю, повністю комфортно';
-        if (shoulder === 'Тягне') return 'Легкий дискомфорт (потрібно звернути увагу)';
-        if (shoulder === 'Болить') return 'Був біль (описано нижче)';
-        return '';
       }
 
       function formatRpeShort(val) {
@@ -1490,7 +1480,7 @@
       })();
 
       // ===== ЕКРАНИ ФІНІШУ (1: ПІДСУМОК, 2: ЗВІТ) =====
-      const reportReadinessFieldIds = ['f-sleep', 'f-energy', 'f-soreness', 'f-shoulder'];
+      const reportReadinessFieldIds = ['f-sleep', 'f-energy', 'f-soreness'];
       reportReadinessFieldIds.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
@@ -1520,8 +1510,6 @@
         }
         setIfNotEdited('f-energy', r.energy);
         setIfNotEdited('f-soreness', r.soreness);
-        const shoulderOpt = mapShoulderToReportOption(r.shoulder);
-        if (shoulderOpt) setIfNotEdited('f-shoulder', shoulderOpt);
         if (badge) badge.classList.toggle('hidden', !anyFilled);
       }
 
@@ -1825,23 +1813,6 @@
                   </div>
                 </div>
 
-                <!-- Ліве плече -->
-                <div class="space-y-1.5">
-                  <div class="text-xs font-bold text-[#aeaeb2]">Ліве плече</div>
-                  <div class="grid grid-cols-3 gap-2">
-                    ${SHOULDER_OPTIONS.map(opt => {
-                      const activeClass = r.shoulder === opt
-                        ? (opt === 'Спокійне' ? 'is-active' : (opt === 'Тягне' ? 'is-warn' : 'is-danger'))
-                        : '';
-                      return `
-                        <button type="button" data-shoulder-opt="${opt}" class="af-chip ${activeClass}">
-                          <span>${opt}</span>
-                        </button>
-                      `;
-                    }).join('')}
-                  </div>
-                </div>
-
                 <!-- Спокійне попередження при низькій готовності -->
                 <div id="readiness-warn-box" class="${r.level === 'low' ? '' : 'hidden'} rounded-2xl bg-[#2a2409] border border-[#ffd60a]/35 px-3.5 py-2.5 text-[13px] font-semibold text-[#f5e6a3] leading-snug">
                   Знизь обсяг на 1 підхід або контролюй амплітуду без болю.
@@ -1927,23 +1898,6 @@
               syncReadinessUi();
             });
           }
-
-          stage.querySelectorAll('[data-shoulder-opt]').forEach(btn => {
-            btn.addEventListener('click', () => {
-              const val = btn.dataset.shoulderOpt;
-              session.readiness.filled = true;
-              session.readiness.shoulder = val;
-              stage.querySelectorAll('[data-shoulder-opt]').forEach(b => {
-                const o = b.dataset.shoulderOpt;
-                b.classList.remove('is-active', 'is-warn', 'is-danger');
-                if (o === val) {
-                  b.classList.add(o === 'Спокійне' ? 'is-active' : (o === 'Тягне' ? 'is-warn' : 'is-danger'));
-                }
-              });
-              window.PT_PWA?.haptic(10);
-              syncReadinessUi();
-            });
-          });
 
           deckControls.innerHTML = `
             <div class="pt-3">
@@ -2603,7 +2557,7 @@
         let readinessLine = null;
         if (r && r.filled) {
           const sleepPart = r.sleepRange ? `${r.sleepRange} год` : (r.sleepHours !== null ? `${r.sleepHours} год` : 'не вказано');
-          readinessLine = `Готовність перед стартом: ${formatReadinessLevelUa(r.level)} | сон ${sleepPart}, енергія ${r.energy}/10, крепатура ${r.soreness}/10, ліве плече: ${r.shoulder}.`;
+          readinessLine = `Готовність перед стартом: ${formatReadinessLevelUa(r.level)} | сон ${sleepPart}, енергія ${r.energy}/10, крепатура ${r.soreness}/10.`;
         }
 
         const exLines = exercises.map((ex, idx) => {
