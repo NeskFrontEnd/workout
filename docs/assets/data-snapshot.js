@@ -455,17 +455,17 @@ window.FITNESS_DATA = {
           "sets": [
             {
               "label": "Підхід 1",
-              "target": "12 повт.",
+              "target": "12 на кожну руку",
               "weight": "6 кг"
             },
             {
               "label": "Підхід 2",
-              "target": "10 повт.",
+              "target": "10 на кожну руку",
               "weight": "8,5 кг"
             },
             {
               "label": "Підхід 3",
-              "target": "10 повт.",
+              "target": "10 на кожну руку",
               "weight": "11 кг"
             }
           ],

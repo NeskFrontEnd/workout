@@ -15,6 +15,13 @@
   --af-cyan: #5ac8fa;
   --af-pink: #ff375f;
 
+  /* Кольори фаз тренування (UX-аудит 03) */
+  --phase-warmup: #ff9f0a;
+  --phase-work: #a8ff04;
+  --phase-rest: #bf5af2;
+  --phase-between: #5ac8fa;
+  --phase-urgent: #ff6961;
+
   /* WCAG AA контраст на #000000, #1c1c1e та #111d04 */
   --text-primary: #ffffff;
   --text-secondary: #aeaeb2;
@@ -412,8 +419,33 @@ body {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   border-top-left-radius: 28px;
   border-top-right-radius: 28px;
-  padding: 12px 18px calc(20px + var(--safe-bottom));
+  padding: 0 18px calc(20px + var(--safe-bottom));
   box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.92);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.af-bottom-sheet.is-dragging {
+  transition: none;
+}
+
+.af-sheet-drag-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #1c1c1e;
+  padding: 10px 0 12px;
+  margin: 0 -18px;
+  padding-left: 18px;
+  padding-right: 18px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.af-sheet-drag-header:active {
+  cursor: grabbing;
 }
 
 /* Повноширинні pill-кнопки */
@@ -429,7 +461,7 @@ body {
   font-size: 1.0625rem;
   font-weight: 800;
   cursor: pointer;
-  transition: transform 0.1s ease, opacity 0.15s ease, background-color 0.15s ease;
+  transition: transform 0.09s ease, opacity 0.12s ease, background-color 0.15s ease;
   text-decoration: none;
 }
 
@@ -536,9 +568,22 @@ body {
   transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.15s ease;
 }
 
+.set-pill.is-next-ready {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: #232326;
+  color: #ffffff;
+}
+
 .set-pill.is-current {
-  border-color: var(--af-lime);
+  border-color: var(--phase-work);
   background: var(--bg-olive);
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(168, 255, 4, 0.22), 0 6px 20px rgba(168, 255, 4, 0.08);
+}
+
+.set-pill.is-paused {
+  border-color: var(--af-yellow);
+  background: #221d09;
   color: #ffffff;
 }
 
@@ -552,6 +597,88 @@ body {
   background: #1c1a12;
   color: #ffd60a;
   border-color: rgba(255, 214, 10, 0.22);
+}
+
+@keyframes checkPopIn {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.set-check-pop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  animation: checkPopIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes ringSoftPulse {
+  0% { transform: scale(1); opacity: 1; }
+  45% { transform: scale(1.03); opacity: 0.92; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.ring-pulse {
+  animation: ringSoftPulse 0.65s ease-out;
+}
+
+.urgent-timer-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 22px;
+  border-radius: 26px;
+  border: 2px solid var(--phase-urgent);
+  background: rgba(255, 105, 97, 0.14);
+  color: var(--phase-urgent);
+}
+
+.phase-bar-warmup { background: var(--phase-warmup); }
+.phase-bar-work { background: var(--phase-work); }
+.phase-bar-rest { background: var(--phase-rest); }
+.phase-bar-between { background: var(--phase-between); }
+.phase-bar-urgent { background: var(--phase-urgent); }
+
+/* Круговий таймер для вправ на час */
+.timer-ring-wrap {
+  position: relative;
+  width: 244px;
+  height: 244px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timer-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.timer-ring-track {
+  fill: none;
+  stroke: #2c2c2e;
+  stroke-width: 11;
+}
+
+.timer-ring-progress {
+  fill: none;
+  stroke: var(--phase-work);
+  stroke-width: 11;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s linear, stroke 0.2s ease;
+}
+
+/* Повага до налаштувань зменшеного руху */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Чіпс сесії тижня (2×2) */
