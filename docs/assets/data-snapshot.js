@@ -347,7 +347,7 @@ window.FITNESS_DATA = {
     }
   },
   "workouts": {
-    "updated_at": "2026-12-18",
+    "updated_at": "2026-12-21",
     "next_workout": {
       "block_id": 1,
       "code": "А",
@@ -355,7 +355,7 @@ window.FITNESS_DATA = {
       "scheduled_label": "Фаза 1 · Тиждень 2 · Вівторок, 22.12.2026",
       "estimated_duration_min": "40-50",
       "intensity": "Помірна (RIR 2-3)",
-      "coach_focus": "Тиждень 1 закрито на 100% (4/4 тренування)! У вівторок — друга сесія Тренування А. Головний фокус: витримувати повні паузи 90–120 с на підтягуваннях і жимі (так само чітко, як 123 с на брусах у п'ятницю!). Якщо всі вправи зайдуть чисто на RIR 2–3, відкриємо першу прогресію ваги на Тиждень 3.",
+      "coach_focus": "Тиждень 2 стартував із чудового сайклінгу (32 хв, пульс упав на 10 уд/хв за тиждень!). Сьогодні друга сесія Тренування А: тримай повні паузи 90–120 с на підтягуваннях і жимі (як на брусах у п'ятницю). На Goblet squat орієнтуйся на легку крепатуру після пагорбів стоячи — якщо 3×12 зайдуть чисто, на 3-й тиждень піднімемо вагу до 13,5 кг.",
       "safety_reminder": "Ліве плече спокійне весь Тиждень 1 — тримаємо цей стандарт (лопатки зведені, лікті ~45° на жимі). Перевір кріплення PowerPullup X9 перед підтягуваннями.",
       "nutrition_tip": "Таймінг «обід за 1,5–2 год до тренування» + 0,5 л води під час сесії + протеїн Iso Whey Zero при пізньому вечірньому голоді працюють бездоганно. Вага вже пішла вниз (96,7 → 96,2 кг).",
       "cardio": {
@@ -836,6 +836,53 @@ window.FITNESS_DATA = {
           "water_during_workout_l": 0.5
         },
         "log_file": "logs/workouts/2026-12-18_block-2.md"
+      },
+      {
+        "id": "2026-12-21_cycling",
+        "date": "2026-12-21",
+        "start_time": "18:05",
+        "end_time": "18:38",
+        "type": "cycling",
+        "block_id": 4,
+        "title": "Сайклінг · Kaleigh Cohen Cycling",
+        "duration_min": 32,
+        "duration_exact": "0:32:04",
+        "rpe": 7,
+        "summary": "32:04 (Kaleigh Cohen, пагорби стоячи): сер. пульс 124 уд/хв (-10 уд/хв проти 14.12 при тому ж каденсі 84 об/хв!), 99% часу в 1–2 зонах. Плече й коліна ок, сон 6:38.",
+        "cardio": {
+          "instructor": "Kaleigh Cohen Cycling",
+          "video_url": null,
+          "active_kcal": 217,
+          "total_kcal": 281,
+          "avg_hr": 124,
+          "min_hr": 96,
+          "max_hr": 146,
+          "avg_cadence_rpm": 84,
+          "min_cadence_rpm": 58,
+          "max_cadence_rpm": 104,
+          "hr_zones_sec": {
+            "zone_1": 1521,
+            "zone_2": 377,
+            "zone_3": 23,
+            "zone_4": 0,
+            "zone_5": 0
+          },
+          "hr_recovery_bpm": {
+            "end": 116,
+            "min_1": 116,
+            "min_2": 114
+          }
+        },
+        "exercises": [],
+        "recovery": {
+          "sleep_hours": 6.63,
+          "energy_1_10": null,
+          "soreness_note": "Легка адаптаційна крепатура відчувається",
+          "left_shoulder_pain": false,
+          "joint_discomfort": false,
+          "post_workout_hunger": null
+        },
+        "log_file": "logs/workouts/2026-12-21_cardio.md"
       }
     ]
   },
@@ -892,7 +939,7 @@ window.FITNESS_DATA = {
     ]
   },
   "nutrition_log": {
-    "updated_at": "2026-12-18",
+    "updated_at": "2026-12-21",
     "targets": {
       "protein_g_min": 120,
       "protein_g_max": 150,
@@ -951,17 +998,28 @@ window.FITNESS_DATA = {
         "sleep_note": "6,5 год",
         "post_workout_hunger": null,
         "notes": "Обід о 15:45 (~2 год до Тренування Б о 17:44). Напередодні ввечері (після вечері 19:45) пізній голод успішно закрито 1 порцією Iso Whey Zero."
+      },
+      {
+        "date": "2026-12-21",
+        "protein_g": null,
+        "calories_kcal": null,
+        "water_l": null,
+        "water_note": "Не підтверджено",
+        "sleep_hours": 6.63,
+        "sleep_note": "6 год 38 хв",
+        "post_workout_hunger": null,
+        "notes": "На вихідних (19–20.12) було розслаблення (тортик і піца), у будні контролювати значно легше. Старт змін на Тиждень 2: більше овочів, заготовив вінегрет на тиждень, збільшив білок на вечерю."
       }
     ]
   },
   "achievements": {
-    "updated_at": "2026-12-18",
+    "updated_at": "2026-12-21",
     "streaks": {
-      "current_workouts": 4,
-      "best_workouts": 4,
-      "current_active_weeks": 1,
-      "best_active_weeks": 1,
-      "total_logged_workouts": 4
+      "current_workouts": 5,
+      "best_workouts": 5,
+      "current_active_weeks": 2,
+      "best_active_weeks": 2,
+      "total_logged_workouts": 5
     },
     "personal_records": [
       {
