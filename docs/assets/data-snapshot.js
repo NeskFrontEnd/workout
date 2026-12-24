@@ -347,15 +347,15 @@ window.FITNESS_DATA = {
     }
   },
   "workouts": {
-    "updated_at": "2026-12-22",
+    "updated_at": "2026-12-24",
     "next_workout": {
       "block_id": 2,
       "code": "Б",
       "title": "ЗАДНЯ ЛІНІЯ + БРУСИ",
-      "scheduled_label": "Фаза 1 · Тиждень 2 · П'ятниця, 25.12.2026",
+      "scheduled_label": "Фаза 1 · Тиждень 2 · Завтра, П'ятниця, 25.12.2026",
       "estimated_duration_min": "40-50",
       "intensity": "Помірна (RIR 2-3)",
-      "coach_focus": "Фінальна силова Фази 1 (4/4)! У вівторок Тренування А пройшло еталонно (паузи 83/85 с, підтягування RPE 5, планка +18 с). У середу робимо легкий сайклінг 25–30 хв, а в п'ятницю закриваємо 2-гу поспіль чисту сесію Тренування Б: тримай повні 90 с на румунській тязі й похилому жимі та 120 с на брусах — це розблокує бейдж «Фундамент Фази 1» і перехід на Фазу 2!",
+      "coach_focus": "Фінальна силова Фази 1 (4/4)! У четвер сайклінг вийшов бадьорим (25 хв, 134 уд/хв, пік 162, RPE 6), тому ввечері обов'язково допий воду (~0,6–1 л) і виспись. Завтра закриваємо 2-гу поспіль чисту сесію Тренування Б: тримай повні 120 с на брусах і 90 с на румунській тязі й жимі — це розблокує бейдж «Фундамент Фази 1» і перехід на Фазу 2!",
       "safety_reminder": "Перед брусами перевір кріплення й горизонтальний люфт PowerPullup X9! Ліве плече спокійне вже 6 тренувань поспіль — бережемо цей результат на брусах і похилому жимі.",
       "nutrition_tip": "Тримай будній ритм (овочі/вінегрет, білок на вечерю, 1 десерт/день, Iso Whey Zero за потреби) і не забудь зробити 1–2 ранкових зважування цього тижня, щоб бачити реальний тренд.",
       "cardio": {
@@ -971,22 +971,70 @@ window.FITNESS_DATA = {
           "joint_discomfort": false
         },
         "log_file": "logs/workouts/2026-12-22_block-1.md"
+      },
+      {
+        "id": "2026-12-24_cycling",
+        "date": "2026-12-24",
+        "start_time": "15:19",
+        "end_time": "15:44",
+        "type": "cycling",
+        "block_id": 4,
+        "title": "Сайклінг · Велостанок (Тиждень 2)",
+        "duration_min": 25,
+        "duration_exact": "0:25:14",
+        "rpe": 6,
+        "summary": "25:14 бадьорого кардіо (208 акт. ккал, сер. пульс 134, пік 162, каденс 85, RPE 6). За тиждень середній сон 6:27; ранкова вага 96,6 кг (після поту 96,0 кг).",
+        "cardio": {
+          "instructor": null,
+          "video_url": null,
+          "active_kcal": 208,
+          "total_kcal": 260,
+          "avg_hr": 134,
+          "min_hr": 87,
+          "max_hr": 162,
+          "avg_cadence_rpm": 85,
+          "min_cadence_rpm": 62,
+          "max_cadence_rpm": 102,
+          "hr_zones_sec": {
+            "zone_1": 582,
+            "zone_2": 534,
+            "zone_3": 322,
+            "zone_4": 71,
+            "zone_5": 0
+          },
+          "hr_recovery_bpm": {
+            "end": 128,
+            "min_1": null,
+            "min_2": null
+          }
+        },
+        "exercises": [],
+        "recovery": {
+          "sleep_hours_weekly_avg": 6.45,
+          "energy_1_10": null,
+          "soreness_note": null,
+          "left_shoulder_pain": null,
+          "joint_discomfort": null,
+          "morning_weight_kg": 96.6,
+          "post_workout_weight_kg": 96.0
+        },
+        "log_file": "logs/workouts/2026-12-24_cardio.md"
       }
     ]
   },
   "body_metrics": {
-    "updated_at": "2026-12-18",
+    "updated_at": "2026-12-24",
     "height_cm": 172,
     "target_weight_kg": 85,
     "current_confirmed": true,
-    "status_note": "Ранкове зважування 18.12.2026: 96,2 кг (-0,5 кг від старту 14.12; тижневе середнє 96,5 кг). Талія 108 см від 13.12.",
+    "status_note": "Ранкове зважування 24.12.2026: 96,6 кг (після 25 хв вело показало 96,0 кг через втрату ~600 мл води з потом — для тренду беремо саме ранкову вагу). Талія 108 см від 13.12.",
     "summary": {
-      "latest_weight_kg": 96.2,
-      "latest_weight_date": "2026-12-18",
+      "latest_weight_kg": 96.6,
+      "latest_weight_date": "2026-12-24",
       "latest_waist_cm": 108,
-      "latest_bmi": 32.5,
-      "weekly_average_kg": 96.5,
-      "distance_to_goal_kg": 11.2
+      "latest_bmi": 32.7,
+      "weekly_average_kg": 96.6,
+      "distance_to_goal_kg": 11.6
     },
     "entries": [
       {
@@ -1023,11 +1071,18 @@ window.FITNESS_DATA = {
         "waist_cm": null,
         "is_historical_estimate": false,
         "note": "Ранкове зважування наприкінці Тижня 1 (-0,5 кг від 14.12)."
+      },
+      {
+        "date": "2026-12-24",
+        "weight_kg": 96.6,
+        "waist_cm": null,
+        "is_historical_estimate": false,
+        "note": "Ранкове зважування 96,6 кг; після 25 хв сайклінгу показало 96,0 кг (-0,6 кг втрати води з потом)."
       }
     ]
   },
   "nutrition_log": {
-    "updated_at": "2026-12-21",
+    "updated_at": "2026-12-24",
     "targets": {
       "protein_g_min": 120,
       "protein_g_max": 150,
@@ -1097,17 +1152,28 @@ window.FITNESS_DATA = {
         "sleep_note": "6 год 38 хв",
         "post_workout_hunger": null,
         "notes": "На вихідних (19–20.12) було розслаблення (тортик і піца), у будні контролювати значно легше. Старт змін на Тиждень 2: більше овочів, заготовив вінегрет на тиждень, збільшив білок на вечерю."
+      },
+      {
+        "date": "2026-12-24",
+        "protein_g": null,
+        "calories_kcal": null,
+        "water_l": null,
+        "water_note": "Втрачено ~0,6 л поту на сайклінгу (потрібно допити ввечері)",
+        "sleep_hours": 6.45,
+        "sleep_note": "Тижневе середнє Apple Health (18–24.12): уві сні 6 год 27 хв (у ліжку 6 год 46 хв; глибокий 46 хв, швидкий 1 год 18 хв, повільний 4 год 23 хв)",
+        "post_workout_hunger": null,
+        "notes": "Рівний режим сну (~03:15→10:15), але середній чистий сон 6:27 трохи нижче цілі 7–8 год."
       }
     ]
   },
   "achievements": {
-    "updated_at": "2026-12-22",
+    "updated_at": "2026-12-24",
     "streaks": {
-      "current_workouts": 6,
-      "best_workouts": 6,
+      "current_workouts": 7,
+      "best_workouts": 7,
       "current_active_weeks": 2,
       "best_active_weeks": 2,
-      "total_logged_workouts": 6
+      "total_logged_workouts": 7
     },
     "personal_records": [
       {
@@ -1273,10 +1339,10 @@ window.FITNESS_DATA = {
       },
       {
         "title": "Шлях до цільової ваги 85 кг (від 96,7 кг)",
-        "current": 0.5,
+        "current": 0.1,
         "target": 11.7,
         "unit": "кг",
-        "progress_pct": 4
+        "progress_pct": 1
       }
     ]
   }
