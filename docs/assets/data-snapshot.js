@@ -347,7 +347,7 @@ window.FITNESS_DATA = {
     }
   },
   "workouts": {
-    "updated_at": "2026-12-26",
+    "updated_at": "2026-12-28",
     "next_workout": {
       "block_id": 1,
       "code": "А",
@@ -1122,6 +1122,53 @@ window.FITNESS_DATA = {
           "joint_discomfort": false
         },
         "log_file": "logs/workouts/2026-12-25_block-2.md"
+      },
+      {
+        "id": "2026-12-28_cycling",
+        "date": "2026-12-28",
+        "start_time": "17:29",
+        "end_time": "17:59",
+        "type": "cycling",
+        "block_id": 4,
+        "title": "Сайклінг · Старт Тижня 3 (PR!)",
+        "duration_min": 30,
+        "duration_exact": "0:30:09",
+        "rpe": 7,
+        "summary": "30:09 і новий PR: 239 акт. / 301 усього ккал (уперше >300 ккал!), сер. каденс 87 об/хв (PR!), сер. пульс 131 уд/хв (111–167). Ноги й плече ок, крепатури немає, сон 6:54.",
+        "cardio": {
+          "instructor": null,
+          "video_url": null,
+          "active_kcal": 239,
+          "total_kcal": 301,
+          "avg_hr": 131,
+          "min_hr": 111,
+          "max_hr": 167,
+          "avg_cadence_rpm": 87,
+          "min_cadence_rpm": 62,
+          "max_cadence_rpm": 101,
+          "hr_zones_sec": {
+            "zone_1": 1119,
+            "zone_2": 407,
+            "zone_3": 180,
+            "zone_4": 79,
+            "zone_5": 0
+          },
+          "hr_recovery_bpm": {
+            "end": 127,
+            "min_1": 128,
+            "min_2": 133
+          }
+        },
+        "exercises": [],
+        "recovery": {
+          "sleep_hours": 6.9,
+          "energy_1_10": null,
+          "soreness_note": "Крепатури немає, ноги ок",
+          "left_shoulder_pain": false,
+          "joint_discomfort": false,
+          "post_workout_hunger": "Пізній вечірній голод через кілька годин після вечері"
+        },
+        "log_file": "logs/workouts/2026-12-28_cardio.md"
       }
     ]
   },
@@ -1185,7 +1232,7 @@ window.FITNESS_DATA = {
     ]
   },
   "nutrition_log": {
-    "updated_at": "2026-12-25",
+    "updated_at": "2026-12-28",
     "targets": {
       "protein_g_min": 120,
       "protein_g_max": 150,
@@ -1277,17 +1324,28 @@ window.FITNESS_DATA = {
         "sleep_note": "7 год — ідеально в ціль, енергія перед Тренуванням Б зросла до 9/10",
         "post_workout_hunger": null,
         "notes": "Фінал Фази 1 (Тренування Б). Сон 7 год дав помітний стрибок енергії (9/10) і легше виконання на RPE 7."
+      },
+      {
+        "date": "2026-12-28",
+        "protein_g": null,
+        "calories_kcal": null,
+        "water_l": null,
+        "water_note": "Воду пив як зазвичай, пляшку за тренування не допив",
+        "sleep_hours": 6.9,
+        "sleep_note": "6 год 54 хв (висока оцінка сну за метриками, суб'єктивно трохи не виспався)",
+        "post_workout_hunger": "Пізній вечірній голод через кілька годин після вечері після рекордної витрати 301 ккал на вело",
+        "notes": "Старт Тижня 3 (сайклінг 30:09, PR 239 акт. ккал). Для пізнього голоду — оптимально 1 порція Iso Whey Zero."
       }
     ]
   },
   "achievements": {
-    "updated_at": "2026-12-25",
+    "updated_at": "2026-12-28",
     "streaks": {
-      "current_workouts": 8,
-      "best_workouts": 8,
-      "current_active_weeks": 2,
-      "best_active_weeks": 2,
-      "total_logged_workouts": 8
+      "current_workouts": 9,
+      "best_workouts": 9,
+      "current_active_weeks": 3,
+      "best_active_weeks": 3,
+      "total_logged_workouts": 9
     },
     "personal_records": [
       {
@@ -1342,9 +1400,9 @@ window.FITNESS_DATA = {
       {
         "id": "pr_cycling",
         "exercise": "Сайклінг — витривалість",
-        "value": "20-35 хв · 82-86 об/хв",
-        "date": "2026-06-23",
-        "note": "Середній каденс у комфортній роботі."
+        "value": "30:09 · 87 об/хв · 239 акт. ккал",
+        "date": "2026-12-28",
+        "note": "Новий PR середнього каденсу (87 об/хв) та калорій (239 акт. / 301 усього ккал) при сер. пульсі 131 уд/хв."
       }
     ],
     "badges": [
